@@ -179,7 +179,12 @@ Milestone 7 (pushed 2026-11-28, `19614c0`; all four suites pass from a clean bui
   the old driver is kept as a build option (`NRF_UARTE_RX=onebyte`);
 - interrupts-off stretches measured and the worst removed; fault reports print from thread context.
 
-Not done: the untested note cases of milestone 6. Still nothing after milestone 4 has run on the real board.
+Not done: the untested note cases of milestone 6.
+
+Version 0.7 ran on the real Feather on 2026-11-28, with both serial receive drivers: `sleep` (the RTC fix holds),
+the GPIO files, `bind`/`unmount`, and 9P over the serial cable from a PC (files up and back byte-identical, no
+serial bytes lost). `halt uf2` does not work with bootloader 0.2.6: the bootloader's USB does not come up after a
+software reset. Details in the OS repo, `docs/boards/feather-nrf52840.md`.
 
 On 2026-11-28 David renamed the system and its repository to **Hamnix Micro** (`hamnix-micro`). Its earlier
 name, used in commits before that date, was "Hack" + "OS" in one word (repository `hackos`); he found that name overloaded.
