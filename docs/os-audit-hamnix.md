@@ -169,6 +169,18 @@ Milestone 6 (pushed 2026-11-28, `3d37e22`; all four suites pass from a clean bui
 Known weak point: the Feather's kernel heap (46 KB) is nearly used up in a 9P session; a 6 KB file in `/tmp`
 then exhausts it and nothing more can be started. Feather image: 44 KB spare below the bootloader limit.
 
+Milestone 7 (pushed 2026-11-28, `19614c0`; all four suites pass from a clean build, emulators only):
+
+- out of memory no longer locks a session: file data cannot take the heap a new process needs, refusals are error
+  messages, `rm` recovers; a test makes every kernel allocation fail in turn. This closes the weak point above;
+- Feather stacks sized from measured use: kernel heap 46 KB -> 57 KB, and two users of one 9P mount now fit;
+- nRF52 serial receive redesigned (two 256-byte DMA buffers, byte count through PPI/TIMER1): tolerates 22 ms of
+  interrupt delay instead of 0.43 ms. Proven only in register models written from memory of Nordic's specification;
+  the old driver is kept as a build option (`NRF_UARTE_RX=onebyte`);
+- interrupts-off stretches measured and the worst removed; fault reports print from thread context.
+
+Not done: the untested note cases of milestone 6. Still nothing after milestone 4 has run on the real board.
+
 On 2026-11-28 David renamed the system and its repository to **Hamnix Micro** (`hamnix-micro`). Its earlier
 name, used in commits before that date, was "Hack" + "OS" in one word (repository `hackos`); he found that name overloaded.
 This file was reworded to match.
