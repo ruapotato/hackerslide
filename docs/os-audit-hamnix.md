@@ -186,6 +186,17 @@ the GPIO files, `bind`/`unmount`, and 9P over the serial cable from a PC (files 
 serial bytes lost). `halt uf2` does not work with bootloader 0.2.6: the bootloader's USB does not come up after a
 software reset. Details in the OS repo, `docs/boards/feather-nrf52840.md`.
 
+Milestone 8 / version 0.8 (pushed 2026-11-28; suites pass; run on the real Feather the same day): the console
+line is shared between a terminal and 9P both ways (`tools/hmterm.py`), so the board mounts a PC folder
+(`mount /srv/pc /n/pc`), runs programs stored there, and a PC reads the board's files while the shell is in use.
+A bridge offers the board to Linux's own 9P mount (not run: needs root). Shell history on the Feather went from 2
+lines to about 40. A handbook (`docs/handbook.md`) and a tour were written. Found on the board: with both 9P
+directions active, `cp` cannot be loaded for lack of memory; the shell takes 112 KB of 256 KB.
+
+Direction (David, 2026-11-28): Hamnix Micro is a fork of Hamnix, its own system, not a patched copy kept in step.
+Goal: a very memory-efficient microcontroller OS with as many Unix and Plan 9 features as possible. Next: serial
+and USB 9P, flash storage, and a much smaller shell.
+
 On 2026-11-28 David renamed the system and its repository to **Hamnix Micro** (`hamnix-micro`). Its earlier
 name, used in commits before that date, was "Hack" + "OS" in one word (repository `hackos`); he found that name overloaded.
 This file was reworded to match.
