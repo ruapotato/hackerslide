@@ -43,6 +43,19 @@ and a 50-key I2C keyboard of the M5Stack CardKB kind.
   the aim of a Plan 9-like system with a modern shell on power-efficient
   hardware.
 
+
+## Choices after the parts survey (David, 2026-11-29)
+
+From [parts-survey](../handheld/parts-survey.md) and [feasibility](../handheld/feasibility.md):
+
+- **Touch screen**, about 10.1 mm body (the Displaytech 3.5" ST7796 panel with
+  capacitive touch, 5.5 mm).
+- **Battery: 1,200 mAh, 3.3 mm** (Jauch LP305166JH).
+- **A 3-pole headphone jack** besides the speaker.
+- **Not on the first board:** classic Bluetooth audio (so the ESP32-C6, BLE
+  only) and HaLow (a later revision).
+- **Battery on a small plug**, not soldered tabs.
+
 ## Open
 
 Phase 1 research done 2026-11-29: [parts survey](../handheld/parts-survey.md),
