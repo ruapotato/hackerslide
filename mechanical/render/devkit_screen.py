@@ -1,26 +1,27 @@
 """The picture on the development kit's 3.5" panel in the renders: a Hamnix Micro shell session.
 
-  python3 devkit_screen.py OUT.png [FONT_H]      (Pillow)
+  python3 devkit_screen.py OUT.png      (Pillow)
 
-Drawn the way the OS's text screen (firmware/drivers/display/textcon.ad) draws: 480 x 320 landscape, cells of 8 x 16
-pixels (the public-domain font8x8 the OS links, every row doubled), so 60 columns by 20 rows, black on white.  FONT_H is
-firmware/third_party/font8x8/font8x8_basic.h of the Hamnix Micro source (default $HM_FONT, else the agent's checkout).
-The picture is scaled 3x with square pixels so the panel's pixels show in a close-up.
+Drawn as the OS's graphics plan (docs/graphics-plan.md of the OS, branch gfxreview) lays out the console for this
+panel: landscape 480 x 320, the X11 misc-fixed 6 x 13 font (public domain; read from the system's
+/usr/share/fonts/X11/misc/6x13.pcf.gz, or $DK_FONT), so 80 x 24 cells, light text on a dark ground (the plan gives the
+text screen colours).  The picture is scaled 3x with square pixels so the panel's pixels show in a close-up.
 
-COMPOSITED FOR THE RENDER: the Teensy 4.1 port has not run on hardware and no display driver is bound on that board
-yet.  The commands and the shape of their output are the shell's real ones (docs/tour.md of the OS, run on the
-Feather); the board name is the one boards/teensy41/board.ad returns.  (ps is left out: its rows are 60 to 62
-columns wide, so on a 60-column screen the longer process names wrap onto the next line.)
+COMPOSITED FOR THE RENDER: the Teensy 4.1 port has not run on hardware, no display driver is bound on that board yet,
+and the 6 x 13 console is a plan (today's text screen draws 8 x 16 cells, 60 x 20, black on white).  The commands and
+the shape of their output are the shell's real ones (docs/tour.md of the OS, run on the Feather); the board name is
+the one boards/teensy41/board.ad returns.
 """
+import gzip
 import os
-import re
 import sys
 
-from PIL import Image
+from PIL import Image, PcfFontFile
 
-COLS, ROWS, CW, CH = 60, 20, 8, 16
+COLS, ROWS, CW, CH = 80, 24, 6, 13
+W, H = 480, 320
 SCALE = 3
-FONT = os.environ.get('HM_FONT', '/var/tmp/hackerslide-agent/os/firmware/third_party/font8x8/font8x8_basic.h')
+FONT = os.environ.get('DK_FONT', '/usr/share/fonts/X11/misc/6x13.pcf.gz')
 
 SESSION = r"""hamsh$ cat /proc/version
 Hamnix Micro 0.8 (Teensy 4.1 (NXP i.MX RT1062))
@@ -45,32 +46,28 @@ hamsh$ """
 
 
 def glyphs(path):
-    """The 128 glyphs of font8x8_basic.h: eight bytes each, bit 0 the left-most pixel."""
-    rows = re.findall(r'\{([^{}]*)\}', open(path).read().split('font8x8_basic[128][8]', 1)[1])
-    return [[int(v, 16) for v in r.split(',') if v.strip()] for r in rows[:128]]
+    """Cell bitmaps (6 x 13, mode 1) of the PCF font, by character code."""
+    f = PcfFontFile.PcfFontFile(gzip.open(path) if path.endswith('.gz') else open(path, 'rb'))
+    return {i: g[3] for i, g in enumerate(f.glyph) if g}
 
 
 def main(out, font_path=FONT):
     g = glyphs(font_path)
-    ink, paper = (18, 18, 22), (246, 246, 240)          # "black on white", as textcon draws it
-    im = Image.new('RGB', (COLS * CW, ROWS * CH), paper)
-    px = im.load()
-    lines = SESSION.split('\n')
-    lines = lines[-ROWS:]
+    ink, paper = (214, 218, 210), (12, 15, 20)        # one colour: the shell prints no colour codes
+    im = Image.new('RGB', (W, H), paper)
+    lines = SESSION.split('\n')[-ROWS:]
+    x0, y0 = 0, (H - ROWS * CH) // 2                    # 24 rows of 13 leave 8 pixel rows: 4 above, 4 below
     for row, line in enumerate(lines):
-        for col, ch in enumerate(line[:COLS]):
-            bits = g[ord(ch) & 0x7F]
-            for y in range(8):
-                for x in range(8):
-                    if bits[y] >> x & 1:
-                        for dy in (0, 1):
-                            px[col * CW + x, row * CH + y * 2 + dy] = ink
-    cx, cy = len(lines[-1]), len(lines) - 1             # the cursor: an inverse cell after the prompt
-    for y in range(CH):
-        for x in range(CW):
-            px[cx * CW + x, cy * CH + y] = ink
-    im.resize((COLS * CW * SCALE, ROWS * CH * SCALE), Image.NEAREST).save(out)
+        assert len(line) <= COLS, line
+        for col, ch in enumerate(line):
+            gl = g.get(ord(ch))
+            if gl is None or ch == ' ':
+                continue
+            im.paste(Image.new('RGB', gl.size, ink), (x0 + col * CW, y0 + row * CH), gl)
+    cx, cy = len(lines[-1]), len(lines) - 1             # the cursor: a block after the prompt
+    im.paste(ink, (x0 + cx * CW, y0 + cy * CH, x0 + cx * CW + CW, y0 + cy * CH + CH))
+    im.resize((W * SCALE, H * SCALE), Image.NEAREST).save(out)
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], *sys.argv[2:3])
+    main(sys.argv[1])

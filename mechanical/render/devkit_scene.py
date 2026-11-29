@@ -253,10 +253,11 @@ def feather(m, parent):
     u = f['usb']
     box('feather_usb', u['x'] + u['d'] / 2 - u['over'], u['y'], T, u['d'], u['w'], u['h'], m.steel, parent, 0.3)
     j = f['jst']
-    box('feather_jst', j['x'], j['y'], T, j['l'], j['w'], j['h'], m.white, parent, 0.2)
+    box('feather_jst', j['x'], j['y'], T, j['l'], j['w'], j['h'], m.black, parent, 0.2)
     mo = f['module']
-    box('feather_module_pcb', mo['x'], mo['y'], T, mo['l'], mo['w'], 0.8, S.mat('module_pcb', (0.05, 0.2, 0.08), 0.4), parent)
-    box('feather_module_shield', mo['x'] - 2.5, mo['y'], T + 0.8, mo['l'] - 5.0, mo['w'] - 0.8, mo['h'] - 0.8, m.tin, parent, 0.2)
+    # the module: a thin board of its own (dark, its antenna end bare) under a silver can
+    box('feather_module_pcb', mo['x'], mo['y'], T, mo['l'], mo['w'], 0.6, S.mat('module_pcb', (0.03, 0.03, 0.035), 0.4), parent)
+    box('feather_module_can', mo['x'] - 1.6, mo['y'], T + 0.6, mo['l'] - 3.6, mo['w'] - 0.6, mo['h'] - 0.6, m.tin, parent, 0.15)
     s = f['swd']
     box('feather_swd', s['x'], s['y'], T, s['l'], s['w'], s['h'], m.black, parent, 0.15)
     box('feather_neopixel', 5.0, 2.5, T, 5.0, 5.0, 1.5, m.white, parent, 0.2)
@@ -364,12 +365,12 @@ def usb_plug(name, start, direction, m, cable_pts, a_type=False):
         box(name + '_mould', 9.0, 0, -4.5, 18.0, 17.0, 9.0, m.cable, e, 1.2)
         tail = 18.0
     else:
-        box(name + '_metal', 3.0, 0, -1.1, 6.0, 6.8, 2.2, m.steel, e, 0.2)
-        box(name + '_mould', 11.5, 0, -2.6, 11.0, 10.5, 5.2, m.cable, e, 1.5)
-        box(name + '_relief', 20.0, 0, -1.8, 6.0, 5.0, 3.6, m.cable, e, 1.2)
-        tail = 23.0
+        box(name + '_metal', 2.5, 0, -0.9, 5.0, 6.8, 1.8, m.steel, e, 0.15)      # micro-B: 6.8 x 1.8 shell
+        box(name + '_mould', 9.5, 0, -2.2, 9.0, 8.0, 4.4, m.cable, e, 1.0)
+        box(name + '_relief', 16.5, 0, -1.6, 5.0, 4.6, 3.2, m.cable, e, 0.9)
+        tail = 18.5
     p0 = s + d * tail
-    rr = 1.6 if not a_type else 1.9
+    rr = 1.5 if not a_type else 1.9
     poly_tube(name + '_cable', [tuple(p0)] + [tuple(p) for p in cable_pts], rr, m.cable, floor=-30)
     return e
 
@@ -532,9 +533,9 @@ class Kit:
     def lineage_cards(self):
         m = self.m
         out = []
-        for name, text, x, y in (('card_feather', 'where it started', 150, -50), ('card_teensy', 'where it goes', 68, -50)):
-            c = box(name, x, y, 0, 46, 13, 0.3, m.card, None, 0.2)
-            t = S.text(name + '_text', text, x, y, 0.32, 4.6, m.ink)
+        for name, text, x, y in (('card_feather', 'first real board', 150, -50), ('card_teensy', 'next: Teensy 4.1 + 32 MB', 68, -50)):
+            c = box(name, x, y, 0, 58, 13, 0.3, m.card, None, 0.2)
+            t = S.text(name + '_text', text, x, y, 0.32, 4.2, m.ink)
             t.data.font = bpy.data.fonts.load('/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf', check_existing=True)
             out += [c, t]
         return out
@@ -557,7 +558,7 @@ def s_top(u):
 
 
 def s_hero(u):
-    return dict(target=(14, 4, 8), az=-26, el=34, dist=560, lens=55)
+    return dict(target=(4, 14, 8), az=22, el=31, dist=520, lens=55)
 
 
 def s_screen(u):
