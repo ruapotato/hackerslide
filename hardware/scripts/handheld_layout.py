@@ -90,6 +90,38 @@ def keys():
 
 # --- main board (under the keyboard)
 BOARD = dict(x0=WALL + 0.2, y0=WALL + 0.2, x1=BODY_W - WALL - 0.2, y1=PANEL_Y0 - 0.4, r=CORNER_R - WALL - 0.2)
+USB_X, USB_CUT = 46.0, (9.2, 5.9)                       # USB-C centre; its board cut-out (w, depth from the edge)
+JACK_X, JACK_Y, JACK_NOTCH = 2.5, 7.6, (7.6, 13.4)       # jack collar line, centre line; its notch at the left edge (w, depth):
+                                                        # the collar (2.5 mm) then ends flush with the body's outside
+
+
+def board_outline():
+    """Board edge as a polygon (layout coordinates, counter-clockwise): rounded rectangle, USB-C cut-out in the bottom
+    edge, jack notch in the left edge (which reaches into the bottom-left corner arc)."""
+    import math
+    b = BOARD
+    x0, y0, x1, y1, r = b['x0'], b['y0'], b['x1'], b['y1'], b['r']
+    jy, (jw, jd) = JACK_Y, JACK_NOTCH
+    (uw, ud), ux = USB_CUT, USB_X
+    pts = []
+
+    def arc(cx, cy, a0, a1, n=8):
+        for i in range(n + 1):
+            a = math.radians(a0 + (a1 - a0) * i / n)
+            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    pts += [(ux - uw / 2, y0), (ux - uw / 2, y0 + ud), (ux + uw / 2, y0 + ud), (ux + uw / 2, y0)]
+    arc(x1 - r, y0 + r, -90, 0)
+    arc(x1 - r, y1 - r, 0, 90)
+    arc(x0 + r, y1 - r, 90, 180)
+    yb = jy - jw / 2
+    a0 = 180 + math.degrees(math.asin((y0 + r - yb) / r)) if yb < y0 + r else 180
+    pts += [(x0, jy + jw / 2), (x0 + jd, jy + jw / 2), (x0 + jd, yb)]
+    if yb >= y0 + r:
+        pts.append((x0, yb))
+    arc(x0 + r, y0 + r, a0, 270)
+    return pts
+
+
 # KiCad page position of the layout origin: pcb x = PCB_X0 + x, pcb y = PCB_Y0 - y
 PCB_X0, PCB_Y0 = 50.0, 150.0
 

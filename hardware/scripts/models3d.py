@@ -181,6 +181,8 @@ MODELS = {
 
 
 def main(out):
+    import handheld_models
+    MODELS.update(handheld_models.models(sys.modules[__name__]))
     os.makedirs(out, exist_ok=True)
     for name, build in MODELS.items():
         asm = cq.Assembly(name=name.replace('.', '_'))

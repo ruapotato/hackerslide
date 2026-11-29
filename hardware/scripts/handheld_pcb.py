@@ -46,14 +46,14 @@ def P(x, y):
 BGA = (46.0, 27.0)
 PLACE = {
     'U1': (*BGA, 0, 'B'),
-    'J1': (46.0, 1.7 + 6.43, 180, 'B'),           # USB-C: datum line 6.43 mm in from the bottom edge
-    'J5': (1.7, 7.6, 270, 'B'),                  # jack in a notch at the left edge, plug from the left
+    'J1': (HL.USB_X, 1.7 + 6.43, 180, 'B'),           # USB-C: datum line 6.43 mm in from the bottom edge
+    'J5': (HL.JACK_X, HL.JACK_Y, 270, 'B'),                  # jack in a notch at the left edge, plug from the left
     'J7': (8.0, 31.5, 90, 'B'),                # microSD at the left edge, card from the left
-    'U16': (83.0, 13.0, 0, 'B'),              # ESP32-C6: antenna at the bottom edge, bottom-right corner
-    'J4': (70.0, 43.6, 0, 'B'),               # panel FPC, opening toward the top edge (the panel)
+    'U16': (82.0, 13.5, 0, 'B'),              # ESP32-C6: antenna at the bottom edge, bottom-right corner
+    'J4': (70.0, 41.8, 0, 'B'),               # panel FPC, opening toward the top edge (the panel)
     'J2': (24.0, 42.0, 0, 'B'),               # cell plug at the top edge
     'J6': (86.0, 43.0, 0, 'B'),                 # speaker wire pads at the top-right corner
-    'SW60': (88.4, 31.0, 270, 'B'),              # power key on the right edge
+    'SW60': (88.0, 31.0, 270, 'B'),              # power key on the right edge
     'SW61': (20.0, 6.0, 0, 'B'), 'SW62': (25.0, 6.0, 0, 'B'),     # pin-hole keys (back shell)
     'J3': (31.0, 5.4, 90, 'B'),                 # Tag-Connect, bottom margin
     'MK1': (36.8, 4.6, 0, 'B'),                 # microphone, port hole to the front
@@ -85,31 +85,10 @@ HEIGHT = {   # mm above the board face, from data sheets (for the body model); d
 
 
 def outline(B):
-    """Board edge: rounded rectangle with the USB-C cut-out (bottom edge) and the jack notch (left edge)."""
+    """Board edge (handheld_layout.board_outline): rounded rectangle, USB-C cut-out, jack notch."""
     b = HL.BOARD
-    x0, y0, x1, y1, r = b['x0'], b['y0'], b['x1'], b['y1'], b['r']
-    # jack notch: footprint rectangle 7.6 x 12.5 from its collar line, turned 90 deg, at the left edge
-    jy, jw, jd = PLACE['J5'][1], 7.6, 12.5
-    uw, ud = 9.2, 5.9                                  # USB cut-out (footprint Dwgs.User rectangle), centred on x = 46
-    ux = PLACE['J1'][0]
-    pts = []
-
-    def arc(cx, cy, a0, a1, n=8):
-        for i in range(n + 1):
-            a = math.radians(a0 + (a1 - a0) * i / n)
-            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
-    # counter-clockwise in layout coordinates (y up), starting at the bottom edge left of the USB cut-out
-    pts += [(ux - uw / 2, y0), (ux - uw / 2, y0 + ud), (ux + uw / 2, y0 + ud), (ux + uw / 2, y0)]
-    arc(x1 - r, y0 + r, -90, 0)
-    arc(x1 - r, y1 - r, 0, 90)
-    arc(x0 + r, y1 - r, 90, 180)
-    # the notch reaches into the bottom-left corner's arc: leave the arc where it meets the notch's lower edge
-    yb = jy - jw / 2
-    a0 = 180 + math.degrees(math.asin((y0 + r - yb) / r)) if yb < y0 + r else 180
-    pts += [(x0, jy + jw / 2), (x0 + jd, jy + jw / 2), (x0 + jd, yb)]
-    if yb >= y0 + r:
-        pts.append((x0, yb))
-    arc(x0 + r, y0 + r, a0, 270)
+    x0, y0, x1, y1 = b['x0'], b['y0'], b['x1'], b['y1']
+    pts = HL.board_outline()
     for a, c in zip(pts, pts[1:] + pts[:1]):
         B.line(P(*a), P(*c), pcbnew.Edge_Cuts, 0.05)
     B.region = (*P(x0 + 0.3, y1 - 0.3), *P(x1 - 0.3, y0 + 0.3))
@@ -251,6 +230,110 @@ def usb_pair(B):
     B.track('USB_DP', [vp, (xp, vp[1] + s_ * 0.26), (xp, yend)], W, pcbnew.F_Cu)
 
 
+def plane_vias(B, nets=('GND', '+3V3')):
+    """A via beside every SMD pad of a plane net (GND to In1, +3V3 to In2), at the first of 16 spots that is clear of
+    everything placed so far on either side, joined to the pad by a short track.  Leaves the router only the signals."""
+    n, miss = 0, []
+    for ref, fp in B.fps.items():
+        if ref == 'U1':
+            continue
+        side = 'B' if fp.IsFlipped() else 'F'
+        layer = pcbnew.B_Cu if side == 'B' else pcbnew.F_Cu
+        own = B.bbox(ref)
+        seen = set()
+        for pad in fp.Pads():
+            net = pad.GetNetname()
+            if net not in nets or pad.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
+                continue
+            x, y = MM(pad.GetPosition().x), MM(pad.GetPosition().y)
+            if (net, round(x, 1), round(y, 1)) in seen:
+                continue
+            seen.add((net, round(x, 1), round(y, 1)))
+            cx, cy = MM(fp.GetPosition().x), MM(fp.GetPosition().y)
+            out = math.atan2(y - cy, x - cx) if (abs(x - cx) + abs(y - cy)) > 0.05 else 0.0
+            ok = False
+            for dist in (0.7, 1.0, 1.4):
+                for k in (0, 1, -1, 2, -2, 3, -3, 4):
+                    a_ = out + k * math.pi / 4
+                    vx, vy = x + dist * math.cos(a_), y + dist * math.sin(a_)
+                    m = VIA_D / 2 + 0.15
+                    box = (vx - m, vy - m, vx + m, vy + m)
+                    rx0, ry0, rx1, ry1 = B.region
+                    if vx - m < rx0 or vy - m < min(ry0, ry1) or vx + m > rx1 or vy + m > max(ry0, ry1):
+                        continue
+                    hit = False
+                    for (sd, *o) in B.occupied:
+                        if tuple(o) == tuple(own) and sd == side:
+                            continue
+                        if not (box[2] <= o[0] or box[0] >= o[2] or box[3] <= o[1] or box[1] >= o[3]):
+                            hit = True
+                            break
+                    if hit or not path_clear(B, (x, y), (vx, vy), net, side) or forbidden(vx, vy):
+                        continue
+                    B.track(net, [(x, y), (vx, vy)], 0.2, layer)
+                    B.via(net, vx, vy, VIA_D, VIA_DRILL)
+                    n += 1
+                    ok = True
+                    break
+                if ok:
+                    break
+            if not ok:
+                miss.append((ref, pad.GetNumber(), net))
+    return n, miss
+
+
+_PADS = None
+
+
+def path_clear(B, a, v, net, side):
+    """the stub (0.2 mm, on the pad's side) and the via (both sides) keep 0.12 mm from every pad of another net"""
+    global _PADS
+    if _PADS is None:
+        _PADS = []
+        for f in B.b.GetFootprints():
+            for p in f.Pads():
+                bb = p.GetBoundingBox()
+                _PADS.append((MM(bb.GetLeft()), MM(bb.GetTop()), MM(bb.GetRight()), MM(bb.GetBottom()), p.GetNetname(),
+                              p.IsOnLayer(pcbnew.F_Cu), p.IsOnLayer(pcbnew.B_Cu), p.GetDrillSize().x > 0))
+    def d_box(px, py, b):
+        dx = max(b[0] - px, 0, px - b[2]); dy = max(b[1] - py, 0, py - b[3])
+        return math.hypot(dx, dy)
+    for b in _PADS:
+        if b[4] == net and b[4]:
+            continue
+        if d_box(*v, b) < VIA_D / 2 + 0.12 or (b[7] and d_box(*v, b) < VIA_D / 2 + 0.35):
+            return False
+        if (side == 'F' and b[5]) or (side == 'B' and b[6]):
+            for t in (0.25, 0.5, 0.75):
+                if d_box(a[0] + t * (v[0] - a[0]), a[1] + t * (v[1] - a[1]), b) < 0.1 + 0.13:
+                    return False
+    return True
+
+
+def forbidden(vx, vy):
+    """the ESP32-C6 antenna keep-out, the USB-C cut-out and the jack notch (with edge clearance)"""
+    x, y = vx - HL.PCB_X0, HL.PCB_Y0 - vy
+    ex, ey = PLACE['U16'][0], PLACE['U16'][1]
+    if x > ex - 21.6 - 0.5 and y < ey - 5.6 + 0.5:      # the footprint's keep-out: 21.6 mm each side, from 5.6 mm off centre
+        return True
+    if abs(x - PLACE['J1'][0]) < 4.6 + 0.6 and y < 1.7 + 5.9 + 0.6:
+        return True
+    if x < 1.7 + HL.JACK_NOTCH[1] + 0.6 and abs(y - PLACE['J5'][1]) < 3.8 + 0.6:
+        return True
+    return False
+
+
+def pad_clear(fp, vx, vy, net, m):
+    """the via spot keeps clear of the part's own pads of other nets"""
+    for p in fp.Pads():
+        if p.GetNetname() == net:
+            continue
+        bb = p.GetBoundingBox()
+        if not (vx + m <= MM(bb.GetLeft()) or vx - m >= MM(bb.GetRight()) or vy + m <= MM(bb.GetTop()) or vy - m >= MM(bb.GetBottom())):
+            return False
+    return True
+
+
 def build(bdir, do_route=False):
     B = Board(os.path.join(bdir, 'netlist.json'), layers=4, thickness=HL.PCB_T)
     B.margin = 0.1
@@ -307,6 +390,8 @@ def build(bdir, do_route=False):
         net = list(comp[ref]['pads'].values())[0]
         a = next((a for a in ANCHORS if net in nets_of[a]), 'U1')
         B.pack([ref], *P(*ANCHORS[a]), side='B')
+    nv, miss = plane_vias(B)
+    print(f'plane vias: {nv}; pads left to the router: {len(miss)}')
     # ---- planes
     poly = [P(*q) for q in pts]
     B.zone('GND', pcbnew.In1_Cu, poly, clearance=0.15)
@@ -334,16 +419,50 @@ def write_placement(path, bdir):
     out = []
     for fp in b.GetFootprints():
         ref = fp.GetReference()
-        bb = fp.GetCourtyard(pcbnew.B_CrtYd if fp.IsFlipped() else pcbnew.F_CrtYd).BBox()
-        if bb.GetWidth() == 0:
-            bb = fp.GetBoundingBox(False)
-        x0, y0 = MM(bb.GetLeft()) - HL.PCB_X0, HL.PCB_Y0 - MM(bb.GetBottom())
-        x1, y1 = MM(bb.GetRight()) - HL.PCB_X0, HL.PCB_Y0 - MM(bb.GetTop())
+        # the part's body: its Fab outline where it has one (the ESP32 module's courtyard includes the antenna keep-out),
+        # else its courtyard less 0.1 mm
+        fab = pcbnew.B_Fab if fp.IsFlipped() else pcbnew.F_Fab
+        xs, ys = [], []
+        for g in fp.GraphicalItems():
+            if g.GetLayer() == fab and g.GetClass() != 'PCB_TEXT' and g.GetClass() != 'PCB_FIELD':
+                gb = g.GetBoundingBox()
+                xs += [MM(gb.GetLeft()), MM(gb.GetRight())]; ys += [MM(gb.GetTop()), MM(gb.GetBottom())]
+        if xs and ref not in ('J1', 'J5'):
+            l_, r_, t_, b_ = min(xs), max(xs), min(ys), max(ys)
+        else:
+            bb = fp.GetCourtyard(pcbnew.B_CrtYd if fp.IsFlipped() else pcbnew.F_CrtYd).BBox()
+            if bb.GetWidth() == 0:
+                bb = fp.GetBoundingBox(False)
+            l_, r_, t_, b_ = MM(bb.GetLeft()) + 0.1, MM(bb.GetRight()) - 0.1, MM(bb.GetTop()) + 0.1, MM(bb.GetBottom()) - 0.1
+        x0, y0 = l_ - HL.PCB_X0, HL.PCB_Y0 - b_
+        x1, y1 = r_ - HL.PCB_X0, HL.PCB_Y0 - t_
         h = HEIGHT.get(ref, 0.35 if ref.startswith('SW') and not fp.IsFlipped() else 0.6)
         out.append(dict(ref=ref, value=fp.GetValue(), side='B' if fp.IsFlipped() else 'F', x0=round(x0, 3), y0=round(y0, 3),
                         x1=round(x1, 3), y1=round(y1, 3), h=h))
     json.dump(sorted(out, key=lambda d: d['ref']), open(os.path.join(bdir, 'placement.json'), 'w'), indent=0)
 
 
+def route(bdir, passes=None):
+    """Finish the routing with the repo's grid router (gridroute.py) on F.Cu and B.Cu (In1 is the ground plane, In2 the
+    3.3 V plane, so the router leaves those alone), then close the loop with KiCad's DRC (pcbgen.finish_routing)."""
+    import subprocess
+    board = os.path.join(os.path.abspath(bdir), 'handheld.kicad_pcb')
+    gr = os.path.join(HERE, 'gridroute.sh')
+    common = ['--layers', 'F.Cu,B.Cu', '--via', str(VIA_D), '--drill', str(VIA_DRILL), '--edge', '0.3']
+    for extra in passes or (['--width', '0.12', '--clearance', '0.15', '--power-width', '0.3'],
+                            ['--width', '0.1', '--clearance', '0.13', '--power-width', '0.25', '--stitch'],
+                            ['--width', '0.1', '--clearance', '0.12', '--power-width', '0.2', '--stitch']):
+        subprocess.run([gr, os.path.abspath(bdir), 'handheld'] + common + extra, check=True)
+    set_project_rules(board.replace('.kicad_pcb', '.kicad_pro'), RULES, CLASSES, PATTERNS)
+    state = finish_routing(board, common + ['--width', '0.1', '--power-width', '0.2', '--stitch'], (0.13, 0.12))
+    set_project_rules(board.replace('.kicad_pcb', '.kicad_pro'), RULES, CLASSES, PATTERNS)
+    return state
+
+
 if __name__ == '__main__':
-    print(build(sys.argv[1], '--route' in sys.argv))
+    if '--route-only' in sys.argv:
+        print('errors, unconnected:', route(sys.argv[1]))
+    else:
+        print(build(sys.argv[1]))
+        if '--route' in sys.argv:
+            print('errors, unconnected:', route(sys.argv[1]))
