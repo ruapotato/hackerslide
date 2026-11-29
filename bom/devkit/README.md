@@ -69,9 +69,12 @@ alone would also do.
 ## Wiring drawn in the renders (a proposal, untested)
 
 The wiring is drawn so the pictures look plausible. It is not a tested pin map.
-The scene routes every wire so that it clears the breadboard, the boards, the
-headers and the other wires. `devkit_scene.py ... --check` prints any wire that
-touches something.
+The jumpers are loose: each has its own seeded length (12-13 cm between its
+housings), its housings sit at slightly different angles, and its shape is settled
+by a small rope relaxation (`devkit_wires.py`: gravity, length, bending stiffness,
+the mat, the parts' boxes, clearance to the other wires). `devkit_scene.py ...
+--check` reports any wire that touches a part (none) or another wire (some touch
+where they cross, which is allowed).
 
 | Display pin | Teensy 4.1 | | Keyboard wire | Teensy 4.1 |
 |---|---|---|---|---|

@@ -19,6 +19,7 @@ import os
 import sys
 
 import bpy
+import numpy as np
 from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -436,6 +437,22 @@ def ribbon(centre, o):
     return out
 
 
+def points_tube(name, pts, radius, material):
+    """A wire through the given points as they are (already smooth)."""
+    cu = bpy.data.curves.new(name, 'CURVE')
+    cu.dimensions = '3D'
+    sp = cu.splines.new('POLY')
+    sp.points.add(len(pts) - 1)
+    for p, v in zip(sp.points, pts):
+        p.co = (v[0], v[1], v[2], 1)
+    cu.bevel_depth = radius
+    cu.bevel_resolution = 3
+    cu.use_fill_caps = True
+    o = S.link(bpy.data.objects.new(name, cu))
+    o.data.materials.append(material)
+    return o
+
+
 def wire(name, pts, colour, m, r=0.65):
     poly_tube(name, pts, r, m.wires[colour])
 
@@ -480,12 +497,14 @@ class Kit:
         return world(self.bb, (x, D.BB_COLS[col], D.BREADBOARD['H']))
 
     def wires(self, dpins, grove_exit):
-        """Jumpers from the display's header to the breadboard, and the keyboard's 4-wire cable.
+        """Loose Dupont jumpers from the display's header to the breadboard, and the keyboard's 4-wire cable.
 
-        On the mat the wires keep the order of the display's pins, each to its own landing point beside the
-        breadboard, so none cross there.  From the landing point a wire rises, runs level at its own height to
-        above its hole and drops straight into the housing; route() picks each wire the lowest height at which it
-        touches neither a part nor a wire already placed, and check_wires() tests the result."""
+        Each jumper has its own seeded length (about 12-13 cm between its housings, so it has slack), its housings
+        sit at slightly different angles, and its shape is settled by devkit_wires.relax(): gravity, length,
+        bending stiffness, the mat, the parts' boxes and a wire's thickness of clearance to every other wire.
+        check_wires() tests the result."""
+        import random
+        import devkit_wires as DW
         m = self.m
         left, right = -1, 1
         # Display pin -> (Teensy row, pin index from the USB end, breadboard column, colour).  A proposal drawn for
@@ -495,73 +514,62 @@ class Kit:
                 'SCK': (left, 13, 0, 'blue'), 'LED': (right, 8, 9, 'white'), 'SDO': (right, 13, 9, 'purple'),
                 'CTP_SCL': (left, 10, 0, 'grey'), 'CTP_RST': (left, 6, 0, 'brown'), 'CTP_SDA': (left, 9, 0, 'white'),
                 'CTP_INT': (left, 5, 0, 'orange')}
-        land_x = D.LAYOUT['breadboard'][0] - D.BREADBOARD['W'] / 2 - 9.0     # landing points: 9 mm off the edge
         self.housings = {}
         specs = []
 
-        def housing(name, p, male):
-            q = jumper_end(name, p, m, male)
-            x, y, z = p
-            self.housings[name] = (x - 1.25, y - 1.25, z, x + 1.25, y + 1.25, z + 12.0) if male else \
-                (x - 1.25, y - 1.25, z - 14.0, x + 1.25, y + 1.25, z)
-            return q
+        def housing(name, pivot, axis, male):
+            """A Dupont housing on a pin, tilted along axis (a unit vector near +Z); returns where the wire leaves it."""
+            ax = Vector(axis).normalized()
+            o = box(name, 0, 0, 0 if male else -14.0, 2.5, 2.5, 12.0 if male else 14.0, m.black, None, 0.15)
+            o.location = pivot
+            o.rotation_euler = Vector((0, 0, 1)).rotation_difference(ax).to_euler()
+            if male:
+                boxes(name + '_pin', [(pivot[0] - 0.3, pivot[1] - 0.3, pivot[2] - 3.0, pivot[0] + 0.3, pivot[1] + 0.3, pivot[2] + 0.5)], m.gold)
+            rot = o.rotation_euler.to_matrix()
+            zs = (0.0, 12.0) if male else (-14.0, 0.0)
+            cs = [Vector(pivot) + rot @ Vector((x, y, z)) for x in (-1.25, 1.25) for y in (-1.25, 1.25) for z in zs]
+            self.housings[name] = (min(c.x for c in cs), min(c.y for c in cs), min(c.z for c in cs),
+                                   max(c.x for c in cs), max(c.y for c in cs), max(c.z for c in cs))
+            return Vector(pivot) + ax * (12.0 if male else -14.0), ax
 
         used = [(k, n) for k, n in enumerate(D.DISPLAY['pins']) if n in plan]
-        for j, (k, name) in enumerate(used):
+        for k, name in used:
             row, idx, col, colour = plan[name]
+            rng = random.Random(f'jumper-{k}')
             px, py = dpins[k]
-            sx, sy, sz = housing(f'dj_f{k}', world(self.display, (px, py, -2.5)), male=False)
-            hole = housing(f'dj_m{k}', self.hole(idx, row, col), male=True)
-            ya = 44.0 - 2.5 * j
-            r = 0.65
-            mat = [(sx, sy, sz), (sx + 0.6, sy, sz - 1.6), (sx + 5, sy, r), (lerp(sx, land_x, 0.6), lerp(sy, ya, 0.6), r),
-                   (land_x, ya, r)]
-            specs.append(dict(name=f'dj_w{k}', mat=mat, hole=hole, r=r, colour=colour, own=(f'dj_f{k}', f'dj_m{k}'),
-                              rank=0 if row == left else 1))
-        # the keyboard's 4-wire cable: G (black), 5V (red, to 3.3 V here: see the README), SDA (yellow), SCL (white)
+            s, sax = housing(f'dj_f{k}', tuple(world(self.display, (px, py, -2.5))), DW.tilt_x(rng, 12, sign=1), male=False)
+            e, eax = housing(f'dj_m{k}', tuple(self.hole(idx, row, col)), DW.tilt_x(rng, 10), male=True)
+            length = max(rng.uniform(118, 134), 1.3 * (e - s).length)
+            specs.append(dict(name=f'dj_w{k}', start=tuple(s), dstart=tuple(-sax), end=tuple(e), dend=tuple(eax),
+                              length=length, r=0.65, colour=colour, own=(f'dj_f{k}', f'dj_m{k}'), lead=[]))
+        # the keyboard's 4-wire cable: G (black), 5V (red, to 3.3 V here: see the README), SDA (yellow), SCL (white).
+        # Flat as far as the breadboard's corner, then four loose wires.
         gx, gy, gz = grove_exit
         r = 0.55
         centre = [(gx - 6, gy, 2.5), (gx - 13, gy, r), (-114, -64, r), (-114, -84, r), (-100, -100, r), (-30, -101, r),
-                  (10, -86, r), (24, -62, r), (27, -30, r), (28, -16, r)]
+                  (10, -86, r), (22, -66, r), (26, -50, r), (28, -38, r)]
+        statics = []
         for i, (colour, idx) in enumerate((('black', 14), ('red', 2), ('yellow', 8), ('white', 7))):
             o = (i - 1.5) * 1.5
-            hole = housing(f'kb_m{i}', self.hole(idx, left, 0), male=True)
-            ya = 10.0 - 1.6 * i
-            mat = [(gx, gy + o, gz)] + ribbon(centre, o) + [(28 + o, ya - 6, r), (29.5 + o, ya - 1.2, r), (land_x, ya, r)]
-            specs.append(dict(name=f'kb_w{i}', mat=mat, hole=hole, r=r, colour=colour, own=(f'kb_m{i}',), rank=0))
-        self.route(specs)
-        for sp in specs:
-            wire(sp['name'], sp['final'], sp['colour'], m, r=sp['r'])
-        self.wire_specs = specs
-
-    @staticmethod
-    def path(sp, h):
-        """The wire's control points with its level run at height h."""
-        ax, ay, _ = sp['mat'][-1]
-        ex, ey, ez = sp['hole']
-        # straight up from the landing point, then east 6 mm (clear of the other risers), then level to the hole
-        b = Vector((ax + 7.0, ay, 0))
-        u = Vector((ex - b.x, ey - b.y, 0)).normalized()
-        air = [(ax + 0.6, ay, 3.0), (ax + 1.2, ay, h - 3.0), (ax + 3.0, ay, h), (b.x, b.y, h), (b.x + 3 * u.x, b.y + 3 * u.y, h),
-               (ex - 4.0 * u.x, ey - 4.0 * u.y, h), (ex, ey, h - 3.0), (ex, ey, ez + 1.5), (ex, ey, ez)]
-        return sp['mat'] + air
-
-    def route(self, specs):
+            rng = random.Random(f'kb-{i}')
+            lead = spline([(gx, gy + o, gz)] + ribbon(centre, o), floor=r)
+            e, eax = housing(f'kb_m{i}', tuple(self.hole(idx, left, 0)), DW.tilt_x(rng, 10), male=True)
+            s = lead[-1]
+            length = max(rng.uniform(95, 110), 1.45 * (e - s).length)
+            specs.append(dict(name=f'kb_w{i}', start=tuple(s), dstart=tuple((lead[-1] - lead[-4]).normalized()), end=tuple(e),
+                              dend=tuple(eax), length=length, r=r, colour=colour, own=(f'kb_m{i}',), lead=lead))
+            statics.append((np.array([tuple(p) for p in lead[:-24]]), r))
         obs = self.obstacles()
-        placed = []
-        for sp in sorted(specs, key=lambda q: q['rank']):
-            for level in range(40):
-                h = 24.0 + 1.5 * level
-                sp['final'] = self.path(sp, h)
-                sp['samples'] = spline(sp['final'], floor=sp['r'])
-                sp['level'] = level
-                hit = self.hits(sp, obs)
-                near = [q['name'] for q in placed if self.min_dist(sp, q) < sp['r'] + q['r'] + 0.15]
-                if not hit and not near:
-                    break
-                if os.environ.get('DK_DEBUG') == sp['name']:
-                    print('ROUTE', sp['name'], level, [n for n, _ in hit], near, flush=True)
-            placed.append(sp)
+        shapes = DW.relax_cached(specs, obs, statics, A, log=lambda t: print(t, flush=True))
+        for sp, pts in zip(specs, shapes):
+            body = [Vector(p) for p in pts]
+            sp['final'] = sp['lead'][:-1] + body
+            dense = []
+            for a_, b_ in zip(sp['final'][:-1], sp['final'][1:]):
+                dense += [a_, (a_ + b_) * 0.5]
+            sp['samples'] = dense + [sp['final'][-1]]
+            points_tube(sp['name'], sp['final'], sp['r'], m.wires[sp['colour']])
+        self.wire_specs = specs
 
     @staticmethod
     def hits(sp, obs):
@@ -577,13 +585,11 @@ class Kit:
 
     @staticmethod
     def closest(a, b):
-        best = (1e9, None)
-        for p in a['samples'][::2]:
-            for q in b['samples'][::2]:
-                d = (p - q).length
-                if d < best[0]:
-                    best = (d, p)
-        return best
+        A = np.array([tuple(p) for p in a['samples']])
+        B = np.array([tuple(p) for p in b['samples']])
+        d = np.sqrt(((A[:, None, :] - B[None, :, :]) ** 2).sum(-1))
+        i, j = np.unravel_index(np.argmin(d), d.shape)
+        return float(d[i, j]), Vector(A[i])
 
     @classmethod
     def min_dist(cls, a, b):
@@ -611,6 +617,9 @@ class Kit:
         fx, fy, _ = D.LAYOUT['feather']
         f = D.FEATHER
         out.append(('feather', fx - f['W'] / 2, fy - f['L'] / 2 - 1, 0, fx + f['W'] / 2, fy + f['L'] / 2 + 1, 15.0))
+        out.append(('teensy_usb_plug', tx - 4.5, by + t['L'] / 2, bb['H'], tx + 4.5, by + t['L'] / 2 + 22.0, 17.5))
+        for name, x, y in (('card_feather', 150, -50), ('card_teensy', 68, -50)):
+            out.append((name, x - 29, y - 6.5, 0, x + 29, y + 6.5, 0.3))
         for name, (x0, y0, z0, x1, y1, z1) in self.housings.items():
             out.append((name, x0, y0, z0, x1, y1, z1))
         return out
@@ -629,8 +638,7 @@ class Kit:
                 if dmin < a['r'] + b['r'] + 0.1:
                     bad += 1
                     print(f'CHECK {a["name"]} touches {b["name"]} ({dmin:.2f} mm) at ({p.x:.1f}, {p.y:.1f}, {p.z:.1f})')
-        levels = {sp['name']: sp['level'] for sp in self.wire_specs if sp['level']}
-        print(f'CHECK done: {bad} problems; layers {levels}', flush=True)
+        print(f'CHECK done: {bad} problems', flush=True)
         return bad
 
     def cables(self):
