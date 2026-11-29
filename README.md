@@ -3,12 +3,14 @@
 A pocketable Linux handheld in the spirit of the Nokia N810: landscape screen, slide-out QWERTY keyboard with a
 D-pad, an off-the-shelf CM4-format compute module on a custom carrier board. Open hardware.
 
-> **Direction change, 2026-11-27.** `main` is turning from a Linux handheld into a **hack pad**: the same slider
-> body and thumb keyboard around a powerful microcontroller instead of a Linux module, built as a radio and hardware
-> multi-tool (sub-GHz, NFC, software-defined radio as far as is reasonable), with its own firmware, MicroPython, and
-> music and audiobook playback. See [decisions/0009](docs/decisions/0009-hack-pad.md). The Linux handheld described
-> below is complete as a design and lives on the branch [`linux-handheld`](https://github.com/ruapotato/hackerslide/tree/linux-handheld);
-> everything below this note still describes it until the new design replaces it.
+> **Direction change, 2026-11-29.** `main` now targets the **Hamnix handheld**: a thin, BlackBerry-style device
+> (screen above a tact-switch keyboard, the board beside the battery, the screen over it) built around the NXP
+> i.MX RT1062 and running [Hamnix Micro](https://github.com/ruapotato/hamnix-micro), with a development kit from
+> off-the-shelf parts first. See [decisions/0010](docs/decisions/0010-hamnix-handheld.md). The earlier designs are
+> complete on their branches: the hack pad (RT1176, e-paper, slider, SDR) on
+> [`hack-pad`](https://github.com/ruapotato/hackerslide/tree/hack-pad), the Linux handheld on
+> [`linux-handheld`](https://github.com/ruapotato/hackerslide/tree/linux-handheld). Everything below this note still
+> describes the Linux handheld until the new design replaces it.
 
 **Status: rev 0.1 is designed and checked as far as it can be without parts. Nothing has been built or tested:
 the first boards are the test.**

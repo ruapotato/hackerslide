@@ -14,6 +14,9 @@ and a 50-key I2C keyboard of the M5Stack CardKB kind.
 
 - **A new device, separate from the hack pad** ([0009](0009-hack-pad.md)),
   which stays as recorded. Working name: the Hamnix handheld.
+- **It becomes `main`** (David, later the same day: "This becomes the new
+  main the other gets a branch"). The hack pad continues on the branch
+  `hack-pad`; its files stay on `main` until the new design replaces them.
 - **Form:** BlackBerry style: screen above, keyboard below, in one flat body;
   the board sits next to the battery and the screen lies over the battery.
   Purpose: to run Hamnix Micro in a very power-efficient way. "As thin as

@@ -1,6 +1,7 @@
 # 0009 From Linux handheld to hack pad
 
-**Status:** direction decided (David, 2026-11-27). Architecture and parts not yet chosen.
+**Status:** superseded on `main` by [0010](0010-hamnix-handheld.md) (David, 2026-11-29: "This becomes the new main the
+other gets a branch"). The hack pad continues on the branch `hack-pad`.
 
 ## Context
 
