@@ -13,4 +13,4 @@ One record per decision in section 3 of the brief: context, options, choice, why
 | [0006](0006-cellular.md) | Cellular | Not in v1 |
 | [0007](0007-body-slider-thermals.md) | Body, slider, thermals | Decided for rev 0.1 |
 | [0008](0008-licence.md) | Licence | Decided |
-| [0010](0010-hamnix-handheld.md) | Hamnix handheld (BlackBerry style) and dev kit: the target of `main` | Direction decided |
+| [0010](0010-hamnix-handheld.md) | Hamnix handheld (BlackBerry style) and dev kit: the target of `main` | Direction decided; phase 1 parts and feasibility proposed |

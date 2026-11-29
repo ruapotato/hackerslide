@@ -45,15 +45,27 @@ and a 50-key I2C keyboard of the M5Stack CardKB kind.
 
 ## Open
 
-- Whether 4 layers are enough under a 196-ball 0.8 mm BGA; how the board is
-  programmed without the Teensy's loader chip (NXP's ROM loader over USB, or
-  a loader chip if PJRC sells one for custom boards).
-- Radio parts: Wi-Fi/Bluetooth module, and an 802.11ah module, under the stock
-  rule (the parts rule: in production, orderable in ones, listed
-  stock).
-- Audio codec or amplifier, microphone, charger and fuel gauge, battery.
-- Key layout and switch part (thinnest tact switch in stock).
-- Thickness: the stack will be computed and put to David.
+Phase 1 research done 2026-11-29: [parts survey](../handheld/parts-survey.md),
+[feasibility](../handheld/feasibility.md), [draft BOM](../../bom/handheld/handheld-bom-draft.csv).
+Proposals below await David; nothing is laid out.
+
+- **4 layers: yes** for the 12 x 12 mm, 0.8 mm RT1062 (MIMXRT1062DVJ6B, DigiKey 468;
+  JLCPCB 1) with 0.25/0.45 mm through vias and no via-in-pad; 90 signals needed, 28 of them
+  in inner rings. **2 layers: no.** The 0.65 mm package JLCPCB stocks only at its minimum rules.
+- **Programming: NXP's ROM serial downloader** (USB HID 1FC9:0135, `sdphost` from NXP's
+  BSD-3 SPSDK or our own script), stage-0 + flasher in NOR for self-update, a RECOVERY key on
+  BOOT_MODE1 (never blow BT_FUSE_SEL). PJRC sells its MKL02 loader chip ($6.25, no stock
+  figure shown); not needed.
+- Proposed parts: 2 x APS6404L (16 MB; the 16 MB ISSI chip has no stock), W25Q128JV,
+  TPS63802 + TPS7A0230, BQ24074 + MAX17048, Jauch LP305166JH (3.3 mm, 1,200 mAh),
+  G-Switch 0.35 mm keys (Alps 0.6 mm fall-back), ESP32-C6-MINI-1 as network co-processor,
+  MAX98357A + ICS-43434 + 15 x 11 mm speaker, Molex 1.42 mm microSD, Displaytech
+  DT035CTFT-IPS-SHB-PTS (ST7796U with touch; the kit's bare glass is not orderable).
+- For David: touch or not (10.1 vs 8.7 mm); cell 1,200 or 1,950 mAh; headphone jack or not;
+  Bluetooth Classic audio (needs the original ESP32) or LE only; HaLow now or later (one module
+  in stock, closed driver library); key layout.
+- **Thickness** (David's decision): about 10.1 mm with the recommended parts (keyboard zone
+  5.75 mm, screen zone 10.1 mm); 8.7 mm without touch; BlackBerry Q10 10.35 mm, hack pad 15.4 mm.
 
 ## Rules that still hold
 
