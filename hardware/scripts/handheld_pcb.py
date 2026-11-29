@@ -72,6 +72,10 @@ PLACE = {
     'U19': (18.5, 35.5, 90, 'B'),               # card supply switch
     'U20': (16.0, 29.0, 90, 'B'), 'U21': (19.5, 29.0, 90, 'B'),
 }
+# VDD_SOC (core) capacitors in a column just left of the BGA, from L1 down: the In2 VDD_SOC island reaches them
+VDD_SOC_CAPS = ['C305', 'C306', 'C307', 'C308', 'C309', 'C310', 'C311', 'C312']
+for _i, _r in enumerate(VDD_SOC_CAPS):
+    PLACE[_r] = (37.9, 32.6 - 1.25 * _i, 0, 'B')
 # packed parts: ref prefix rules -> anchor (layout); parts are sorted to their anchor by the nets they share
 ANCHORS = {'U1': BGA, 'U2': (32.5, 30.5), 'U3': (34.5, 21.5), 'U4': (34.5, 17.0), 'Y1': (55.0, 35.0), 'Y2': (50.5, 36.2),
            'J1': (46.0, 10.0), 'U8': (8.0, 41.5), 'U10': (14.0, 41.5), 'U11': (29.5, 40.0), 'U9': (29.5, 43.0), 'U5': (55.0, 31.0),
@@ -230,7 +234,7 @@ def usb_pair(B):
     B.track('USB_DP', [vp, (xp, vp[1] + s_ * 0.26), (xp, yend)], W, pcbnew.F_Cu)
 
 
-def plane_vias(B, nets=('GND', '+3V3')):
+def plane_vias(B, nets=('GND', '+3V3', 'VDD_SOC')):
     """A via beside every SMD pad of a plane net (GND to In1, +3V3 to In2), at the first of 16 spots that is clear of
     everything placed so far on either side, joined to the pad by a short track.  Leaves the router only the signals."""
     n, miss = 0, []
@@ -394,11 +398,16 @@ def build(bdir, do_route=False):
     print(f'plane vias: {nv}; pads left to the router: {len(miss)}')
     # ---- planes
     poly = [P(*q) for q in pts]
-    B.zone('GND', pcbnew.In1_Cu, poly, clearance=0.15)
-    B.zone('+3V3', pcbnew.In2_Cu, poly, clearance=0.15)
+    # planes at 0.1 mm clearance and 0.12 mm minimum width, so they stay joined between the 0.8 mm BGA via grid
+    B.zone('GND', pcbnew.In1_Cu, poly, clearance=0.1, min_width=0.12)
+    B.zone('+3V3', pcbnew.In2_Cu, poly, clearance=0.1, min_width=0.12)
     bx, by = P(*BGA)
-    B.zone('VDD_SOC', pcbnew.In2_Cu, [(bx - 2.0, by - 2.4), (bx + 2.0, by - 2.4), (bx + 2.0, by + 2.0), (bx - 2.0, by + 2.0)],
-           priority=2, clearance=0.15)
+    # VDD_SOC island on In2: under the BGA's core balls, a corridor out to the left and the capacitor column with L1
+    soc = [P(x, y) for (x, y) in ((35.8, 36.4), (39.4, 36.4), (39.4, 29.4), (BGA[0] + 2.2, 29.4), (BGA[0] + 2.2, 24.6),
+                                  (39.4, 24.6), (39.4, 22.6), (35.8, 22.6))]
+    B.zone('VDD_SOC', pcbnew.In2_Cu, soc, priority=2, clearance=0.1, min_width=0.12)
+    # and the capacitor column joined on B.Cu, with L1's output
+    B.track('VDD_SOC', [B.pad_xy('C312', '1'), B.pad_xy('C305', '1'), B.pad_xy('L1', '2')], 0.4, pcbnew.B_Cu)
     B.zone('GND', pcbnew.B_Cu, poly, clearance=0.15)
     B.zone('GND', pcbnew.F_Cu, poly, clearance=0.15)
     # ESP32-C6 antenna: no copper under it on any layer (the footprint's own keep-out covers the area past the edge)
