@@ -200,3 +200,33 @@ and USB 9P, flash storage, and a much smaller shell.
 On 2026-11-28 David renamed the system and its repository to **Hamnix Micro** (`hamnix-micro`). Its earlier
 name, used in commits before that date, was "Hack" + "OS" in one word (repository `hackos`); he found that name overloaded.
 This file was reworded to match.
+
+## Shell memory, flash storage, self-update (2026-11-28)
+
+`hamnix-micro` main at `412c23a`. All four suites pass from a clean build.
+
+- **Fork carried out:** the patch scheme over borrowed Hamnix files is gone;
+  they are ordinary source, with sizes as per-board configuration
+  (`docs/PROVENANCE.md`). The Adder compiler gained named constants as array
+  lengths (`ruapotato/adder`, branch `cortex-m7`).
+- **Shell memory:** 112 KB → 28 KB at an idle prompt on the Feather, measured
+  on the real board (`MemFree` 166 kB of 225). Checked against 0.8 command by
+  command: 1,104 of 1,119 identical, 15 intended differences; no limit lower
+  than 0.8 (`docs/shell-memory.md`). No command removed.
+- **Flash storage:** the Feather's 2 MB QSPI flash holds a power-cut-safe file
+  system at `/n/flash` (`docs/flash.md`); run on the real board.
+- **Self-update:** `tools/hmflash.py` installs a system image over the console
+  cable, with a trial start under a watchdog and a confirmation
+  (`docs/update.md`). Run on the real board, including full different images;
+  a power cut and a bad image were run in the emulator only. The first
+  install needs the UF2 drive once.
+- **Faults found on the real board and fixed:** the line after a burst of
+  background jobs could not start a program; jobs outside the job table kept
+  kernel process slots; input redirected from `/proc` hung on the keyboard; a
+  redirect that could not be opened was silently ignored.
+
+Queue: USB console and USB 9P; device files for robots (PWM, ADC, pin-change
+read, SPI, second UART, servo); Teensy 4.1 preparation (David ordered a
+Teensy 4.1 with 32 MB PSRAM, a 3.5" ST7796U SPI display and an I2C keyboard
+on 2026-11-28); a review of the original Hamnix graphical stack; display,
+terminal and keyboard for a handheld.
