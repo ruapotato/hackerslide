@@ -1,0 +1,349 @@
+"""Hamnix handheld main board: outline, placement, BGA fan-out, critical nets, planes; optional routing.
+
+  python3 handheld_pcb.py ../handheld [--route]      (after handheld_design.py has written netlist.json)
+
+Board: 4 layers, 0.8 mm (F.Cu signal + key switches / In1.Cu GND / In2.Cu +3V3 with a VDD_SOC island / B.Cu parts and
+signal).  The board lies under the keyboard (handheld_layout.BOARD): key switches on the top (F) side, every other part on
+the bottom (B) side, facing the back shell (6.6 mm of room there).  Rules: JLCPCB standard 4-layer, 0.1 mm track/space,
+vias 0.45 mm on a 0.25 mm drill, no via in pad.
+
+Also writes hardware/handheld/placement.json (every part's position, side, size and height) for the body model.
+"""
+import json
+import math
+import os
+import sys
+
+import pcbnew
+
+import handheld_layout as HL
+from pcbgen import Board, finish_routing, save_scripted, set_project_rules
+
+MM = pcbnew.ToMM            # internal units -> mm (pcbgen's MM goes the other way)
+HERE = os.path.dirname(os.path.abspath(__file__))
+VIA_D, VIA_DRILL = 0.45, 0.25
+RULES = {'min_clearance': 0.1, 'min_track_width': 0.1, 'min_via_diameter': VIA_D, 'min_through_hole_diameter': VIA_DRILL,
+         'min_copper_edge_clearance': 0.25, 'min_hole_clearance': 0.2, 'min_hole_to_hole': 0.25, 'min_via_annular_width': 0.1}
+CLASSES = [{'name': 'Default', 'clearance': 0.1, 'track_width': 0.1, 'via_diameter': VIA_D, 'via_drill': VIA_DRILL},
+           {'name': 'Power', 'clearance': 0.1, 'track_width': 0.4, 'via_diameter': 0.6, 'via_drill': 0.3},
+           {'name': 'HV', 'clearance': 0.15, 'track_width': 0.3, 'via_diameter': 0.6, 'via_drill': 0.3},
+           {'name': 'USB', 'clearance': 0.1, 'track_width': 0.13, 'via_diameter': VIA_D, 'via_drill': VIA_DRILL,
+            'diff_pair_width': 0.13, 'diff_pair_gap': 0.15}]
+# USB pair 0.13 / 0.15 mm on F.Cu over the In1 ground plane: 90.9 ohm (impedance.py) for 0.0994 mm 3313 prepreg, er 4.1,
+# i.e. JLCPCB's 4-layer stack-up with 3313 prepreg ordered at 0.8 mm (confirm the stack name at order time)
+PATTERNS = [('VBUS', 'Power'), ('VSYS', 'Power'), ('VBAT', 'Power'), ('BB_L?', 'Power'), ('DCDC_LP', 'Power'),
+            ('BL_SW', 'HV'), ('LED_A', 'HV'), ('USB_D?', 'USB')]
+GND_PINS = ('GND',)
+
+
+def P(x, y):
+    return HL.pcb(x, y)
+
+
+# ---- explicit positions: (layout x, y, rotation, side).  NOTE: KiCad mirrors a bottom-side footprint in Y (seen from the
+# top), so for B parts the rotation below is the one that gives the stated direction after that mirror
+# ---- explicit positions: (layout x, y, rotation, side); everything else is packed near an anchor -------------------
+BGA = (46.0, 27.0)
+PLACE = {
+    'U1': (*BGA, 0, 'B'),
+    'J1': (46.0, 1.7 + 6.43, 180, 'B'),           # USB-C: datum line 6.43 mm in from the bottom edge
+    'J5': (1.7, 7.6, 270, 'B'),                  # jack in a notch at the left edge, plug from the left
+    'J7': (8.0, 31.5, 90, 'B'),                # microSD at the left edge, card from the left
+    'U16': (83.0, 13.0, 0, 'B'),              # ESP32-C6: antenna at the bottom edge, bottom-right corner
+    'J4': (70.0, 43.6, 0, 'B'),               # panel FPC, opening toward the top edge (the panel)
+    'J2': (24.0, 42.0, 0, 'B'),               # cell plug at the top edge
+    'J6': (86.0, 43.0, 0, 'B'),                 # speaker wire pads at the top-right corner
+    'SW60': (88.4, 31.0, 270, 'B'),              # power key on the right edge
+    'SW61': (20.0, 6.0, 0, 'B'), 'SW62': (25.0, 6.0, 0, 'B'),     # pin-hole keys (back shell)
+    'J3': (31.0, 5.4, 90, 'B'),                 # Tag-Connect, bottom margin
+    'MK1': (36.8, 4.6, 0, 'B'),                 # microphone, port hole to the front
+    'D2': (53.5, 4.5, 0, 'F'), 'D3': (56.5, 4.5, 0, 'F'),        # LEDs on the top side, seen through the deck
+    'U2': (32.5, 30.5, 90, 'B'),                # NOR flash, near SD_B1 (top-left of the BGA)
+    'U3': (34.5, 21.5, 90, 'B'), 'U4': (34.5, 17.0, 90, 'B'),    # PSRAM, near EMC_22-29 (bottom-left of the BGA)
+    'Y1': (55.0, 35.0, 0, 'B'), 'Y2': (50.5, 36.2, 0, 'B'),     # crystals at the BGA's top edge (row P)
+    'L1': (37.8, 35.2, 0, 'B'),                 # core converter inductor at the DCDC corner
+    'U8': (8.0, 41.5, 0, 'B'), 'U10': (14.0, 41.5, 0, 'B'), 'L2': (17.6, 41.5, 90, 'B'),   # charger, 3.3 V converter
+    'U11': (29.5, 40.0, 0, 'B'), 'U9': (29.5, 43.0, 0, 'B'),    # SNVS LDO, fuel gauge
+    'U7': (46.0, 11.6, 0, 'B'), 'D4': (55.0, 12.0, 90, 'B'),    # USB ESD, VBUS TVS
+    'U5': (55.0, 31.0, 0, 'B'),                 # POR supervisor
+    'U12': (59.5, 37.0, 0, 'B'), 'L3': (63.5, 36.5, 0, 'B'), 'D5': (59.5, 34.6, 0, 'B'),    # backlight boost
+    'U13': (17.5, 14.5, 0, 'B'), 'U14': (12.5, 21.5, 0, 'B'), 'U15': (19.0, 21.5, 90, 'B'),  # amp, codec, codec LDO
+    'U17': (70.5, 18.0, 90, 'B'),               # ESP load switch
+    'U19': (18.5, 35.5, 90, 'B'),               # card supply switch
+    'U20': (16.0, 29.0, 90, 'B'), 'U21': (19.5, 29.0, 90, 'B'),
+}
+# packed parts: ref prefix rules -> anchor (layout); parts are sorted to their anchor by the nets they share
+ANCHORS = {'U1': BGA, 'U2': (32.5, 30.5), 'U3': (34.5, 21.5), 'U4': (34.5, 17.0), 'Y1': (55.0, 35.0), 'Y2': (50.5, 36.2),
+           'J1': (46.0, 10.0), 'U8': (8.0, 41.5), 'U10': (14.0, 41.5), 'U11': (29.5, 40.0), 'U9': (29.5, 43.0), 'U5': (55.0, 31.0),
+           'U12': (59.5, 37.0), 'U13': (17.5, 14.5), 'U14': (12.5, 21.5), 'U15': (19.0, 21.5), 'U16': (72.0, 12.0),
+           'U17': (70.5, 18.0), 'U19': (18.5, 35.5), 'J7': (16.0, 32.0), 'J4': (70.0, 40.0), 'J5': (8.0, 8.0), 'D2': (53.5, 4.5),
+           'MK1': (36.8, 7.0)}
+HEIGHT = {   # mm above the board face, from data sheets (for the body model); default 0.6
+    'U1': 1.52, 'U2': 0.8, 'U3': 0.55, 'U4': 0.55, 'J1': 1.76, 'J5': 2.15, 'J7': 1.42, 'U16': 2.4, 'J4': 1.0, 'J2': 2.9,
+    'SW60': 1.35, 'L1': 1.2, 'L2': 1.2, 'L3': 3.0, 'Y1': 0.8, 'Y2': 0.9, 'U8': 1.0, 'U10': 1.0, 'U11': 1.45, 'U15': 1.45,
+    'U5': 1.45, 'U17': 1.45, 'U19': 1.45, 'U12': 1.1, 'U13': 0.8, 'U14': 0.9, 'MK1': 0.98, 'D4': 1.1, 'D5': 1.1}
+
+
+def outline(B):
+    """Board edge: rounded rectangle with the USB-C cut-out (bottom edge) and the jack notch (left edge)."""
+    b = HL.BOARD
+    x0, y0, x1, y1, r = b['x0'], b['y0'], b['x1'], b['y1'], b['r']
+    # jack notch: footprint rectangle 7.6 x 12.5 from its collar line, turned 90 deg, at the left edge
+    jy, jw, jd = PLACE['J5'][1], 7.6, 12.5
+    uw, ud = 9.2, 5.9                                  # USB cut-out (footprint Dwgs.User rectangle), centred on x = 46
+    ux = PLACE['J1'][0]
+    pts = []
+
+    def arc(cx, cy, a0, a1, n=8):
+        for i in range(n + 1):
+            a = math.radians(a0 + (a1 - a0) * i / n)
+            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    # counter-clockwise in layout coordinates (y up), starting at the bottom edge left of the USB cut-out
+    pts += [(ux - uw / 2, y0), (ux - uw / 2, y0 + ud), (ux + uw / 2, y0 + ud), (ux + uw / 2, y0)]
+    arc(x1 - r, y0 + r, -90, 0)
+    arc(x1 - r, y1 - r, 0, 90)
+    arc(x0 + r, y1 - r, 90, 180)
+    # the notch reaches into the bottom-left corner's arc: leave the arc where it meets the notch's lower edge
+    yb = jy - jw / 2
+    a0 = 180 + math.degrees(math.asin((y0 + r - yb) / r)) if yb < y0 + r else 180
+    pts += [(x0, jy + jw / 2), (x0 + jd, jy + jw / 2), (x0 + jd, yb)]
+    if yb >= y0 + r:
+        pts.append((x0, yb))
+    arc(x0 + r, y0 + r, a0, 270)
+    for a, c in zip(pts, pts[1:] + pts[:1]):
+        B.line(P(*a), P(*c), pcbnew.Edge_Cuts, 0.05)
+    B.region = (*P(x0 + 0.3, y1 - 0.3), *P(x1 - 0.3, y0 + 0.3))
+    return pts
+
+
+def bga_fanout(B, ref='U1'):
+    """Dog-bone fan-out of the 0.8 mm BGA.  Ring-1 signal balls escape straight out on B.Cu; ring-2 signal balls step
+    to an outward diagonal point and out between two ring-1 balls (those points are reserved first); every other connected
+    ball (supplies, ground, inner signals) gets a via on one of its four diagonal points, inward first, never on a reserved
+    point, never within reach of a top-side switch land.  Vias carry supplies to the planes and inner signals to the top
+    layer or back to the bottom outside the package."""
+    fp = B.fps[ref]
+    c = fp.GetPosition()
+    cx, cy = MM(c.x), MM(c.y)
+    balls = {}
+    for p in fp.Pads():
+        net = p.GetNetname()
+        if not net or net.startswith('unconnected-'):
+            continue
+        n = p.GetNumber()
+        r_, col = 'ABCDEFGHJKLMNP'.index(n[0]), int(n[1:]) - 1
+        ring = min(r_, col, 13 - r_, 13 - col) + 1
+        balls[n] = (MM(p.GetPosition().x), MM(p.GetPosition().y), net, ring)
+    top_pads = []
+    for f in B.b.GetFootprints():
+        for p in f.Pads():
+            if p.IsOnLayer(pcbnew.F_Cu) and f.GetReference() != ref:
+                bb = p.GetBoundingBox()
+                top_pads.append((MM(bb.GetLeft()), MM(bb.GetTop()), MM(bb.GetRight()), MM(bb.GetBottom()), p.GetNetname()))
+
+    def clear_of_top(x, y, net):
+        m = VIA_D / 2 + 0.12
+        return all(net == pn or x + m < a or x - m > c_ or y + m < b_ or y - m > d for (a, b_, c_, d, pn) in top_pads)
+    used, reserved, stubs = {}, set(), 0
+    key = lambda x, y: (round(x, 2), round(y, 2))
+    sgn = lambda v: 1 if v > 0 else -1
+    # outward unit direction of an edge ball (the nearer package edge)
+    def outward(x, y):
+        dx, dy = x - cx, y - cy
+        return (sgn(dx), 0) if abs(dx) >= abs(dy) else (0, sgn(dy))
+    escapes = []
+    for n, (x, y, net, ring) in balls.items():
+        if net in GND_PINS or ring > 2 or net in ('+3V3', 'VDD_SOC'):
+            continue
+        ox, oy = outward(x, y)
+        if ring == 1:
+            escapes.append((net, [(x, y), (x + ox * 1.2, y + oy * 1.2)]))
+        else:
+            # step to the diagonal on the side away from the centre line, then straight out
+            side = sgn((y - cy) if ox else (x - cx)) or 1
+            dx, dy = (ox * 0.4, side * 0.4) if ox else (side * 0.4, oy * 0.4)
+            pt = (x + dx, y + dy)
+            if key(*pt) in reserved:
+                dx, dy = (ox * 0.4, -side * 0.4) if ox else (-side * 0.4, oy * 0.4)
+                pt = (x + dx, y + dy)
+            reserved.add(key(*pt))
+            escapes.append((net, [(x, y), pt, (pt[0] + ox * 2.0, pt[1] + oy * 2.0)]))
+    for net, pts in escapes:
+        B.track(net, pts, 0.1, pcbnew.B_Cu)
+
+    def seg_d(px, py, a, b_):
+        (ax, ay), (bx2, by2) = a, b_
+        L2 = (bx2 - ax) ** 2 + (by2 - ay) ** 2
+        t = max(0, min(1, ((px - ax) * (bx2 - ax) + (py - ay) * (by2 - ay)) / L2)) if L2 else 0
+        return math.hypot(px - ax - t * (bx2 - ax), py - ay - t * (by2 - ay))
+
+    def near_escape(x, y, net):
+        return any(n_ != net and seg_d(x, y, a, b_) < VIA_D / 2 + 0.05 + 0.1
+                   for n_, pts in escapes for a, b_ in zip(pts, pts[1:]))
+    stubs = len(escapes)
+    # vias, inner balls first
+    nvia, failed = 0, []
+    for n, (x, y, net, ring) in sorted(balls.items(), key=lambda kv: -kv[1][3]):
+        if ring <= 2 and net not in GND_PINS and net not in ('+3V3', 'VDD_SOC'):
+            continue
+        dx, dy = sgn(cx - x) if abs(cx - x) > 0.01 else 1, sgn(cy - y) if abs(cy - y) > 0.01 else 1
+        cands = [(dx, dy), (dx, -dy), (-dx, dy), (-dx, -dy)]
+        done = False
+        for (ux, uy) in cands:
+            vx, vy = x + 0.4 * ux, y + 0.4 * uy
+            k = key(vx, vy)
+            if k in used or k in reserved or not clear_of_top(vx, vy, net) or near_escape(vx, vy, net):
+                continue
+            used[k] = net
+            B.track(net, [(x, y), (vx, vy)], 0.15 if net in ('GND', '+3V3', 'VDD_SOC') else 0.1, pcbnew.B_Cu)
+            B.via(net, vx, vy, VIA_D, VIA_DRILL)
+            nvia += 1
+            done = True
+            break
+        if not done:
+            failed.append((n, x, y, net))
+    # a ball with no free via point joins a neighbouring ball of the same net on B.Cu (orthogonal first, then diagonal
+    # through a diagonal point that holds no other net's via)
+    left = []
+    for (n, x, y, net) in failed:
+        nb = [(bx_, by_) for (bx_, by_, bn, _r) in balls.values() if bn == net and 0.7 < math.hypot(bx_ - x, by_ - y) < 1.2]
+        nb.sort(key=lambda q: math.hypot(q[0] - x, q[1] - y))
+        ok = False
+        for (bx_, by_) in nb:
+            mid = key((x + bx_) / 2, (y + by_) / 2)
+            if math.hypot(bx_ - x, by_ - y) > 0.9 and (used.get(mid, net) != net or mid in reserved):
+                continue
+            B.track(net, [(x, y), (bx_, by_)], 0.15, pcbnew.B_Cu)
+            ok = True
+            break
+        if not ok:
+            left.append((n, net))
+    return stubs, nvia, left
+
+
+def usb_pair(B):
+    """USB D+/D- hand-laid: at the receptacle the two D- lands (B7, A7) join in front of the land row and the two D+ lands
+    (A6, B6) behind it (B.Cu), one via each, then a 0.13 / 0.15 mm pair on F.Cu over the ground plane, straight up between
+    the key-switch lands to the bottom edge of the BGA; the last millimetres into the BGA's own vias are routed."""
+    q = {n: B.pad_xy('J1', n) for n in ('A6', 'B6', 'A7', 'B7')}
+    o = B.fps['J1'].GetPosition()
+    oy = MM(o.y)                                 # datum line; the land row is 1.2 mm into the board from it
+    yrow = q['A6'][1]
+    s_ = 1 if yrow > oy else -1                  # pcb direction from the datum into the board
+    W = 0.13
+    yf = yrow - s_ * 0.93                        # in front of the lands, 0.32 mm clear of them
+    # D-: B7 and A7 joined in front of the land row; via in front of A6
+    B.track('USB_DM', [q['B7'], (q['B7'][0], yf), (q['A7'][0], yf), q['A7']], W, pcbnew.B_Cu)
+    vm = (q['A6'][0], yf - s_ * 0.3)
+    B.track('USB_DM', [(vm[0], yf), vm], W, pcbnew.B_Cu)
+    B.via('USB_DM', *vm, VIA_D, VIA_DRILL)
+    # D+: A6 and B6 joined behind the land row; via behind B6
+    yb = yrow + s_ * 1.17
+    B.track('USB_DP', [q['A6'], (q['A6'][0], yb), (q['B6'][0], yb), q['B6']], W, pcbnew.B_Cu)
+    vp = (q['B6'][0] + 0.35 * (1 if q['A7'][0] > q['B6'][0] else -1), yb + s_ * 0.5)
+    B.track('USB_DP', [(vp[0], yb), vp], W, pcbnew.B_Cu)
+    B.via('USB_DP', *vp, VIA_D, VIA_DRILL)
+    # pair on F.Cu, centres 0.28 apart, straight up to the bottom edge of the BGA (between the lands of key "B")
+    xm = vm[0] - 0.11 * (1 if vm[0] > vp[0] else -1)
+    xp = xm - 0.28 * (1 if vm[0] > vp[0] else -1)
+    yend = P(0, 22.0)[1]
+    B.track('USB_DM', [vm, (xm, vm[1]), (xm, yend)], W, pcbnew.F_Cu)
+    B.track('USB_DP', [vp, (xp, vp[1] + s_ * 0.26), (xp, yend)], W, pcbnew.F_Cu)
+
+
+def build(bdir, do_route=False):
+    B = Board(os.path.join(bdir, 'netlist.json'), layers=4, thickness=HL.PCB_T)
+    B.margin = 0.1
+    pts = outline(B)
+    # ---- top side: key switches
+    import handheld_layout as L
+    n = 0
+    sw_xy = {}
+    for k in L.keys():
+        for (x, y) in k['switches']:
+            n += 1
+            B.place(f'SW{n}', *P(x, y), 0, 'F')
+            sw_xy[f'SW{n}'] = (x, y)
+    # ---- explicit bottom/top parts
+    for ref, (x, y, rot, side) in PLACE.items():
+        B.place(ref, *P(x, y), rot, side)
+    # USB-C cut-out and jack notch are in the outline; keep them free for packing
+    keep = [(*P(40.8, 9.0)[:1], 0, 0, 0)]
+    # ---- BGA fan-out before the passives, so they keep clear of its vias
+    stubs, nvia, failed = bga_fanout(B)
+    usb_pair(B)
+    # ---- passives: each packed near the part it serves (the first explicit part it shares a non-power net with,
+    # else the part whose power net it decouples), keyboard diodes near their switch
+    comp = B.comp
+    nets_of = {r: set(c['pads'].values()) for r, c in comp.items()}
+    common = {'GND', '+3V3', 'VSYS', 'VBAT', 'VBUS', 'VDD_SOC', 'ESP_3V3', 'SD_3V3', '+1V8A'}
+    def owner(ref):
+        mine = nets_of[ref]
+        for a in ANCHORS:
+            if a != ref and (mine - common) & (nets_of[a] - common):
+                return a
+        for a in ('U1', 'U16', 'U14', 'U13', 'U10', 'U8'):
+            if mine & nets_of[a] - {'GND'}:
+                return a
+        return 'U1'
+    unplaced = [r for r in B.unplaced()]
+    diodes = [r for r in unplaced if r.startswith('D') and comp[r]['value'] == '1N4148W4']
+    rest = [r for r in unplaced if r not in diodes]
+    # decoupling of the BGA first (closest), then the rest
+    rest.sort(key=lambda r: (owner(r) != 'U1', r))
+    for ref in rest:
+        a = owner(ref)
+        ax, ay = ANCHORS.get(a, BGA)
+        if ref.startswith('TP'):
+            continue
+        B.pack([ref], *P(ax, ay), side='B')
+    for ref in diodes:
+        node = [v for v in comp[ref]['pads'].values() if v.startswith('K') and '_' in v][0]
+        sws = [s for s in sw_xy if node in nets_of[s]]
+        x, y = sw_xy[sws[0]]
+        B.pack([ref], *P(x, y), side='B', rot=90)
+    tps = [r for r in B.unplaced() if r.startswith('TP')]
+    for ref in tps:
+        net = list(comp[ref]['pads'].values())[0]
+        a = next((a for a in ANCHORS if net in nets_of[a]), 'U1')
+        B.pack([ref], *P(*ANCHORS[a]), side='B')
+    # ---- planes
+    poly = [P(*q) for q in pts]
+    B.zone('GND', pcbnew.In1_Cu, poly, clearance=0.15)
+    B.zone('+3V3', pcbnew.In2_Cu, poly, clearance=0.15)
+    bx, by = P(*BGA)
+    B.zone('VDD_SOC', pcbnew.In2_Cu, [(bx - 2.0, by - 2.4), (bx + 2.0, by - 2.4), (bx + 2.0, by + 2.0), (bx - 2.0, by + 2.0)],
+           priority=2, clearance=0.15)
+    B.zone('GND', pcbnew.B_Cu, poly, clearance=0.15)
+    B.zone('GND', pcbnew.F_Cu, poly, clearance=0.15)
+    # ESP32-C6 antenna: no copper under it on any layer (the footprint's own keep-out covers the area past the edge)
+    path = B.save(os.path.join(bdir, 'handheld.kicad_pcb'))
+    set_project_rules(path.replace('.kicad_pcb', '.kicad_pro'), RULES, CLASSES, PATTERNS)
+    # the jack's lands sit 0.1 mm from its own notch (repo footprint, lands widened outward): allowed for J5 only
+    open(path.replace('.kicad_pcb', '.kicad_dru'), 'w').write(
+        '(version 1)\n(rule "jack_lands_at_notch"\n  (condition "A.memberOfFootprint(\'J5\')")\n'
+        '  (constraint edge_clearance (min 0.05mm)))\n')
+    write_placement(path, bdir)
+    print(f'BGA: {stubs} escape stubs, {nvia} vias, no room for {failed}')
+    save_scripted(path)
+    return path
+
+
+def write_placement(path, bdir):
+    b = pcbnew.LoadBoard(path)
+    out = []
+    for fp in b.GetFootprints():
+        ref = fp.GetReference()
+        bb = fp.GetCourtyard(pcbnew.B_CrtYd if fp.IsFlipped() else pcbnew.F_CrtYd).BBox()
+        if bb.GetWidth() == 0:
+            bb = fp.GetBoundingBox(False)
+        x0, y0 = MM(bb.GetLeft()) - HL.PCB_X0, HL.PCB_Y0 - MM(bb.GetBottom())
+        x1, y1 = MM(bb.GetRight()) - HL.PCB_X0, HL.PCB_Y0 - MM(bb.GetTop())
+        h = HEIGHT.get(ref, 0.35 if ref.startswith('SW') and not fp.IsFlipped() else 0.6)
+        out.append(dict(ref=ref, value=fp.GetValue(), side='B' if fp.IsFlipped() else 'F', x0=round(x0, 3), y0=round(y0, 3),
+                        x1=round(x1, 3), y1=round(y1, 3), h=h))
+    json.dump(sorted(out, key=lambda d: d['ref']), open(os.path.join(bdir, 'placement.json'), 'w'), indent=0)
+
+
+if __name__ == '__main__':
+    print(build(sys.argv[1], '--route' in sys.argv))

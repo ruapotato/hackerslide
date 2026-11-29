@@ -43,10 +43,10 @@ SPEAKER = dict(w=15.0, h=11.0, t=3.2)                   # [ds] PUI AS01508AO-WP-
 SPK_X0, SPK_Y0 = CELL_X0 + CELL['w'] + 3.0, PANEL_Y1 - 1.0 - SPEAKER['h']
 
 # --- keyboard: 5 rows, 11 columns on the physical grid; 50 keys on a 5 x 10 matrix
-PITCH_X, PITCH_Y = 7.6, 6.6
+PITCH_X, PITCH_Y = 7.6, 6.4
 CAP_W, CAP_H = 6.8, 5.8
 KEY_X0 = (BODY_W - 11 * PITCH_X) / 2
-KEY_Y1 = PANEL_Y0 - 3.1                                 # top of the key field
+KEY_Y1 = PANEL_Y0 - 2.6                                 # top of the key field
 ROWS = [
     ['Esc', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0'],
     ['Tab', 'Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],

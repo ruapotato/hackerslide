@@ -1,0 +1,4 @@
+(version 1)
+(rule "jack_lands_at_notch"
+  (condition "A.memberOfFootprint('J5')")
+  (constraint edge_clearance (min 0.05mm)))
