@@ -20,6 +20,17 @@ content is composited. See [Status](#status) for what is finished and what is op
 
 ![Side view with the thickness](../img/handheld/hh_side.jpg)
 
+Beside a Purism Librem 5 on a desk (renders of an unbuilt design; the Librem 5 is modelled from its published dimensions).
+Handheld **92.0 x 102.5 x 10.1 mm** (from its body model); Librem 5 **152 x 74 x 15 mm** (Purism's specification; corner
+radii, edge rounding and bezels estimated from photos, lock screen generic). Ruler zero at the handheld's left edge.
+
+| | |
+|---|---|
+| ![Top-down on a desk with a mm ruler](../img/handheld/desk_top.jpg) | ![Three-quarter view on the desk](../img/handheld/desk_34.jpg) |
+| Top-down, mm ruler along the bottom (render) | Three-quarter, both lying flat (render) |
+
+![Edge view: 10.1 mm against 15 mm](../img/handheld/desk_edge.jpg)
+
 Full-size stills (1920 x 1080) are kept outside the repository in `~/Videos/hackerslide/handheld/`.
 
 ## What is in it
