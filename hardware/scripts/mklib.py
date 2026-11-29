@@ -159,6 +159,8 @@ def cm4_symbol(sym, first):
 def symbols():
     out = [cm4_symbol('CM4_Conn_A_1-100', 1), cm4_symbol('CM4_Conn_B_101-200', 101)]
     out += [rt117x_symbol(), w9825_symbol()]
+    import handheld_lib
+    out.append(handheld_lib.rt1062_symbol(multi_symbol))
     P, B, I, O, PI, PO, NC = 'passive', 'bidirectional', 'input', 'output', 'power_in', 'power_out', 'no_connect'
     # ES8316 (Everest datasheet rev 6.0, pin table section 2)
     out.append(box_symbol('ES8316', [
@@ -491,6 +493,9 @@ def main():
     open(os.path.join(LIB, 'hackerslide.kicad_sym'), 'w').write(symbols())
     for f in (df40, sksw, dome5135, keycap_hole, m2_hole, pj342, hole_m16_pad, hole_m2_npth, lambda: fh34(20), lambda: fh34(8), lambda: fh34(24), lambda: fh34(6), dsbga12_yfq, dla0010a, pj3528s, fpc_fingers, contact_pad):
         name, text = f()
+        open(os.path.join(FP, name + '.kicad_mod'), 'w').write(text)
+    import handheld_lib
+    for name, text in handheld_lib.footprints(fp_text, rect, fh34):
         open(os.path.join(FP, name + '.kicad_mod'), 'w').write(text)
 
 

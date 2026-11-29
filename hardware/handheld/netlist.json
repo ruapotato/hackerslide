@@ -1,0 +1,7327 @@
+{
+ "name": "handheld",
+ "components": [
+  {
+   "ref": "L1",
+   "value": "4.7uH",
+   "footprint": "Inductor_SMD:L_Murata_DFE201610P",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "c0239842-73ba-54ef-88bc-871202a82148",
+   "fields": {
+    "LCSC": "C3223763",
+    "MPN": "DFE201612E-4R7M=P2",
+    "Manufacturer": "Murata",
+    "Description": "4.7 uH, 2.0 x 1.6 x 1.2 mm; RT1062 core converter"
+   },
+   "pads": {
+    "1": "DCDC_LP",
+    "2": "VDD_SOC"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R1",
+   "value": "22k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "9b04c06b-6d72-5eb4-9a1a-e707e2b9a649",
+   "fields": {
+    "LCSC": "C25768",
+    "MPN": "0402WGF2202TCE",
+    "Manufacturer": "UNI-ROYAL",
+    "Description": "PSWITCH delay, 2.2 ms time constant"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "DCDC_PSWITCH"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C1",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "c89b8fec-1025-592e-9a4d-9cab2696ecac",
+   "fields": {
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "DCDC_PSWITCH",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C300",
+   "value": "220n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "2aaf5d12-d8b4-527f-b38c-7376213658cf",
+   "fields": {
+    "LCSC": "C16772",
+    "MPN": "CL05B224KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C301",
+   "value": "220n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "64e5f002-e246-5881-9db4-7ece5be6b3c9",
+   "fields": {
+    "LCSC": "C16772",
+    "MPN": "CL05B224KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C302",
+   "value": "220n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "814902c3-2bed-5200-8359-8b5b139b7764",
+   "fields": {
+    "LCSC": "C16772",
+    "MPN": "CL05B224KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C303",
+   "value": "4.7u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "11759849-7703-55b0-9683-8fe8eb120126",
+   "fields": {
+    "LCSC": "C23733",
+    "MPN": "CL05A475MP5NRNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C304",
+   "value": "22u",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "7ab44d1b-9fbf-52d4-942c-6871267df774",
+   "fields": {
+    "LCSC": "C59461",
+    "MPN": "CL10A226MQ8NRNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C305",
+   "value": "220n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "9de4c173-c0bd-5a3a-9821-8a30adae5a2e",
+   "fields": {
+    "LCSC": "C16772",
+    "MPN": "CL05B224KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VDD_SOC",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C306",
+   "value": "220n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "b24d4d7a-f61d-52f0-b7b3-c43f02d07c75",
+   "fields": {
+    "LCSC": "C16772",
+    "MPN": "CL05B224KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VDD_SOC",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C307",
+   "value": "220n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "f206525b-4737-5a66-915d-26b2ac07d10c",
+   "fields": {
+    "LCSC": "C16772",
+    "MPN": "CL05B224KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VDD_SOC",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C308",
+   "value": "220n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "1a79b824-bce5-57fc-81ae-080fda7ffe80",
+   "fields": {
+    "LCSC": "C16772",
+    "MPN": "CL05B224KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VDD_SOC",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C309",
+   "value": "220n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "cbf38be3-1e66-592e-82bf-e68ef2a2640e",
+   "fields": {
+    "LCSC": "C16772",
+    "MPN": "CL05B224KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VDD_SOC",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C310",
+   "value": "4.7u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "92257fb8-0f89-5460-a666-94f79b14e2c1",
+   "fields": {
+    "LCSC": "C23733",
+    "MPN": "CL05A475MP5NRNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VDD_SOC",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C311",
+   "value": "22u",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "7481bdd3-b7e7-5e82-afe4-43b7f97007a3",
+   "fields": {
+    "LCSC": "C59461",
+    "MPN": "CL10A226MQ8NRNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VDD_SOC",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C312",
+   "value": "4.7u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "dbbd5bea-6a29-5104-8034-e4f81ab612ea",
+   "fields": {
+    "LCSC": "C23733",
+    "MPN": "CL05A475MP5NRNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VDD_SOC",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C313",
+   "value": "220n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "84caa62a-c54c-5c86-be6d-5f1b2827efde",
+   "fields": {
+    "LCSC": "C16772",
+    "MPN": "CL05B224KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C314",
+   "value": "4.7u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "b674eeff-7e0c-5561-ba59-f7a66879e9ae",
+   "fields": {
+    "LCSC": "C23733",
+    "MPN": "CL05A475MP5NRNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C315",
+   "value": "220n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "f2b29648-666f-5788-bb6d-61b5917b2514",
+   "fields": {
+    "LCSC": "C16772",
+    "MPN": "CL05B224KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VDD_HIGH_CAP",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C316",
+   "value": "4.7u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "f1f75979-3d8f-583d-a898-256ad70f5122",
+   "fields": {
+    "LCSC": "C23733",
+    "MPN": "CL05A475MP5NRNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VDD_HIGH_CAP",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C317",
+   "value": "220n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "51d84a93-704b-5cb6-9a85-9d86b68c1364",
+   "fields": {
+    "LCSC": "C16772",
+    "MPN": "CL05B224KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VDD_SNVS_IN",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C318",
+   "value": "220n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "5c2352cd-2896-50cb-b317-e35761f97f20",
+   "fields": {
+    "LCSC": "C16772",
+    "MPN": "CL05B224KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VDD_SNVS_CAP",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C319",
+   "value": "4.7u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "8b4eb6b5-53bf-54fb-a66e-51455c665f0d",
+   "fields": {
+    "LCSC": "C23733",
+    "MPN": "CL05A475MP5NRNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VDD_SNVS_CAP",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C320",
+   "value": "220n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "37c67157-e1d7-5d6b-ae9c-839d50e49471",
+   "fields": {
+    "LCSC": "C16772",
+    "MPN": "CL05B224KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C321",
+   "value": "1u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "acaaf142-9a7c-5af6-9f0d-22015bbf55fa",
+   "fields": {
+    "LCSC": "C52923",
+    "MPN": "CL05A105KA5NQNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C322",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "980d303b-f9c2-5437-b8c4-e8bc3f03eb90",
+   "fields": {
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C323",
+   "value": "4.7u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "0e05c864-282a-5d5f-8937-e73580e038db",
+   "fields": {
+    "LCSC": "C23733",
+    "MPN": "CL05A475MP5NRNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C324",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "bf632c39-64e4-5eb3-8088-1c7dce48340a",
+   "fields": {
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C325",
+   "value": "4.7u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "f9b0ebf9-065b-530e-85d3-e6c832dd0800",
+   "fields": {
+    "LCSC": "C23733",
+    "MPN": "CL05A475MP5NRNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C326",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "561d3f46-90d7-5a4c-ab34-7415e91b3b47",
+   "fields": {
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C327",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "fbe147b1-b3fe-524b-90f1-f92b48216bd3",
+   "fields": {
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C328",
+   "value": "4.7u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "f86b577e-4e5a-5271-adb2-4b4d4c362366",
+   "fields": {
+    "LCSC": "C23733",
+    "MPN": "CL05A475MP5NRNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C329",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "226b40ae-3914-5510-ad74-6f7b498b3ad7",
+   "fields": {
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C330",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "25c0d65e-2d59-5ac7-a24d-81f1b5cff3db",
+   "fields": {
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C331",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "38914091-dec6-5d86-97a1-8b3b1d791dab",
+   "fields": {
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C332",
+   "value": "4.7u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "795f2e97-2d16-53ef-98c1-fd1e22bb09ef",
+   "fields": {
+    "LCSC": "C23733",
+    "MPN": "CL05A475MP5NRNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C333",
+   "value": "220n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "f367daee-b77f-50a5-9740-1d5fe82113c0",
+   "fields": {
+    "LCSC": "C16772",
+    "MPN": "CL05B224KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "NVCC_PLL",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C334",
+   "value": "1u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "17965134-7ec8-5a1b-81e5-9492e8726390",
+   "fields": {
+    "LCSC": "C52923",
+    "MPN": "CL05A105KA5NQNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "NVCC_PLL",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C335",
+   "value": "220n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "fca58069-3409-5d21-ab7d-57638ea75307",
+   "fields": {
+    "LCSC": "C16772",
+    "MPN": "CL05B224KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VDD_USB_CAP",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C336",
+   "value": "1u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "8773026c-4573-5ec8-a3aa-dcdea2e7e971",
+   "fields": {
+    "LCSC": "C52923",
+    "MPN": "CL05A105KA5NQNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VDD_USB_CAP",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "Y1",
+   "value": "24MHz",
+   "footprint": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "a95e54e4-ffbb-519c-a298-3f62ee7fc4db",
+   "fields": {
+    "LCSC": "C156248",
+    "MPN": "NX3225GA-24MHZ-STD-CRG-2",
+    "Manufacturer": "NDK",
+    "Description": "24 MHz, CL 8 pF"
+   },
+   "pads": {
+    "1": "XTAL24_I",
+    "3": "XTAL24_O",
+    "2": "GND",
+    "4": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C80",
+   "value": "10p",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "7b0dee43-1fc3-5407-b928-985798821f95",
+   "fields": {
+    "LCSC": "C1545",
+    "MPN": "0402CG100J500NT",
+    "Manufacturer": "FH"
+   },
+   "pads": {
+    "1": "XTAL24_I",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C81",
+   "value": "10p",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "8190249a-e0f2-5d5d-a5b3-7afcf23f8df8",
+   "fields": {
+    "LCSC": "C1545",
+    "MPN": "0402CG100J500NT",
+    "Manufacturer": "FH"
+   },
+   "pads": {
+    "1": "XTAL24_O",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R80",
+   "value": "2.2M",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "f9dff9c8-3671-52f2-8850-980c136a463d",
+   "fields": {
+    "LCSC": "C11490",
+    "MPN": "0402WGF2204TCE",
+    "Manufacturer": "UNI-ROYAL",
+    "Description": "XTALI bias, HDG table 4: close to ball P11"
+   },
+   "pads": {
+    "1": "XTAL24_I",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "Y2",
+   "value": "32.768kHz",
+   "footprint": "Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "5ecb2480-e6cf-5354-abf7-b6bed23df146",
+   "fields": {
+    "LCSC": "C48615",
+    "MPN": "Q13FC13500002",
+    "Manufacturer": "Epson",
+    "Description": "FC-135 32.768 kHz, CL 7 pF"
+   },
+   "pads": {
+    "1": "XTAL32_I",
+    "2": "XTAL32_O"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C82",
+   "value": "10p",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "53e962c5-947a-53ad-b56a-d1ca2f7e0185",
+   "fields": {
+    "LCSC": "C1545",
+    "MPN": "0402CG100J500NT",
+    "Manufacturer": "FH"
+   },
+   "pads": {
+    "1": "XTAL32_I",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C83",
+   "value": "10p",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "31c5db87-c668-5dcd-975d-7e79d7f46211",
+   "fields": {
+    "LCSC": "C1545",
+    "MPN": "0402CG100J500NT",
+    "Manufacturer": "FH"
+   },
+   "pads": {
+    "1": "XTAL32_O",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "U5",
+   "value": "TPS3840DL30",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "8315f5bb-cf3d-5028-bb8e-1df059e9cd4c",
+   "fields": {
+    "LCSC": "C2862542",
+    "MPN": "TPS3840DL30DBVR",
+    "Manufacturer": "Texas Instruments",
+    "Description": "POR_B supervisor, 3.0 V, open drain, MR input"
+   },
+   "pads": {
+    "1": "POR_B",
+    "2": "+3V3",
+    "3": "GND",
+    "4": "RESET_BTN_N",
+    "5": "POR_CT"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C93",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "efb3af70-e3d9-5ef4-a91f-b227bcc88382",
+   "fields": {
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "POR_CT",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C94",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "6e5fa2e4-d9e3-58fb-8eb1-7d6e2c8af292",
+   "fields": {
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C95",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "eabb2288-c77f-5a61-a2aa-899a236f5482",
+   "fields": {
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "POR_B",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW60",
+   "value": "POWER",
+   "footprint": "Button_Switch_SMD:SW_SPST_EVQP7C",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "24cab4b2-48dd-55a1-8e25-fa1b83948faf",
+   "fields": {
+    "LCSC": "C388883",
+    "MPN": "EVQP7C01P",
+    "Manufacturer": "Panasonic",
+    "Description": "side-actuated power key on the right edge"
+   },
+   "pads": {
+    "1": "ONOFF",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW61",
+   "value": "RESET",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "abe518ae-9f9b-5fbe-a7d8-ff3f8f805362",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "pin-hole key in the back shell"
+   },
+   "pads": {
+    "1": "RESET_BTN_N",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW62",
+   "value": "RECOVERY",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "335df8cb-2c64-5aaf-a152-b7e100620548",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "pin-hole key: hold while pressing RESET for the ROM serial downloader"
+   },
+   "pads": {
+    "1": "BOOT_MODE1",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R81",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "0f20ba47-0bb3-504f-8046-d93067ed6065",
+   "fields": {
+    "LCSC": "C25744",
+    "MPN": "0402WGF1002TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "BOOT_MODE0",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R82",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "49c84dc9-6a36-57a7-86d4-a958963d43b3",
+   "fields": {
+    "LCSC": "C25744",
+    "MPN": "0402WGF1002TCE",
+    "Manufacturer": "UNI-ROYAL",
+    "Description": "logic 1 through 10k to NVCC_GPIO (HDG table 9)"
+   },
+   "pads": {
+    "1": "BOOT_MODE1",
+    "2": "+3V3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R83",
+   "value": "4.7k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "86262f9c-5e6a-5e2d-a3fb-ebbb33dba0cd",
+   "fields": {
+    "LCSC": "C25900",
+    "MPN": "0402WGF4701TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "JTAG_MOD",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "J3",
+   "value": "SWD",
+   "footprint": "Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "1611e8fa-9f29-5e69-9417-962de4ddfd84",
+   "fields": {
+    "Description": "Tag-Connect TC2030-CTX-NL cable footprint: no part is fitted"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "SWDIO",
+    "3": "POR_B",
+    "4": "SWCLK",
+    "5": "GND",
+    "6": "SWO"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "R84",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "dfbc3dce-aa25-5af0-9394-210c81474a32",
+   "fields": {
+    "LCSC": "C11702",
+    "MPN": "0402WGF1001TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "LED_STATUS",
+    "2": "LED_STATUS_A"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D2",
+   "value": "green",
+   "footprint": "LED_SMD:LED_0603_1608Metric",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "ab5e3ca2-fcd0-5d9f-a3a7-052eb39032b2",
+   "fields": {
+    "LCSC": "C12624",
+    "MPN": "KT-0603G",
+    "Manufacturer": "Hubei KENTO",
+    "Description": "status, top side"
+   },
+   "pads": {
+    "2": "LED_STATUS_A",
+    "1": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "TP1",
+   "value": "UART1_TX",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "ffc3e09a-7dfb-5e17-9b14-2ccf171b301b",
+   "fields": {},
+   "pads": {
+    "1": "UART1_TX"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP2",
+   "value": "UART1_RX",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "69fd913a-1bce-53b0-afd7-e8f68af39810",
+   "fields": {},
+   "pads": {
+    "1": "UART1_RX"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP3",
+   "value": "POR_B",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "034c7535-97d1-5d7c-8232-d3580191075e",
+   "fields": {},
+   "pads": {
+    "1": "POR_B"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP4",
+   "value": "PMIC_ON_REQ",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "c61047e7-0636-52ee-8fdf-72877832b7fb",
+   "fields": {},
+   "pads": {
+    "1": "PMIC_ON_REQ"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP5",
+   "value": "PMIC_STBY_REQ",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "e80bb704-dcda-530c-9e73-ce7e428bd8ea",
+   "fields": {},
+   "pads": {
+    "1": "PMIC_STBY_REQ"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP6",
+   "value": "WAKEUP",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "41d0992f-2b0b-540c-b631-11344f3be79d",
+   "fields": {},
+   "pads": {
+    "1": "WAKEUP"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP7",
+   "value": "ONOFF",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "bed648b4-97e6-591c-b8ba-6dc1572d7cf7",
+   "fields": {},
+   "pads": {
+    "1": "ONOFF"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP8",
+   "value": "BOOT_MODE1",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "7a1e9656-038b-5d10-8d08-9fd7f914880f",
+   "fields": {},
+   "pads": {
+    "1": "BOOT_MODE1"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP9",
+   "value": "VDD_SOC",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "fbebbbd5-6343-50e8-93ac-c2da804b9028",
+   "fields": {},
+   "pads": {
+    "1": "VDD_SOC"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP10",
+   "value": "VDD_SNVS_IN",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "b242236c-aaf7-5f00-9413-961056892d33",
+   "fields": {},
+   "pads": {
+    "1": "VDD_SNVS_IN"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP11",
+   "value": "DCDC_PSWITCH",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "e0b8ec6c-f016-5ab6-8a68-f9faba33711c",
+   "fields": {},
+   "pads": {
+    "1": "DCDC_PSWITCH"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP12",
+   "value": "SWDIO",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "ad4bdb6a-6454-55ce-b4de-b6492c3a03be",
+   "fields": {},
+   "pads": {
+    "1": "SWDIO"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP13",
+   "value": "SWCLK",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "c15af56f-35ac-5eb0-9603-03c76efc64a3",
+   "fields": {},
+   "pads": {
+    "1": "SWCLK"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "U2",
+   "value": "W25Q128JVPIQ",
+   "footprint": "Package_SON:WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm",
+   "dnp": false,
+   "sheet": "memory",
+   "sheet_uuid": "316e5291-a6c7-51b4-8cb5-eaddfb7e8825",
+   "sheetfile": "memory.kicad_sch",
+   "sym_uuid": "ea411387-c40c-5932-8324-6da7cb4e8c61",
+   "fields": {
+    "LCSC": "C190862",
+    "MPN": "W25Q128JVPIQ",
+    "Manufacturer": "Winbond",
+    "Description": "16 MB QSPI NOR, WSON-8 6 x 5, 0.8 mm"
+   },
+   "pads": {
+    "1": "FLASH_CS",
+    "2": "FLASH_D1",
+    "3": "FLASH_D2",
+    "4": "GND",
+    "5": "FLASH_D0",
+    "6": "FLASH_SCK",
+    "7": "FLASH_D3",
+    "8": "+3V3",
+    "9": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R20",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "memory",
+   "sheet_uuid": "316e5291-a6c7-51b4-8cb5-eaddfb7e8825",
+   "sheetfile": "memory.kicad_sch",
+   "sym_uuid": "6bbd96fa-df81-5ee5-b9f0-6886d9ebe830",
+   "fields": {
+    "LCSC": "C25744",
+    "MPN": "0402WGF1002TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "FLASH_CS",
+    "2": "+3V3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C100",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "memory",
+   "sheet_uuid": "316e5291-a6c7-51b4-8cb5-eaddfb7e8825",
+   "sheetfile": "memory.kicad_sch",
+   "sym_uuid": "67efa6c3-2a92-599e-9179-3d6965f418c5",
+   "fields": {
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C101",
+   "value": "1u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "memory",
+   "sheet_uuid": "316e5291-a6c7-51b4-8cb5-eaddfb7e8825",
+   "sheetfile": "memory.kicad_sch",
+   "sym_uuid": "19b5325e-810a-565e-b14b-825f700dc58e",
+   "fields": {
+    "LCSC": "C52923",
+    "MPN": "CL05A105KA5NQNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "U3",
+   "value": "APS6404L-3SQR-ZR",
+   "footprint": "Package_SON:Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm",
+   "dnp": false,
+   "sheet": "memory",
+   "sheet_uuid": "316e5291-a6c7-51b4-8cb5-eaddfb7e8825",
+   "sheetfile": "memory.kicad_sch",
+   "sym_uuid": "b9c887df-abb9-56ee-9547-98a2af7691cb",
+   "fields": {
+    "LCSC": "C3040877",
+    "MPN": "APS6404L-3SQR-ZR",
+    "Manufacturer": "AP Memory",
+    "Description": "8 MB QSPI PSRAM, USON-8 3 x 2"
+   },
+   "pads": {
+    "1": "PSRAM_CS0",
+    "2": "PSRAM_D1",
+    "3": "PSRAM_D2",
+    "4": "GND",
+    "5": "PSRAM_D0",
+    "6": "PSRAM_SCK",
+    "7": "PSRAM_D3",
+    "8": "+3V3",
+    "9": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R21",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "memory",
+   "sheet_uuid": "316e5291-a6c7-51b4-8cb5-eaddfb7e8825",
+   "sheetfile": "memory.kicad_sch",
+   "sym_uuid": "d14d90f0-9796-5c63-aaeb-018eeb2e3a52",
+   "fields": {
+    "LCSC": "C25744",
+    "MPN": "0402WGF1002TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "PSRAM_CS0",
+    "2": "+3V3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C102",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "memory",
+   "sheet_uuid": "316e5291-a6c7-51b4-8cb5-eaddfb7e8825",
+   "sheetfile": "memory.kicad_sch",
+   "sym_uuid": "8b068dff-9bf7-552c-b7c4-86a8278a8d77",
+   "fields": {
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C103",
+   "value": "1u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "memory",
+   "sheet_uuid": "316e5291-a6c7-51b4-8cb5-eaddfb7e8825",
+   "sheetfile": "memory.kicad_sch",
+   "sym_uuid": "14cb53dd-8606-505c-8a8f-8242a0bf3826",
+   "fields": {
+    "LCSC": "C52923",
+    "MPN": "CL05A105KA5NQNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "U4",
+   "value": "APS6404L-3SQR-ZR",
+   "footprint": "Package_SON:Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm",
+   "dnp": false,
+   "sheet": "memory",
+   "sheet_uuid": "316e5291-a6c7-51b4-8cb5-eaddfb7e8825",
+   "sheetfile": "memory.kicad_sch",
+   "sym_uuid": "afbd45a7-7ecb-5f6d-aebc-00b72c854ba4",
+   "fields": {
+    "LCSC": "C3040877",
+    "MPN": "APS6404L-3SQR-ZR",
+    "Manufacturer": "AP Memory",
+    "Description": "8 MB QSPI PSRAM, USON-8 3 x 2"
+   },
+   "pads": {
+    "1": "PSRAM_CS1",
+    "2": "PSRAM_D1",
+    "3": "PSRAM_D2",
+    "4": "GND",
+    "5": "PSRAM_D0",
+    "6": "PSRAM_SCK",
+    "7": "PSRAM_D3",
+    "8": "+3V3",
+    "9": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R22",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "memory",
+   "sheet_uuid": "316e5291-a6c7-51b4-8cb5-eaddfb7e8825",
+   "sheetfile": "memory.kicad_sch",
+   "sym_uuid": "4b72cefa-8d53-54c2-9202-4ba50ddf24c1",
+   "fields": {
+    "LCSC": "C25744",
+    "MPN": "0402WGF1002TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "PSRAM_CS1",
+    "2": "+3V3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C104",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "memory",
+   "sheet_uuid": "316e5291-a6c7-51b4-8cb5-eaddfb7e8825",
+   "sheetfile": "memory.kicad_sch",
+   "sym_uuid": "f49e69e1-4b63-53e8-890b-6818f5de6d91",
+   "fields": {
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C105",
+   "value": "1u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "memory",
+   "sheet_uuid": "316e5291-a6c7-51b4-8cb5-eaddfb7e8825",
+   "sheetfile": "memory.kicad_sch",
+   "sym_uuid": "4fb6db41-2838-5b95-a3e5-5736b69b2407",
+   "fields": {
+    "LCSC": "C52923",
+    "MPN": "CL05A105KA5NQNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "J1",
+   "value": "TYPE-C-31-M-14",
+   "footprint": "hackerslide:USB_C_Receptacle_HRO_TYPE-C-31-M-14_MidMount",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "40477aa3-3db4-5401-ac36-111a1e6bd9e1",
+   "fields": {
+    "LCSC": "C223907",
+    "MPN": "TYPE-C-31-M-14",
+    "Manufacturer": "Korean Hroparts",
+    "Description": "USB-C 16P mid-mount, sunk 1.1 mm"
+   },
+   "pads": {
+    "A4": "VBUS",
+    "A9": "VBUS",
+    "B4": "VBUS",
+    "B9": "VBUS",
+    "A1": "GND",
+    "A12": "GND",
+    "B1": "GND",
+    "B12": "GND",
+    "S1": "GND",
+    "A5": "CC1",
+    "B5": "CC2",
+    "A6": "USB_DP",
+    "B6": "USB_DP",
+    "A7": "USB_DM",
+    "B7": "USB_DM"
+   },
+   "in_bom": true,
+   "nc": {
+    "A8": "unconnected-(J1-SBU1-PadA8)",
+    "B8": "unconnected-(J1-SBU2-PadB8)"
+   }
+  },
+  {
+   "ref": "R30",
+   "value": "5.1k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "d0b2606b-1b25-57d8-af7b-3a3211a0a0dc",
+   "fields": {
+    "LCSC": "C25905",
+    "MPN": "0402WGF5101TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "CC1",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R31",
+   "value": "5.1k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "004ae5be-fdf4-5455-a5b0-63b3db3b390b",
+   "fields": {
+    "LCSC": "C25905",
+    "MPN": "0402WGF5101TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "CC2",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "U7",
+   "value": "USBLC6-2P6",
+   "footprint": "Package_TO_SOT_SMD:SOT-666",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "97b02463-afda-5e45-8a39-e787909ad054",
+   "fields": {
+    "LCSC": "C15999",
+    "MPN": "USBLC6-2P6",
+    "Manufacturer": "STMicroelectronics",
+    "Description": "USB ESD"
+   },
+   "pads": {
+    "1": "USB_DP",
+    "6": "USB_DP",
+    "3": "USB_DM",
+    "4": "USB_DM",
+    "5": "VBUS",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D4",
+   "value": "SMF6.0A",
+   "footprint": "Diode_SMD:D_SOD-123F",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "8d7bbc81-f8a1-5cd5-ac7b-08253b98d1a3",
+   "fields": {
+    "LCSC": "C123790",
+    "MPN": "SMF6.0A",
+    "Manufacturer": "MDD",
+    "Description": "VBUS TVS, 6 V stand-off"
+   },
+   "pads": {
+    "1": "VBUS",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C200",
+   "value": "1u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "1bcb6b1d-b714-53b6-9412-b8aab810dc64",
+   "fields": {
+    "LCSC": "C52923",
+    "MPN": "CL05A105KA5NQNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VBUS",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C201",
+   "value": "4.7u",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "f4ca9d3a-223c-5c3a-8d7e-4eeec6f14ffb",
+   "fields": {
+    "LCSC": "C69335",
+    "MPN": "CL10A475KA8NQNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VBUS",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "U8",
+   "value": "BQ24074RGTR",
+   "footprint": "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "f0130bea-2353-5be9-9f43-564d6ab12e73",
+   "fields": {
+    "LCSC": "C54313",
+    "MPN": "BQ24074RGTR",
+    "Manufacturer": "Texas Instruments",
+    "Description": "1.5 A linear charger, power path"
+   },
+   "pads": {
+    "1": "CHG_TS",
+    "2": "VBAT",
+    "3": "VBAT",
+    "4": "GND",
+    "5": "VSYS",
+    "6": "GND",
+    "7": "CHG_PG_N",
+    "8": "GND",
+    "9": "CHG_STAT_N",
+    "10": "VSYS",
+    "11": "VSYS",
+    "12": "CHG_ILIM",
+    "13": "VBUS",
+    "16": "CHG_ISET",
+    "17": "GND"
+   },
+   "in_bom": true,
+   "nc": {
+    "15": "unconnected-(U8-ITERM-Pad15)",
+    "14": "unconnected-(U8-TMR-Pad14)"
+   }
+  },
+  {
+   "ref": "R32",
+   "value": "2.2k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "3d5abe2f-310b-50c2-af1f-9f9e87ac5e36",
+   "fields": {
+    "LCSC": "C25879",
+    "MPN": "0402WGF2201TCE",
+    "Manufacturer": "UNI-ROYAL",
+    "Description": "charge current 405 mA"
+   },
+   "pads": {
+    "1": "CHG_ISET",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R33",
+   "value": "1.5k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "2c4782d0-2188-5b43-b84b-8e101526a369",
+   "fields": {
+    "LCSC": "C25867",
+    "MPN": "0402WGF1501TCE",
+    "Manufacturer": "UNI-ROYAL",
+    "Description": "input limit 1.03 A"
+   },
+   "pads": {
+    "1": "CHG_ILIM",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R34",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "d1570e4d-7a91-5a8c-b460-0d53795e3e49",
+   "fields": {
+    "LCSC": "C25744",
+    "MPN": "0402WGF1002TCE",
+    "Manufacturer": "UNI-ROYAL",
+    "Description": "TS: no thermistor in the pack"
+   },
+   "pads": {
+    "1": "CHG_TS",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R35",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "4324d34a-f739-5091-a65d-b35b042365f8",
+   "fields": {
+    "LCSC": "C25741",
+    "MPN": "0402WGF1003TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "CHG_PG_N",
+    "2": "+3V3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R36",
+   "value": "2.2k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "559e7dc6-575d-5cd7-8e1d-bd6808a1dbed",
+   "fields": {
+    "LCSC": "C25879",
+    "MPN": "0402WGF2201TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "VSYS",
+    "2": "CHG_LED_A"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D3",
+   "value": "red",
+   "footprint": "LED_SMD:LED_0603_1608Metric",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "d1767ea5-fef1-5341-8134-c4241a7a08d5",
+   "fields": {
+    "LCSC": "C2286",
+    "MPN": "KT-0603R",
+    "Manufacturer": "Hubei KENTO",
+    "Description": "charging (driven by the charger itself), top side"
+   },
+   "pads": {
+    "2": "CHG_LED_A",
+    "1": "CHG_STAT_N"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C202",
+   "value": "10u",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "2ae7ca28-ce95-5e41-b6f3-bd51ab81d441",
+   "fields": {
+    "LCSC": "C19702",
+    "MPN": "CL10A106KP8NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VSYS",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C203",
+   "value": "10u",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "89517e40-8fac-5c3c-b8b6-cd6230af21db",
+   "fields": {
+    "LCSC": "C19702",
+    "MPN": "CL10A106KP8NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VBAT",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "J2",
+   "value": "BATT",
+   "footprint": "Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "da6b2b38-fc79-5505-a789-bbc194f07c5c",
+   "fields": {
+    "LCSC": "C160402",
+    "MPN": "SM02B-SRSS-TB(LF)(SN)",
+    "Manufacturer": "JST",
+    "Description": "cell plug: 1 = +, 2 = -"
+   },
+   "pads": {
+    "1": "VBAT",
+    "2": "GND",
+    "MP": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "U9",
+   "value": "MAX17048G+T10",
+   "footprint": "Package_DFN_QFN:TDFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.2mm",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "dcdafebd-b1a4-5d4e-92f0-e0fe5f8c666a",
+   "fields": {
+    "LCSC": "C2682616",
+    "MPN": "MAX17048G+T10",
+    "Manufacturer": "Analog Devices / Maxim",
+    "Description": "fuel gauge, address 0x36"
+   },
+   "pads": {
+    "1": "GND",
+    "2": "VBAT",
+    "3": "VBAT",
+    "4": "GND",
+    "5": "GAUGE_ALRT_N",
+    "6": "GND",
+    "7": "I2C1_SCL",
+    "8": "I2C1_SDA",
+    "9": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C204",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "58b5bcd4-bd6c-552e-acc5-8d40ae21f189",
+   "fields": {
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VBAT",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R37",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "7962b5b6-af3e-58e4-ad55-3fd646378e98",
+   "fields": {
+    "LCSC": "C25741",
+    "MPN": "0402WGF1003TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "GAUGE_ALRT_N",
+    "2": "+3V3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "U10",
+   "value": "TPS63802DLAR",
+   "footprint": "hackerslide:Texas_DLA0010A_VSON-HR-10_3x2mm",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "1201cbaf-6846-55b9-91e6-49ad44af3732",
+   "fields": {
+    "LCSC": "C2845237",
+    "MPN": "TPS63802DLAR",
+    "Manufacturer": "Texas Instruments",
+    "Description": "3.3 V, 2 A buck-boost, 11 uA"
+   },
+   "pads": {
+    "10": "VSYS",
+    "1": "PMIC_ON_REQ",
+    "2": "GND",
+    "3": "GND",
+    "8": "GND",
+    "9": "BB_L1",
+    "7": "BB_L2",
+    "6": "+3V3",
+    "4": "BB_FB",
+    "5": "BB_PG"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "L2",
+   "value": "0.47uH",
+   "footprint": "Inductor_SMD:L_Murata_DFE201610P",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "8e061a1b-3656-5af6-ab38-053d061b1ece",
+   "fields": {
+    "LCSC": "C668312",
+    "MPN": "DFE201612E-R47M=P2",
+    "Manufacturer": "Murata",
+    "Description": "0.47 uH, 2.0 x 1.6 x 1.2 mm (TI table 10-2)"
+   },
+   "pads": {
+    "1": "BB_L1",
+    "2": "BB_L2"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R38",
+   "value": "511k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "fbe50957-57fe-56d1-9d84-72cfc1395de6",
+   "fields": {
+    "LCSC": "C64042",
+    "MPN": "0402WGF5113TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "BB_FB"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R39",
+   "value": "91k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "eb051605-1174-5402-8702-c405fcdeb2be",
+   "fields": {
+    "LCSC": "C4147",
+    "MPN": "0402WGF9102TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "BB_FB",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R40",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "7e2178bc-1770-5103-8120-f61b0594978f",
+   "fields": {
+    "LCSC": "C25741",
+    "MPN": "0402WGF1003TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "BB_PG",
+    "2": "+3V3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R41",
+   "value": "1M",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "c13d2601-14bd-5e09-86c4-03b15b49f207",
+   "fields": {
+    "LCSC": "C26083",
+    "MPN": "0402WGF1004TCE",
+    "Manufacturer": "UNI-ROYAL",
+    "Description": "enable defined while SNVS starts"
+   },
+   "pads": {
+    "1": "PMIC_ON_REQ",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C205",
+   "value": "10u",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "97ed2e61-ddab-59f4-96de-664ffae61a0d",
+   "fields": {
+    "LCSC": "C19702",
+    "MPN": "CL10A106KP8NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VSYS",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C206",
+   "value": "22u",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "474b3543-bcde-513d-aadb-519f8edc9bcd",
+   "fields": {
+    "LCSC": "C59461",
+    "MPN": "CL10A226MQ8NRNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C207",
+   "value": "22u",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "dc4149de-04ff-5a9e-82ac-56339b1a30c6",
+   "fields": {
+    "LCSC": "C59461",
+    "MPN": "CL10A226MQ8NRNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "U11",
+   "value": "TPS7A0230",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "8c305824-95e2-5d57-a781-094f9b8ffd05",
+   "fields": {
+    "LCSC": "C3747031",
+    "MPN": "TPS7A0230PDBVR",
+    "Manufacturer": "Texas Instruments",
+    "Description": "3.0 V always on, 25 nA (SOT-23-5 version)"
+   },
+   "pads": {
+    "1": "VSYS",
+    "2": "GND",
+    "3": "VSYS",
+    "5": "VDD_SNVS_IN"
+   },
+   "in_bom": true,
+   "nc": {
+    "4": "unconnected-(U11-NC-Pad4)"
+   }
+  },
+  {
+   "ref": "C208",
+   "value": "1u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "227d1263-692d-5b58-9b1f-0d5a0d18be77",
+   "fields": {
+    "LCSC": "C52923",
+    "MPN": "CL05A105KA5NQNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VSYS",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C209",
+   "value": "1u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "cad595ba-8d98-5687-b051-c3d127b6566c",
+   "fields": {
+    "LCSC": "C52923",
+    "MPN": "CL05A105KA5NQNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VDD_SNVS_IN",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "TP20",
+   "value": "VBUS",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "e14fd600-c6f5-5b5f-a533-1d9b33530b47",
+   "fields": {},
+   "pads": {
+    "1": "VBUS"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP21",
+   "value": "VSYS",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "d7565131-5505-572b-b638-f631e9bca1b4",
+   "fields": {},
+   "pads": {
+    "1": "VSYS"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP22",
+   "value": "VBAT",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "dd3cfc6c-ef8a-5342-9868-32d7e4428db7",
+   "fields": {},
+   "pads": {
+    "1": "VBAT"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP23",
+   "value": "+3V3",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "be7c10e2-d7e9-5295-83ee-53aa10712c4a",
+   "fields": {},
+   "pads": {
+    "1": "+3V3"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP24",
+   "value": "BB_PG",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "af4a7e6f-6d7c-5ae6-90d5-98ff9f192e26",
+   "fields": {},
+   "pads": {
+    "1": "BB_PG"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP25",
+   "value": "CHG_PG_N",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "e183281f-7a37-5cc0-9b21-def1cd0a804e",
+   "fields": {},
+   "pads": {
+    "1": "CHG_PG_N"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP26",
+   "value": "CHG_STAT_N",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "afd2f1cd-a8b4-5853-aaf1-3ba7d0faa11f",
+   "fields": {},
+   "pads": {
+    "1": "CHG_STAT_N"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP27",
+   "value": "GND",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "e43f7658-3328-57f6-9a04-df875bfdff9b",
+   "fields": {},
+   "pads": {
+    "1": "GND"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP28",
+   "value": "GND",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "power",
+   "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
+   "sheetfile": "power.kicad_sch",
+   "sym_uuid": "2495969e-7368-5bec-bffc-680b7e0920cc",
+   "fields": {},
+   "pads": {
+    "1": "GND"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "J4",
+   "value": "FH34SRJ-40S-0.5SH",
+   "footprint": "hackerslide:Hirose_FH34SRJ-40S-0.5SH_1x40-1MP_P0.50mm_Horizontal",
+   "dnp": false,
+   "sheet": "display",
+   "sheet_uuid": "4f45f36f-e0e4-51b7-935a-d8143b4ddf7b",
+   "sheetfile": "display.kicad_sch",
+   "sym_uuid": "ca5fb3fc-9288-5556-b100-0cfbf86bc9c6",
+   "fields": {
+    "LCSC": "C506798",
+    "MPN": "FH34SRJ-40S-0.5SH(50)",
+    "Manufacturer": "Hirose",
+    "Description": "panel FPC, PROVISIONAL (outline drawing not published)"
+   },
+   "pads": {
+    "1": "LCD_RST_N",
+    "2": "LCD_CS_N",
+    "3": "LCD_DC",
+    "4": "LCD_SCK",
+    "5": "LCD_MOSI",
+    "6": "LCD_MISO",
+    "27": "+3V3",
+    "28": "+3V3",
+    "29": "GND",
+    "30": "GND",
+    "31": "TOUCH_RST_N",
+    "32": "TOUCH_INT_N",
+    "33": "I2C1_SDA",
+    "34": "I2C1_SCL",
+    "35": "+3V3",
+    "36": "+3V3",
+    "38": "LED_A",
+    "39": "LED_K",
+    "MP": "GND",
+    "7": "GND",
+    "8": "GND",
+    "9": "GND",
+    "10": "GND",
+    "11": "GND",
+    "12": "GND",
+    "13": "GND",
+    "14": "GND",
+    "15": "GND",
+    "16": "GND",
+    "17": "GND",
+    "18": "GND",
+    "19": "GND",
+    "20": "GND",
+    "21": "GND",
+    "22": "GND",
+    "23": "GND",
+    "24": "GND",
+    "25": "GND",
+    "26": "GND"
+   },
+   "in_bom": true,
+   "nc": {
+    "37": "unconnected-(J4-Pin_37-Pad37)",
+    "40": "unconnected-(J4-Pin_40-Pad40)"
+   }
+  },
+  {
+   "ref": "C40",
+   "value": "10u",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "dnp": false,
+   "sheet": "display",
+   "sheet_uuid": "4f45f36f-e0e4-51b7-935a-d8143b4ddf7b",
+   "sheetfile": "display.kicad_sch",
+   "sym_uuid": "d62e7142-af58-54dd-b478-311b0ac35fea",
+   "fields": {
+    "LCSC": "C19702",
+    "MPN": "CL10A106KP8NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C41",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "display",
+   "sheet_uuid": "4f45f36f-e0e4-51b7-935a-d8143b4ddf7b",
+   "sheetfile": "display.kicad_sch",
+   "sym_uuid": "0ceb5b01-64ef-5e2c-bba5-5837f42b1c2f",
+   "fields": {
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C42",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "display",
+   "sheet_uuid": "4f45f36f-e0e4-51b7-935a-d8143b4ddf7b",
+   "sheetfile": "display.kicad_sch",
+   "sym_uuid": "d45f9929-1851-5bdf-a136-732e5ddb6ffb",
+   "fields": {
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R42",
+   "value": "2.2k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "display",
+   "sheet_uuid": "4f45f36f-e0e4-51b7-935a-d8143b4ddf7b",
+   "sheetfile": "display.kicad_sch",
+   "sym_uuid": "f016bfb1-3f9a-5eac-915a-df77a6b62b98",
+   "fields": {
+    "LCSC": "C25879",
+    "MPN": "0402WGF2201TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "I2C1_SCL",
+    "2": "+3V3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R43",
+   "value": "2.2k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "display",
+   "sheet_uuid": "4f45f36f-e0e4-51b7-935a-d8143b4ddf7b",
+   "sheetfile": "display.kicad_sch",
+   "sym_uuid": "2400ba2f-83fa-5a0d-bbb4-07e4a19416ef",
+   "fields": {
+    "LCSC": "C25879",
+    "MPN": "0402WGF2201TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "I2C1_SDA",
+    "2": "+3V3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R44",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "display",
+   "sheet_uuid": "4f45f36f-e0e4-51b7-935a-d8143b4ddf7b",
+   "sheetfile": "display.kicad_sch",
+   "sym_uuid": "32aded70-b78c-5dc9-8c1e-c33fef797d7d",
+   "fields": {
+    "LCSC": "C25744",
+    "MPN": "0402WGF1002TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "TOUCH_INT_N",
+    "2": "+3V3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "U12",
+   "value": "TPS61169DCKR",
+   "footprint": "Package_TO_SOT_SMD:SOT-353_SC-70-5",
+   "dnp": false,
+   "sheet": "display",
+   "sheet_uuid": "4f45f36f-e0e4-51b7-935a-d8143b4ddf7b",
+   "sheetfile": "display.kicad_sch",
+   "sym_uuid": "94f24db4-9142-5f0b-82c5-438c42039c6d",
+   "fields": {
+    "LCSC": "C71045",
+    "MPN": "TPS61169DCKR",
+    "Manufacturer": "Texas Instruments",
+    "Description": "backlight boost"
+   },
+   "pads": {
+    "5": "VSYS",
+    "4": "BL_PWM",
+    "1": "BL_SW",
+    "3": "LED_K",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "L3",
+   "value": "10uH",
+   "footprint": "Inductor_SMD:L_Sunlord_SWPA4030S",
+   "dnp": false,
+   "sheet": "display",
+   "sheet_uuid": "4f45f36f-e0e4-51b7-935a-d8143b4ddf7b",
+   "sheetfile": "display.kicad_sch",
+   "sym_uuid": "3a876b82-9d61-5e34-8d09-86b962daeb6b",
+   "fields": {
+    "LCSC": "C38117",
+    "MPN": "SWPA4030S100MT",
+    "Manufacturer": "Sunlord",
+    "Description": "10 uH, Isat 1.95 A, 4 x 4 x 3 mm"
+   },
+   "pads": {
+    "1": "VSYS",
+    "2": "BL_SW"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D5",
+   "value": "NSR0240H",
+   "footprint": "Diode_SMD:D_SOD-323",
+   "dnp": false,
+   "sheet": "display",
+   "sheet_uuid": "4f45f36f-e0e4-51b7-935a-d8143b4ddf7b",
+   "sheetfile": "display.kicad_sch",
+   "sym_uuid": "602fdace-5306-50f1-9693-f8b57c69f049",
+   "fields": {
+    "LCSC": "C152519",
+    "MPN": "NSR0240HT1G",
+    "Manufacturer": "onsemi",
+    "Description": "the diode the TPS61169 data sheet recommends"
+   },
+   "pads": {
+    "2": "BL_SW",
+    "1": "LED_A"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C43",
+   "value": "2.2u",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "dnp": false,
+   "sheet": "display",
+   "sheet_uuid": "4f45f36f-e0e4-51b7-935a-d8143b4ddf7b",
+   "sheetfile": "display.kicad_sch",
+   "sym_uuid": "18a8f27d-db43-547a-b098-cc8e6df79511",
+   "fields": {
+    "LCSC": "C307528",
+    "MPN": "CL21A225KBFNNNE",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "LED_A",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C44",
+   "value": "4.7u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "display",
+   "sheet_uuid": "4f45f36f-e0e4-51b7-935a-d8143b4ddf7b",
+   "sheetfile": "display.kicad_sch",
+   "sym_uuid": "2c186e3b-6436-510a-a7e6-a2fb99eeaca6",
+   "fields": {
+    "LCSC": "C23733",
+    "MPN": "CL05A475MP5NRNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VSYS",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R45",
+   "value": "3.3",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "display",
+   "sheet_uuid": "4f45f36f-e0e4-51b7-935a-d8143b4ddf7b",
+   "sheetfile": "display.kicad_sch",
+   "sym_uuid": "7576779f-0be9-513c-8a8e-1924603dd7c3",
+   "fields": {
+    "LCSC": "C270612",
+    "MPN": "0402WGF330KTCE",
+    "Manufacturer": "UNI-ROYAL",
+    "Description": "LED current 62 mA at full PWM"
+   },
+   "pads": {
+    "1": "LED_K",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "TP40",
+   "value": "LED_A",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "display",
+   "sheet_uuid": "4f45f36f-e0e4-51b7-935a-d8143b4ddf7b",
+   "sheetfile": "display.kicad_sch",
+   "sym_uuid": "ed88032b-512c-599b-bf68-89faa7a355e0",
+   "fields": {},
+   "pads": {
+    "1": "LED_A"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP41",
+   "value": "BL_PWM",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "display",
+   "sheet_uuid": "4f45f36f-e0e4-51b7-935a-d8143b4ddf7b",
+   "sheetfile": "display.kicad_sch",
+   "sym_uuid": "9739d01c-779d-5156-8759-8b881333d618",
+   "fields": {},
+   "pads": {
+    "1": "BL_PWM"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP42",
+   "value": "TOUCH_INT_N",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "display",
+   "sheet_uuid": "4f45f36f-e0e4-51b7-935a-d8143b4ddf7b",
+   "sheetfile": "display.kicad_sch",
+   "sym_uuid": "0761f85f-18f5-5d60-baf2-c75c9aa0eb48",
+   "fields": {},
+   "pads": {
+    "1": "TOUCH_INT_N"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP43",
+   "value": "LCD_SCK",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "display",
+   "sheet_uuid": "4f45f36f-e0e4-51b7-935a-d8143b4ddf7b",
+   "sheetfile": "display.kicad_sch",
+   "sym_uuid": "a0bf5cdb-6115-5f38-b5c2-a7bfa88b925b",
+   "fields": {},
+   "pads": {
+    "1": "LCD_SCK"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "U13",
+   "value": "MAX98357AETE+T",
+   "footprint": "Package_DFN_QFN:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "cdf5bb6d-21cd-56fc-a008-384c3a2f210e",
+   "fields": {
+    "LCSC": "C910544",
+    "MPN": "MAX98357AETE+T",
+    "Manufacturer": "Analog Devices / Maxim",
+    "Description": "I2S class-D amplifier, 9 dB (GAIN open); exposed pad left unconnected (GND is on pins 3, 11, 15; 0.7 W needs no heat path)"
+   },
+   "pads": {
+    "1": "SAI_TXD",
+    "3": "GND",
+    "4": "AMP_SDMODE",
+    "7": "VSYS",
+    "8": "VSYS",
+    "9": "SPK_P",
+    "10": "SPK_N",
+    "11": "GND",
+    "14": "SAI_LRCK",
+    "15": "GND",
+    "16": "SAI_BCLK"
+   },
+   "in_bom": true,
+   "nc": {
+    "2": "unconnected-(U13-GAIN_SLOT-Pad2)",
+    "17": "unconnected-(U13-PAD-Pad17)",
+    "5": "unconnected-(U13-NC-Pad5)",
+    "6": "unconnected-(U13-NC-Pad6)",
+    "12": "unconnected-(U13-NC-Pad12)",
+    "13": "unconnected-(U13-NC-Pad13)"
+   }
+  },
+  {
+   "ref": "R50",
+   "value": "560k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "46f27746-d439-50c9-b866-543c87022ff6",
+   "fields": {
+    "LCSC": "C132339",
+    "MPN": "0402WGF5603TCE",
+    "Manufacturer": "UNI-ROYAL",
+    "Description": "0.5 V on SD_MODE: (L+R)/2"
+   },
+   "pads": {
+    "1": "AMP_SD",
+    "2": "AMP_SDMODE"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C50",
+   "value": "10u",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "46a5d41a-5bec-5b42-9cf7-03da76f905bc",
+   "fields": {
+    "LCSC": "C19702",
+    "MPN": "CL10A106KP8NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VSYS",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C51",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "90c0af1b-301e-528e-8da1-fcb6148ae572",
+   "fields": {
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VSYS",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "J6",
+   "value": "SPEAKER",
+   "footprint": "hackerslide:WirePads_1x02_P2.5mm",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "89f50ca1-7adb-5f0d-ae57-22d80a8c8711",
+   "fields": {
+    "Description": "wire pads for LS1 (PUI AS01508AO-WP-R)"
+   },
+   "pads": {
+    "1": "SPK_P",
+    "2": "SPK_N"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "U15",
+   "value": "AP2112K-1.8TRG1",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "ed1df07e-cbff-514a-99e9-10a2ca66236d",
+   "fields": {
+    "LCSC": "C176944",
+    "MPN": "AP2112K-1.8TRG1",
+    "Manufacturer": "Diodes Incorporated",
+    "Description": "1.8 V for the codec"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND",
+    "3": "+3V3",
+    "5": "+1V8A"
+   },
+   "in_bom": true,
+   "nc": {
+    "4": "unconnected-(U15-NC-Pad4)"
+   }
+  },
+  {
+   "ref": "C52",
+   "value": "1u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "8dbc5d07-1235-5a99-81b7-16e3050b1139",
+   "fields": {
+    "LCSC": "C52923",
+    "MPN": "CL05A105KA5NQNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C53",
+   "value": "1u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "aa04df72-7c07-53e7-a576-2747383135fd",
+   "fields": {
+    "LCSC": "C52923",
+    "MPN": "CL05A105KA5NQNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+1V8A",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "U14",
+   "value": "ES8316",
+   "footprint": "Package_DFN_QFN:VQFN-32-1EP_4x4mm_P0.4mm_EP2.8x2.8mm",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "40a5807c-8643-5f9b-a775-229ba9487e3f",
+   "fields": {
+    "LCSC": "C365735",
+    "MPN": "ES8316",
+    "Manufacturer": "Everest Semiconductor",
+    "Description": "headphone codec, 0x10"
+   },
+   "pads": {
+    "1": "I2C1_SCL",
+    "32": "I2C1_SDA",
+    "31": "GND",
+    "2": "SAI_MCLK",
+    "6": "SAI_BCLK",
+    "8": "SAI_LRCK",
+    "7": "SAI_TXD",
+    "10": "HP_DET",
+    "11": "CODEC_GPIO2",
+    "12": "CODEC_GPIO3",
+    "3": "+1V8A",
+    "4": "+3V3",
+    "22": "AVDD_CODEC",
+    "14": "+1V8A",
+    "20": "HP_L",
+    "19": "HP_R",
+    "30": "CODEC_LIN1",
+    "29": "CODEC_RIN1",
+    "26": "MICBIAS",
+    "21": "DACVREF",
+    "24": "ADCVREF",
+    "25": "VMID",
+    "15": "CPTOP",
+    "16": "CPBOT",
+    "13": "CPVSSP",
+    "18": "HPGND",
+    "5": "GND",
+    "23": "GND",
+    "17": "GND",
+    "33": "GND"
+   },
+   "in_bom": true,
+   "nc": {
+    "9": "unconnected-(U14-ASDOUT-Pad9)",
+    "28": "unconnected-(U14-LIN2-Pad28)",
+    "27": "unconnected-(U14-RIN2-Pad27)"
+   }
+  },
+  {
+   "ref": "R51",
+   "value": "0",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "324fe5a8-e739-5f11-8e6f-508e74a33eca",
+   "fields": {
+    "LCSC": "C17168",
+    "MPN": "0402WGF0000TCE",
+    "Manufacturer": "UNI-ROYAL",
+    "Description": "a ferrite bead fits here if noise shows up"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "AVDD_CODEC"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C54",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "144d8f30-af82-515f-89b0-5720c824fc60",
+   "fields": {
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+1V8A",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C55",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "90305cc4-04d0-571f-9b9c-a8167a08437b",
+   "fields": {
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C56",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "8880a7b1-7914-5ec1-b05b-ad5dcb95abe0",
+   "fields": {
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "AVDD_CODEC",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C57",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "05c11c78-42f8-5fc1-8b59-e4e094116952",
+   "fields": {
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+1V8A",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C58",
+   "value": "10u",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "e3450d46-8fb0-5a02-884a-05ef820d4c5c",
+   "fields": {
+    "LCSC": "C19702",
+    "MPN": "CL10A106KP8NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "AVDD_CODEC",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C59",
+   "value": "1u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "cd238e20-f159-5883-bdc1-1ea23e210e7a",
+   "fields": {
+    "LCSC": "C52923",
+    "MPN": "CL05A105KA5NQNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "DACVREF",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C60",
+   "value": "1u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "22d5dacf-2c56-53cb-ab5f-f24ce8516340",
+   "fields": {
+    "LCSC": "C52923",
+    "MPN": "CL05A105KA5NQNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "ADCVREF",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C61",
+   "value": "1u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "ba1a51cd-dd46-51cc-b83c-24c0f8b1cac2",
+   "fields": {
+    "LCSC": "C52923",
+    "MPN": "CL05A105KA5NQNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "VMID",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C62",
+   "value": "1u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "ab29aa72-f9b1-52a9-ab24-ed595d0632c6",
+   "fields": {
+    "LCSC": "C52923",
+    "MPN": "CL05A105KA5NQNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "CPTOP",
+    "2": "CPBOT"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C63",
+   "value": "4.7u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "6cd8a0e5-5d14-56c7-a31f-d7c35447ab63",
+   "fields": {
+    "LCSC": "C23733",
+    "MPN": "CL05A475MP5NRNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "CPVSSP",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C64",
+   "value": "1u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "8bc95b4f-7842-5f83-b58f-4b5a5983e565",
+   "fields": {
+    "LCSC": "C52923",
+    "MPN": "CL05A105KA5NQNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "MICBIAS",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C65",
+   "value": "1u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "7ee55843-e114-5be0-b232-e972f90d0708",
+   "fields": {
+    "LCSC": "C52923",
+    "MPN": "CL05A105KA5NQNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "CODEC_LIN1",
+    "2": "HPGND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C66",
+   "value": "1u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "f824d8e0-6aa4-514e-aab4-be3b7882efe8",
+   "fields": {
+    "LCSC": "C52923",
+    "MPN": "CL05A105KA5NQNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "CODEC_RIN1",
+    "2": "HPGND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R52",
+   "value": "33",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "a82dca0f-5f73-5769-a3f5-a8590a5e9c82",
+   "fields": {
+    "LCSC": "C25105",
+    "MPN": "0402WGF330JTCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "HP_L",
+    "2": "JACK_A"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R53",
+   "value": "33",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "b499470c-6aab-5746-892e-af1a2f2724ed",
+   "fields": {
+    "LCSC": "C25105",
+    "MPN": "0402WGF330JTCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "HP_R",
+    "2": "JACK_B"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R54",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "39beb3e3-95e4-577c-ad72-677ce362f9e0",
+   "fields": {
+    "LCSC": "C25741",
+    "MPN": "0402WGF1003TCE",
+    "Manufacturer": "UNI-ROYAL",
+    "Description": "jack switch to GND"
+   },
+   "pads": {
+    "1": "HP_DET",
+    "2": "+3V3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R55",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "dcb0e4f9-359a-57b8-90b2-9f16f610690c",
+   "fields": {
+    "LCSC": "C25741",
+    "MPN": "0402WGF1003TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "CODEC_GPIO2",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R56",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "8a4d8e98-2b19-5dde-b9f7-29a64ab42b10",
+   "fields": {
+    "LCSC": "C25741",
+    "MPN": "0402WGF1003TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "CODEC_GPIO3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R57",
+   "value": "0",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "2f10a303-8b26-5442-bd35-eab10c34a97b",
+   "fields": {
+    "LCSC": "C17168",
+    "MPN": "0402WGF0000TCE",
+    "Manufacturer": "UNI-ROYAL",
+    "Description": "single join of the headphone ground, at the jack"
+   },
+   "pads": {
+    "1": "HPGND",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "J5",
+   "value": "PJ-3528S",
+   "footprint": "hackerslide:Jack_3.5mm_XKB_PJ-3528S_EdgeNotch",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "c5f80562-08b8-586b-a2f6-7a91dbfdb21b",
+   "fields": {
+    "LCSC": "C2764617",
+    "MPN": "PJ-3528S",
+    "Manufacturer": "XKB Connection",
+    "Description": "3-pole jack, sunk in a board-edge notch"
+   },
+   "pads": {
+    "3": "JACK_A",
+    "2": "JACK_B",
+    "1": "HPGND",
+    "5": "HP_DET",
+    "4": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D6",
+   "value": "PESD5V0S1BL",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "bc64845f-374b-5103-a992-9ab53c1dc3e0",
+   "fields": {
+    "LCSC": "C84374",
+    "MPN": "PESD5V0S1BL,315",
+    "Manufacturer": "Nexperia",
+    "Description": "ESD, bidirectional"
+   },
+   "pads": {
+    "1": "JACK_A",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D7",
+   "value": "PESD5V0S1BL",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "f027997a-ec5e-5977-9d43-25bed39a9e0f",
+   "fields": {
+    "LCSC": "C84374",
+    "MPN": "PESD5V0S1BL,315",
+    "Manufacturer": "Nexperia",
+    "Description": "ESD, bidirectional"
+   },
+   "pads": {
+    "1": "JACK_B",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "MK1",
+   "value": "ICS-43434",
+   "footprint": "Sensor_Audio:InvenSense_ICS-43434-6_3.5x2.65mm",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "50bf296b-d177-5d27-bb63-9ff6d52fba6c",
+   "fields": {
+    "LCSC": "C5656610",
+    "MPN": "ICS-43434",
+    "Manufacturer": "TDK InvenSense",
+    "Description": "I2S microphone, left slot, bottom port"
+   },
+   "pads": {
+    "1": "SAI_LRCK",
+    "2": "GND",
+    "3": "GND",
+    "4": "SAI_BCLK",
+    "5": "+3V3",
+    "6": "SAI_RXD"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C67",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "6b52b3ee-6175-5b55-9303-1d5f3d4e3cc5",
+   "fields": {
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "TP50",
+   "value": "SAI_BCLK",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "c79686ff-0cdc-5b76-b6af-456de214c94d",
+   "fields": {},
+   "pads": {
+    "1": "SAI_BCLK"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP51",
+   "value": "SAI_LRCK",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "14d05bce-4f6c-5864-8f04-152381932697",
+   "fields": {},
+   "pads": {
+    "1": "SAI_LRCK"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP52",
+   "value": "SAI_TXD",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "f4019501-2f38-5a30-b721-6560a6e44049",
+   "fields": {},
+   "pads": {
+    "1": "SAI_TXD"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP53",
+   "value": "SAI_RXD",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "231446c4-4880-5143-b556-a11007673e33",
+   "fields": {},
+   "pads": {
+    "1": "SAI_RXD"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP54",
+   "value": "HP_DET",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "audio",
+   "sheet_uuid": "42b13671-4feb-54fa-a823-5c169e822a55",
+   "sheetfile": "audio.kicad_sch",
+   "sym_uuid": "fa164b38-a95b-5ead-89ec-b616e68d28e3",
+   "fields": {},
+   "pads": {
+    "1": "HP_DET"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "U17",
+   "value": "TPS22917DBVR",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+   "dnp": false,
+   "sheet": "radio",
+   "sheet_uuid": "2657abf8-1dc0-5870-9825-d3401be32464",
+   "sheetfile": "radio.kicad_sch",
+   "sym_uuid": "6968a3ed-52b4-5689-8a07-192b060de2c8",
+   "fields": {
+    "LCSC": "C2681320",
+    "MPN": "TPS22917DBVR",
+    "Manufacturer": "Texas Instruments",
+    "Description": "2 A load switch, 80 mohm, smart ON pull-down"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND",
+    "3": "ESP_PWR_EN",
+    "4": "ESP_CT",
+    "6": "ESP_3V3"
+   },
+   "in_bom": true,
+   "nc": {
+    "5": "unconnected-(U17-QOD-Pad5)"
+   }
+  },
+  {
+   "ref": "C70",
+   "value": "1n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "radio",
+   "sheet_uuid": "2657abf8-1dc0-5870-9825-d3401be32464",
+   "sheetfile": "radio.kicad_sch",
+   "sym_uuid": "ab078e70-b159-53d2-b2c3-f17c182363f8",
+   "fields": {
+    "LCSC": "C53547",
+    "MPN": "0402CG102J500NT",
+    "Manufacturer": "FH"
+   },
+   "pads": {
+    "1": "ESP_CT",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C71",
+   "value": "1u",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "radio",
+   "sheet_uuid": "2657abf8-1dc0-5870-9825-d3401be32464",
+   "sheetfile": "radio.kicad_sch",
+   "sym_uuid": "d82dec0d-5ade-57d2-b403-00bba00d17e5",
+   "fields": {
+    "LCSC": "C52923",
+    "MPN": "CL05A105KA5NQNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C72",
+   "value": "10u",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "dnp": false,
+   "sheet": "radio",
+   "sheet_uuid": "2657abf8-1dc0-5870-9825-d3401be32464",
+   "sheetfile": "radio.kicad_sch",
+   "sym_uuid": "704f7de2-3228-5a15-9689-ffc8b0ebd758",
+   "fields": {
+    "LCSC": "C19702",
+    "MPN": "CL10A106KP8NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "ESP_3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C73",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "radio",
+   "sheet_uuid": "2657abf8-1dc0-5870-9825-d3401be32464",
+   "sheetfile": "radio.kicad_sch",
+   "sym_uuid": "4591f0b2-9333-59fd-9763-dbfab82b6086",
+   "fields": {
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "ESP_3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C74",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "radio",
+   "sheet_uuid": "2657abf8-1dc0-5870-9825-d3401be32464",
+   "sheetfile": "radio.kicad_sch",
+   "sym_uuid": "692b60c1-6288-5de6-9eaf-b832727f8bea",
+   "fields": {
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "ESP_EN",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "U16",
+   "value": "ESP32-C6-MINI-1-N4",
+   "footprint": "RF_Module:ESP32-C6-MINI-1",
+   "dnp": false,
+   "sheet": "radio",
+   "sheet_uuid": "2657abf8-1dc0-5870-9825-d3401be32464",
+   "sheetfile": "radio.kicad_sch",
+   "sym_uuid": "b7a7459d-391c-567b-822f-724ded5d24e2",
+   "fields": {
+    "LCSC": "C5736265",
+    "MPN": "ESP32-C6-MINI-1-N4",
+    "Manufacturer": "Espressif",
+    "Description": "Wi-Fi 6 + BLE 5 module, 13.2 x 16.6 x 2.4"
+   },
+   "pads": {
+    "1": "GND",
+    "2": "GND",
+    "3": "ESP_3V3",
+    "8": "ESP_EN",
+    "15": "ESP_SCK",
+    "16": "ESP_MOSI",
+    "5": "ESP_MISO",
+    "24": "ESP_CS",
+    "6": "ESP_HANDSHAKE",
+    "13": "ESP_DATA_READY",
+    "23": "ESP_BOOT",
+    "22": "ESP_IO8",
+    "30": "ESP_RXD",
+    "31": "ESP_TXD",
+    "17": "ESP_USB_DM",
+    "18": "ESP_USB_DP",
+    "11": "GND",
+    "14": "GND",
+    "36": "GND",
+    "37": "GND",
+    "38": "GND",
+    "39": "GND",
+    "40": "GND",
+    "41": "GND",
+    "42": "GND",
+    "43": "GND",
+    "44": "GND",
+    "45": "GND",
+    "46": "GND",
+    "47": "GND",
+    "48": "GND",
+    "49": "GND",
+    "50": "GND",
+    "51": "GND",
+    "52": "GND",
+    "53": "GND"
+   },
+   "in_bom": true,
+   "nc": {
+    "12": "unconnected-(U16-IO0-Pad12)",
+    "9": "unconnected-(U16-IO4-Pad9)",
+    "10": "unconnected-(U16-IO5-Pad10)",
+    "32": "unconnected-(U16-NC-Pad32)",
+    "33": "unconnected-(U16-NC-Pad33)",
+    "34": "unconnected-(U16-NC-Pad34)",
+    "35": "unconnected-(U16-NC-Pad35)",
+    "4": "unconnected-(U16-NC-Pad4)",
+    "7": "unconnected-(U16-NC-Pad7)",
+    "21": "unconnected-(U16-NC-Pad21)",
+    "19": "unconnected-(U16-IO14-Pad19)",
+    "20": "unconnected-(U16-IO15-Pad20)",
+    "25": "unconnected-(U16-IO19-Pad25)",
+    "26": "unconnected-(U16-IO20-Pad26)",
+    "27": "unconnected-(U16-IO21-Pad27)",
+    "28": "unconnected-(U16-IO22-Pad28)",
+    "29": "unconnected-(U16-IO23-Pad29)"
+   }
+  },
+  {
+   "ref": "R60",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "radio",
+   "sheet_uuid": "2657abf8-1dc0-5870-9825-d3401be32464",
+   "sheetfile": "radio.kicad_sch",
+   "sym_uuid": "af1948d1-475c-560f-85a6-69b8714c60bd",
+   "fields": {
+    "LCSC": "C25744",
+    "MPN": "0402WGF1002TCE",
+    "Manufacturer": "UNI-ROYAL",
+    "Description": "IO8 strap high"
+   },
+   "pads": {
+    "1": "ESP_IO8",
+    "2": "ESP_3V3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "TP60",
+   "value": "ESP_3V3",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "radio",
+   "sheet_uuid": "2657abf8-1dc0-5870-9825-d3401be32464",
+   "sheetfile": "radio.kicad_sch",
+   "sym_uuid": "b2b3dc32-760b-5ffc-855b-1a8ec79deeba",
+   "fields": {},
+   "pads": {
+    "1": "ESP_3V3"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP61",
+   "value": "ESP_TXD",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "radio",
+   "sheet_uuid": "2657abf8-1dc0-5870-9825-d3401be32464",
+   "sheetfile": "radio.kicad_sch",
+   "sym_uuid": "d5d79d83-0ee3-5fec-af07-f5bc84ac9658",
+   "fields": {},
+   "pads": {
+    "1": "ESP_TXD"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP62",
+   "value": "ESP_RXD",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "radio",
+   "sheet_uuid": "2657abf8-1dc0-5870-9825-d3401be32464",
+   "sheetfile": "radio.kicad_sch",
+   "sym_uuid": "8d4e5c6f-0f85-5187-bda5-d5802d6df4c9",
+   "fields": {},
+   "pads": {
+    "1": "ESP_RXD"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP63",
+   "value": "ESP_USB_DM",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "radio",
+   "sheet_uuid": "2657abf8-1dc0-5870-9825-d3401be32464",
+   "sheetfile": "radio.kicad_sch",
+   "sym_uuid": "22185750-b182-5bc6-9f53-f997c806c651",
+   "fields": {},
+   "pads": {
+    "1": "ESP_USB_DM"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP64",
+   "value": "ESP_USB_DP",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "radio",
+   "sheet_uuid": "2657abf8-1dc0-5870-9825-d3401be32464",
+   "sheetfile": "radio.kicad_sch",
+   "sym_uuid": "5322e8b8-e747-55e0-a267-2cbe8fd69392",
+   "fields": {},
+   "pads": {
+    "1": "ESP_USB_DP"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP65",
+   "value": "ESP_EN",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "radio",
+   "sheet_uuid": "2657abf8-1dc0-5870-9825-d3401be32464",
+   "sheetfile": "radio.kicad_sch",
+   "sym_uuid": "91a17926-fb1e-597d-abb2-44349b631c4f",
+   "fields": {},
+   "pads": {
+    "1": "ESP_EN"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP66",
+   "value": "ESP_BOOT",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "radio",
+   "sheet_uuid": "2657abf8-1dc0-5870-9825-d3401be32464",
+   "sheetfile": "radio.kicad_sch",
+   "sym_uuid": "c62e200c-156b-5688-8439-b817f451bf51",
+   "fields": {},
+   "pads": {
+    "1": "ESP_BOOT"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "J7",
+   "value": "microSD",
+   "footprint": "Connector_Card:microSD_HC_Molex_104031-0811",
+   "dnp": false,
+   "sheet": "card",
+   "sheet_uuid": "6e06bc79-c81f-5dd2-aa53-a5b331a1ead2",
+   "sheetfile": "card.kicad_sch",
+   "sym_uuid": "e17f3bcc-84db-5f9c-8b0d-41b89519a0bf",
+   "fields": {
+    "LCSC": "C585350",
+    "MPN": "1040310811",
+    "Manufacturer": "Molex",
+    "Description": "microSD, 1.42 mm"
+   },
+   "pads": {
+    "1": "SD_D2",
+    "2": "SD_D3",
+    "3": "SD_CMD",
+    "4": "SD_3V3",
+    "5": "SD_CLK",
+    "6": "GND",
+    "7": "SD_D0",
+    "8": "SD_D1",
+    "9": "SD_CD_N",
+    "10": "GND",
+    "11": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "U19",
+   "value": "TPS22917DBVR",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+   "dnp": false,
+   "sheet": "card",
+   "sheet_uuid": "6e06bc79-c81f-5dd2-aa53-a5b331a1ead2",
+   "sheetfile": "card.kicad_sch",
+   "sym_uuid": "d18e6a6c-8c89-56c4-b31f-8e1ea49905d0",
+   "fields": {
+    "LCSC": "C2681320",
+    "MPN": "TPS22917DBVR",
+    "Manufacturer": "Texas Instruments",
+    "Description": "card supply switch"
+   },
+   "pads": {
+    "1": "+3V3",
+    "2": "GND",
+    "3": "SD_PWR_EN",
+    "4": "SD_CT",
+    "6": "SD_3V3"
+   },
+   "in_bom": true,
+   "nc": {
+    "5": "unconnected-(U19-QOD-Pad5)"
+   }
+  },
+  {
+   "ref": "C75",
+   "value": "1n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "card",
+   "sheet_uuid": "6e06bc79-c81f-5dd2-aa53-a5b331a1ead2",
+   "sheetfile": "card.kicad_sch",
+   "sym_uuid": "15becf2e-656a-558d-b51f-06b58446a765",
+   "fields": {
+    "LCSC": "C53547",
+    "MPN": "0402CG102J500NT",
+    "Manufacturer": "FH"
+   },
+   "pads": {
+    "1": "SD_CT",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C76",
+   "value": "10u",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "dnp": false,
+   "sheet": "card",
+   "sheet_uuid": "6e06bc79-c81f-5dd2-aa53-a5b331a1ead2",
+   "sheetfile": "card.kicad_sch",
+   "sym_uuid": "fee51d9b-6f32-595f-8d1c-babb30efbf07",
+   "fields": {
+    "LCSC": "C19702",
+    "MPN": "CL10A106KP8NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "SD_3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "C77",
+   "value": "100n",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": false,
+   "sheet": "card",
+   "sheet_uuid": "6e06bc79-c81f-5dd2-aa53-a5b331a1ead2",
+   "sheetfile": "card.kicad_sch",
+   "sym_uuid": "66f685f6-5319-5ae8-b5c9-2d9df5c524da",
+   "fields": {
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung"
+   },
+   "pads": {
+    "1": "SD_3V3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R70",
+   "value": "47k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "card",
+   "sheet_uuid": "6e06bc79-c81f-5dd2-aa53-a5b331a1ead2",
+   "sheetfile": "card.kicad_sch",
+   "sym_uuid": "e1d724ad-0801-59ae-89ec-c1626050326d",
+   "fields": {
+    "LCSC": "C25792",
+    "MPN": "0402WGF4702TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "SD_CMD",
+    "2": "SD_3V3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R71",
+   "value": "47k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "card",
+   "sheet_uuid": "6e06bc79-c81f-5dd2-aa53-a5b331a1ead2",
+   "sheetfile": "card.kicad_sch",
+   "sym_uuid": "d4f64ada-5f12-5fc2-be0e-f65ae0133d95",
+   "fields": {
+    "LCSC": "C25792",
+    "MPN": "0402WGF4702TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "SD_D0",
+    "2": "SD_3V3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R72",
+   "value": "47k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "card",
+   "sheet_uuid": "6e06bc79-c81f-5dd2-aa53-a5b331a1ead2",
+   "sheetfile": "card.kicad_sch",
+   "sym_uuid": "d28e84c2-71c6-562b-b2c9-d7e96efab62b",
+   "fields": {
+    "LCSC": "C25792",
+    "MPN": "0402WGF4702TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "SD_D1",
+    "2": "SD_3V3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R73",
+   "value": "47k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "card",
+   "sheet_uuid": "6e06bc79-c81f-5dd2-aa53-a5b331a1ead2",
+   "sheetfile": "card.kicad_sch",
+   "sym_uuid": "3c6803db-ef12-58e9-b878-3f8571fc5d0a",
+   "fields": {
+    "LCSC": "C25792",
+    "MPN": "0402WGF4702TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "SD_D2",
+    "2": "SD_3V3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R74",
+   "value": "47k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "card",
+   "sheet_uuid": "6e06bc79-c81f-5dd2-aa53-a5b331a1ead2",
+   "sheetfile": "card.kicad_sch",
+   "sym_uuid": "fb5247f5-4b23-513f-a8e0-9fd48ca1b8a1",
+   "fields": {
+    "LCSC": "C25792",
+    "MPN": "0402WGF4702TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "SD_D3",
+    "2": "SD_3V3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R75",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "card",
+   "sheet_uuid": "6e06bc79-c81f-5dd2-aa53-a5b331a1ead2",
+   "sheetfile": "card.kicad_sch",
+   "sym_uuid": "927c0236-1892-543c-af5f-6645524c3257",
+   "fields": {
+    "LCSC": "C25741",
+    "MPN": "0402WGF1003TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "SD_CD_N",
+    "2": "+3V3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "U20",
+   "value": "TPD4E05U06DQAR",
+   "footprint": "Package_SON:USON-10_2.5x1.0mm_P0.5mm",
+   "dnp": false,
+   "sheet": "card",
+   "sheet_uuid": "6e06bc79-c81f-5dd2-aa53-a5b331a1ead2",
+   "sheetfile": "card.kicad_sch",
+   "sym_uuid": "8d6957a3-900c-5f54-86c6-707fb921a2a7",
+   "fields": {
+    "LCSC": "C138714",
+    "MPN": "TPD4E05U06DQAR",
+    "Manufacturer": "Texas Instruments",
+    "Description": "card ESD"
+   },
+   "pads": {
+    "3": "GND",
+    "8": "GND",
+    "1": "SD_CLK",
+    "2": "SD_CMD",
+    "4": "SD_D0",
+    "5": "SD_D1"
+   },
+   "in_bom": true,
+   "nc": {
+    "10": "unconnected-(U20-NC-Pad10)",
+    "9": "unconnected-(U20-NC-Pad9)",
+    "7": "unconnected-(U20-NC-Pad7)",
+    "6": "unconnected-(U20-NC-Pad6)"
+   }
+  },
+  {
+   "ref": "U21",
+   "value": "TPD4E05U06DQAR",
+   "footprint": "Package_SON:USON-10_2.5x1.0mm_P0.5mm",
+   "dnp": false,
+   "sheet": "card",
+   "sheet_uuid": "6e06bc79-c81f-5dd2-aa53-a5b331a1ead2",
+   "sheetfile": "card.kicad_sch",
+   "sym_uuid": "ad04148e-baed-5c60-923d-29198bb3ff42",
+   "fields": {
+    "LCSC": "C138714",
+    "MPN": "TPD4E05U06DQAR",
+    "Manufacturer": "Texas Instruments",
+    "Description": "card ESD"
+   },
+   "pads": {
+    "3": "GND",
+    "8": "GND",
+    "1": "SD_D2",
+    "2": "SD_D3",
+    "4": "SD_CD_N"
+   },
+   "in_bom": true,
+   "nc": {
+    "10": "unconnected-(U21-NC-Pad10)",
+    "9": "unconnected-(U21-NC-Pad9)",
+    "7": "unconnected-(U21-NC-Pad7)",
+    "5": "unconnected-(U21-D2--Pad5)",
+    "6": "unconnected-(U21-NC-Pad6)"
+   }
+  },
+  {
+   "ref": "TP70",
+   "value": "SD_3V3",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "card",
+   "sheet_uuid": "6e06bc79-c81f-5dd2-aa53-a5b331a1ead2",
+   "sheetfile": "card.kicad_sch",
+   "sym_uuid": "6a1acc5f-6fca-5531-995a-1a827cabe9e6",
+   "fields": {},
+   "pads": {
+    "1": "SD_3V3"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP71",
+   "value": "SPARE1",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "card",
+   "sheet_uuid": "6e06bc79-c81f-5dd2-aa53-a5b331a1ead2",
+   "sheetfile": "card.kicad_sch",
+   "sym_uuid": "0825f059-d324-5e62-8a9a-a2ad00c86f18",
+   "fields": {},
+   "pads": {
+    "1": "SPARE1"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP72",
+   "value": "SPARE2",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "card",
+   "sheet_uuid": "6e06bc79-c81f-5dd2-aa53-a5b331a1ead2",
+   "sheetfile": "card.kicad_sch",
+   "sym_uuid": "ecab260b-f854-5657-94c7-90a8b5e25a31",
+   "fields": {},
+   "pads": {
+    "1": "SPARE2"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP73",
+   "value": "SPARE3",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "card",
+   "sheet_uuid": "6e06bc79-c81f-5dd2-aa53-a5b331a1ead2",
+   "sheetfile": "card.kicad_sch",
+   "sym_uuid": "535aa93b-258d-5a31-b0d2-192684781e46",
+   "fields": {},
+   "pads": {
+    "1": "SPARE3"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "TP74",
+   "value": "SPARE4",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "card",
+   "sheet_uuid": "6e06bc79-c81f-5dd2-aa53-a5b331a1ead2",
+   "sheetfile": "card.kicad_sch",
+   "sym_uuid": "5adf6c91-5158-5ec9-af1a-465bf2eed619",
+   "fields": {},
+   "pads": {
+    "1": "SPARE4"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
+   "ref": "R100",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "d7749974-a0a0-5e28-97dc-03c01789e098",
+   "fields": {
+    "LCSC": "C25744",
+    "MPN": "0402WGF1002TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "KR0",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R101",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "1bdc28e0-b6e8-5087-93c5-a2fadcabc2ea",
+   "fields": {
+    "LCSC": "C25744",
+    "MPN": "0402WGF1002TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "KR1",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R102",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "f1507efb-40e6-58a4-90b9-c6622440d0fe",
+   "fields": {
+    "LCSC": "C25744",
+    "MPN": "0402WGF1002TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "KR2",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R103",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "e0b8b64b-d5f2-522c-88ce-9058d1b69738",
+   "fields": {
+    "LCSC": "C25744",
+    "MPN": "0402WGF1002TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "KR3",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R104",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "e8eadd20-6162-5822-868d-bb72be0b709c",
+   "fields": {
+    "LCSC": "C25744",
+    "MPN": "0402WGF1002TCE",
+    "Manufacturer": "UNI-ROYAL"
+   },
+   "pads": {
+    "1": "KR4",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW1",
+   "value": "Esc",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "d9dcb661-3504-59bb-9c74-0570883d4b16",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"Esc\", matrix 0,0"
+   },
+   "pads": {
+    "1": "KC0",
+    "2": "K0_0"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D10",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "d7431baf-03b7-51cd-981d-e0aa0dc3bb2a",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K0_0",
+    "1": "KR0"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW2",
+   "value": "1",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "3132f477-d2c0-580f-b12d-2c79908083ed",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"1\", matrix 0,1"
+   },
+   "pads": {
+    "1": "KC1",
+    "2": "K0_1"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D11",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "454b6e08-15fe-5516-ac1d-1c62161f1d24",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K0_1",
+    "1": "KR0"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW3",
+   "value": "2",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "31fa6fcb-bfd3-5e31-a3b0-0984ead46178",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"2\", matrix 0,2"
+   },
+   "pads": {
+    "1": "KC2",
+    "2": "K0_2"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D12",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "0fe2eb64-2e55-5888-aaef-38f1f3f143ac",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K0_2",
+    "1": "KR0"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW4",
+   "value": "3",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "dafbd9be-c5fd-5793-a156-3b21fe6e44f3",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"3\", matrix 0,3"
+   },
+   "pads": {
+    "1": "KC3",
+    "2": "K0_3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D13",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "c6d0ec91-0d1f-5b6f-a82b-96eabdf82fca",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K0_3",
+    "1": "KR0"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW5",
+   "value": "4",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "161803d1-e02c-5ccd-8462-4f769c8ee946",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"4\", matrix 0,4"
+   },
+   "pads": {
+    "1": "KC4",
+    "2": "K0_4"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D14",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "06f93703-4557-5868-94a7-5bee86d05697",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K0_4",
+    "1": "KR0"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW6",
+   "value": "5",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "d20b5b36-b5aa-5896-bfbc-0be53cd60305",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"5\", matrix 0,5"
+   },
+   "pads": {
+    "1": "KC5",
+    "2": "K0_5"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D15",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "85749be3-e53f-511d-bb13-e82e8895a317",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K0_5",
+    "1": "KR0"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW7",
+   "value": "6",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "d41f973c-f322-56e4-a532-96b7795084d9",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"6\", matrix 0,6"
+   },
+   "pads": {
+    "1": "KC6",
+    "2": "K0_6"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D16",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "a9835aed-cfa4-541c-97fe-caf3d38dc405",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K0_6",
+    "1": "KR0"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW8",
+   "value": "7",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "fc225854-0ac9-541b-95fb-2d7cb9aac72d",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"7\", matrix 0,7"
+   },
+   "pads": {
+    "1": "KC7",
+    "2": "K0_7"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D17",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "06075dca-77af-52c6-a4a1-2b03afbb8d88",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K0_7",
+    "1": "KR0"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW9",
+   "value": "8",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "c7ab95d2-fec9-5bd6-bafa-0ab497fa4b9a",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"8\", matrix 0,8"
+   },
+   "pads": {
+    "1": "KC8",
+    "2": "K0_8"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D18",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "707304b8-700b-5bd5-91fd-c70e36bbd943",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K0_8",
+    "1": "KR0"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW10",
+   "value": "9",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "16bb6533-e94e-54d0-8b47-7445754e7859",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"9\", matrix 0,9"
+   },
+   "pads": {
+    "1": "KC9",
+    "2": "K0_9"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D19",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "cd2108e5-0c26-5c4f-8311-c9cb61ba7d40",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K0_9",
+    "1": "KR0"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW11",
+   "value": "0",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "726d553e-9bf5-54c8-8dd9-e4823e096c72",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"0\", matrix 4,0"
+   },
+   "pads": {
+    "1": "KC0",
+    "2": "K4_0"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D50",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "363a4dfe-d64a-535f-ad4f-b221be6a9965",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K4_0",
+    "1": "KR4"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW12",
+   "value": "Tab",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "aa9222db-30a0-501f-abf8-e976e11fa565",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"Tab\", matrix 1,0"
+   },
+   "pads": {
+    "1": "KC0",
+    "2": "K1_0"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D20",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "69e30238-f8d9-5483-b05e-eb936756d754",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K1_0",
+    "1": "KR1"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW13",
+   "value": "Q",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "09304c39-2e97-5c8d-8967-6e64ad069b5f",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"Q\", matrix 1,1"
+   },
+   "pads": {
+    "1": "KC1",
+    "2": "K1_1"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D21",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "9a90bd48-9b71-541f-a5cd-62bec83a77b0",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K1_1",
+    "1": "KR1"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW14",
+   "value": "W",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "8f7f7d6d-1dcb-5214-8c99-562279309232",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"W\", matrix 1,2"
+   },
+   "pads": {
+    "1": "KC2",
+    "2": "K1_2"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D22",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "751afe7c-9682-5afc-ba00-645bc88d5a01",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K1_2",
+    "1": "KR1"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW15",
+   "value": "E",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "50290dd2-3772-51bc-a0ea-1accc196172a",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"E\", matrix 1,3"
+   },
+   "pads": {
+    "1": "KC3",
+    "2": "K1_3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D23",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "dfbbac3c-8111-5217-b2ce-02ca6c70e284",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K1_3",
+    "1": "KR1"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW16",
+   "value": "R",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "819eab59-3eeb-55a2-be0c-e918e167e33f",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"R\", matrix 1,4"
+   },
+   "pads": {
+    "1": "KC4",
+    "2": "K1_4"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D24",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "631cfa65-c1dd-59cb-a0a4-9b858ea2a5d0",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K1_4",
+    "1": "KR1"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW17",
+   "value": "T",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "234ec3a8-2648-5844-8a61-a1ffbd2462b3",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"T\", matrix 1,5"
+   },
+   "pads": {
+    "1": "KC5",
+    "2": "K1_5"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D25",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "23f92720-d5ad-52a2-9911-b94c3ef19a50",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K1_5",
+    "1": "KR1"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW18",
+   "value": "Y",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "215dcecf-f5eb-5043-b211-7a2082e87b24",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"Y\", matrix 1,6"
+   },
+   "pads": {
+    "1": "KC6",
+    "2": "K1_6"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D26",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "9d0a0d0c-0bfb-5aed-8172-ed495045aa67",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K1_6",
+    "1": "KR1"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW19",
+   "value": "U",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "7ef74d1b-f7e5-5b69-b238-e465e57cdfb6",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"U\", matrix 1,7"
+   },
+   "pads": {
+    "1": "KC7",
+    "2": "K1_7"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D27",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "238a2ba1-70e7-5f84-b288-18383c23a908",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K1_7",
+    "1": "KR1"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW20",
+   "value": "I",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "4a87deb4-4650-5861-823f-93d4529611f2",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"I\", matrix 1,8"
+   },
+   "pads": {
+    "1": "KC8",
+    "2": "K1_8"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D28",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "de6e3d9c-0f2b-5cdd-98a6-fa9cc11f88c8",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K1_8",
+    "1": "KR1"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW21",
+   "value": "O",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "5ae7c94d-0b4a-5a68-9cf4-bad311274ee8",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"O\", matrix 1,9"
+   },
+   "pads": {
+    "1": "KC9",
+    "2": "K1_9"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D29",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "1b730d9a-f65c-5fc2-87e2-874c0c9c1505",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K1_9",
+    "1": "KR1"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW22",
+   "value": "P",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "853886e6-f703-59ee-95bf-50426fb7eb2d",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"P\", matrix 4,1"
+   },
+   "pads": {
+    "1": "KC1",
+    "2": "K4_1"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D51",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "f60def1c-52b6-5a35-aafc-f1b44f2274ab",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K4_1",
+    "1": "KR4"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW23",
+   "value": "Ctrl",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "c5909db0-9421-5edd-a834-ec7e9d4157ba",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"Ctrl\", matrix 2,0"
+   },
+   "pads": {
+    "1": "KC0",
+    "2": "K2_0"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D30",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "0c44a17b-a993-55e2-9559-ec102c78260c",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K2_0",
+    "1": "KR2"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW24",
+   "value": "A",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "bbf3837d-e7f1-52f0-8aba-3233aba8dee2",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"A\", matrix 2,1"
+   },
+   "pads": {
+    "1": "KC1",
+    "2": "K2_1"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D31",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "72a5a524-93a8-5752-9b4b-33e06399c54a",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K2_1",
+    "1": "KR2"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW25",
+   "value": "S",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "61c4717c-48ba-5850-aeca-016591087032",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"S\", matrix 2,2"
+   },
+   "pads": {
+    "1": "KC2",
+    "2": "K2_2"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D32",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "b9452211-bc12-52d1-901f-d1ce427f3cfa",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K2_2",
+    "1": "KR2"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW26",
+   "value": "D",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "a7d2406d-cf5d-5a48-90aa-ea2e7fba01d7",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"D\", matrix 2,3"
+   },
+   "pads": {
+    "1": "KC3",
+    "2": "K2_3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D33",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "1e5617c8-c10e-558f-b320-8db628a64379",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K2_3",
+    "1": "KR2"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW27",
+   "value": "F",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "b178c4a2-a0ed-5a9b-a490-b567f182a5e1",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"F\", matrix 2,4"
+   },
+   "pads": {
+    "1": "KC4",
+    "2": "K2_4"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D34",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "ba4d3d68-2950-5453-89cb-adf646145e22",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K2_4",
+    "1": "KR2"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW28",
+   "value": "G",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "2e8bc050-80eb-5155-84f9-0a53fca24168",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"G\", matrix 2,5"
+   },
+   "pads": {
+    "1": "KC5",
+    "2": "K2_5"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D35",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "b9f06823-b1e3-52b3-a674-36bd1a09127f",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K2_5",
+    "1": "KR2"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW29",
+   "value": "H",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "1c201b99-a53f-53f2-876f-c819a60eaa0f",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"H\", matrix 2,6"
+   },
+   "pads": {
+    "1": "KC6",
+    "2": "K2_6"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D36",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "01ca88de-5108-59bf-abbb-a78ea6de455f",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K2_6",
+    "1": "KR2"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW30",
+   "value": "J",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "641791b8-8835-5a72-ae5f-024d35a9cc7a",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"J\", matrix 2,7"
+   },
+   "pads": {
+    "1": "KC7",
+    "2": "K2_7"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D37",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "197a6c67-b3b8-5618-b3ff-f3c91f5937a7",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K2_7",
+    "1": "KR2"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW31",
+   "value": "K",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "81aee28f-b0da-5891-9122-1cbc63ce3d5e",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"K\", matrix 2,8"
+   },
+   "pads": {
+    "1": "KC8",
+    "2": "K2_8"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D38",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "d8a28dcc-7c61-5590-a5a5-8c82e2185461",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K2_8",
+    "1": "KR2"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW32",
+   "value": "L",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "a8665d68-a5d4-5165-9c7a-54c36aef2aff",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"L\", matrix 2,9"
+   },
+   "pads": {
+    "1": "KC9",
+    "2": "K2_9"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D39",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "22c212e4-3e39-5de0-88a4-2f981b57daa4",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K2_9",
+    "1": "KR2"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW33",
+   "value": "Bksp",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "44d7780a-0013-56b7-ab8e-dd482f34c946",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"Bksp\", matrix 4,2"
+   },
+   "pads": {
+    "1": "KC2",
+    "2": "K4_2"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D52",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "e2278912-50e3-5296-9d51-fadaa16ed5d9",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K4_2",
+    "1": "KR4"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW34",
+   "value": "Shift",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "d9a1078d-a2f5-5c43-bb37-fcf2f30ad7e1",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"Shift\", matrix 3,0"
+   },
+   "pads": {
+    "1": "KC0",
+    "2": "K3_0"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D40",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "ab4e3c73-7164-5710-9fff-760998628bb0",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K3_0",
+    "1": "KR3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW35",
+   "value": "Z",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "32a76cc3-43cd-5645-ae7e-7d657a13a9d2",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"Z\", matrix 3,1"
+   },
+   "pads": {
+    "1": "KC1",
+    "2": "K3_1"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D41",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "f3e3a20d-0f8f-5656-8cf0-0270eae8b944",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K3_1",
+    "1": "KR3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW36",
+   "value": "X",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "bac0b70d-ee0d-541f-b641-dd27bc8f4513",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"X\", matrix 3,2"
+   },
+   "pads": {
+    "1": "KC2",
+    "2": "K3_2"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D42",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "42dd5bea-0752-5e27-a9a4-b1197dac4528",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K3_2",
+    "1": "KR3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW37",
+   "value": "C",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "2c0a4087-b1a8-5a9f-9752-e3a187f30cff",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"C\", matrix 3,3"
+   },
+   "pads": {
+    "1": "KC3",
+    "2": "K3_3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D43",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "3b62fcf1-926b-52f4-8004-281eb1072d88",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K3_3",
+    "1": "KR3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW38",
+   "value": "V",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "6057ffa2-cf20-5842-97d5-8acf22b97909",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"V\", matrix 3,4"
+   },
+   "pads": {
+    "1": "KC4",
+    "2": "K3_4"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D44",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "239d374e-7d30-5830-8cc5-5a6dcf8abc6b",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K3_4",
+    "1": "KR3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW39",
+   "value": "B",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "2f33a025-e9dc-5d64-9e93-9adb087ad2f3",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"B\", matrix 3,5"
+   },
+   "pads": {
+    "1": "KC5",
+    "2": "K3_5"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D45",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "ea1c31a9-d9fd-5cb7-bf16-1f4fb655f650",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K3_5",
+    "1": "KR3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW40",
+   "value": "N",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "934e6304-c90e-598f-8557-01991ed2140b",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"N\", matrix 3,6"
+   },
+   "pads": {
+    "1": "KC6",
+    "2": "K3_6"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D46",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "8eeee9ed-0b0d-58a2-a8e8-5bee8509cc0f",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K3_6",
+    "1": "KR3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW41",
+   "value": "M",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "9db16378-effc-553d-a5ca-61ab0d06f101",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"M\", matrix 3,7"
+   },
+   "pads": {
+    "1": "KC7",
+    "2": "K3_7"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D47",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "319b95c8-fc29-5755-b807-c1a723c78c29",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K3_7",
+    "1": "KR3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW42",
+   "value": ".",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "0d256065-be1f-52d9-ae74-88d75cc6fcb5",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \".\", matrix 3,8"
+   },
+   "pads": {
+    "1": "KC8",
+    "2": "K3_8"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D48",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "ac72fb5e-f3e3-5e06-bea3-788af929e834",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K3_8",
+    "1": "KR3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW43",
+   "value": "Up",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "44f9e3c8-e999-52a7-b359-874977c4e909",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"Up\", matrix 3,9"
+   },
+   "pads": {
+    "1": "KC9",
+    "2": "K3_9"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D49",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "9601b0d4-c56d-5e0b-97f8-824db6d58809",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K3_9",
+    "1": "KR3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW44",
+   "value": "Enter",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "30d14602-ae65-5f07-900c-869b51308670",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"Enter\", matrix 4,3"
+   },
+   "pads": {
+    "1": "KC3",
+    "2": "K4_3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D53",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "97265aa9-e3ac-5eee-9627-384e5fa4d6c5",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K4_3",
+    "1": "KR4"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW45",
+   "value": "Fn",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "d0dad30b-502e-579b-b083-48ccda300472",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"Fn\", matrix 4,4"
+   },
+   "pads": {
+    "1": "KC4",
+    "2": "K4_4"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D54",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "abd34fd2-1443-5ef6-8996-557396127a78",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K4_4",
+    "1": "KR4"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW46",
+   "value": "Sym",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "e37ee08b-878d-5c50-a58e-47c376775b96",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"Sym\", matrix 4,5"
+   },
+   "pads": {
+    "1": "KC5",
+    "2": "K4_5"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D55",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "acb439d8-03c0-59fd-8b76-7ef5f9c78217",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K4_5",
+    "1": "KR4"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW47",
+   "value": "Space",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "9f4c7812-e1f4-5f18-8f1a-81e06b70d27a",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"Space\", matrix 4,6"
+   },
+   "pads": {
+    "1": "KC6",
+    "2": "K4_6"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW48",
+   "value": "Space",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "830b06ee-6fd0-5c1a-8d80-9d0de1d116dc",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"Space\", matrix 4,6"
+   },
+   "pads": {
+    "1": "KC6",
+    "2": "K4_6"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D56",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "f9b72dc9-2cd6-5199-b414-b8671d9d553a",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K4_6",
+    "1": "KR4"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW49",
+   "value": "Left",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "50fe1b58-7265-50ce-be54-dacfed4f8d35",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"Left\", matrix 4,7"
+   },
+   "pads": {
+    "1": "KC7",
+    "2": "K4_7"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D57",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "60b51741-fae3-5796-af46-34edbb7591d1",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K4_7",
+    "1": "KR4"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW50",
+   "value": "Down",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "70773472-f8d3-5246-a090-b1d5ad8857ca",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"Down\", matrix 4,8"
+   },
+   "pads": {
+    "1": "KC8",
+    "2": "K4_8"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D58",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "93d87fd7-535a-5ee0-8781-d2429570916e",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K4_8",
+    "1": "KR4"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW51",
+   "value": "Right",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "a1d6eafb-26cb-5f38-b48f-2957b6fb0c9f",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"Right\", matrix 4,9"
+   },
+   "pads": {
+    "1": "KC9",
+    "2": "K4_9"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "D59",
+   "value": "1N4148W4",
+   "footprint": "Diode_SMD:D_SOD-882",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "d2a6f5e6-955b-507a-8836-6cf897f206ec",
+   "fields": {
+    "LCSC": "C42432416",
+    "MPN": "1N4148W4",
+    "Manufacturer": "BORN",
+    "Description": "key diode, DFN1006"
+   },
+   "pads": {
+    "2": "K4_9",
+    "1": "KR4"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R90",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "5506a991-2170-5883-8894-f020b3f41325",
+   "fields": {
+    "LCSC": "C25741",
+    "MPN": "0402WGF1003TCE",
+    "Manufacturer": "UNI-ROYAL",
+    "Description": "BOOT_CFG pad: defined low at reset"
+   },
+   "pads": {
+    "1": "LCD_DC",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R91",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "8cdf411e-42cb-53de-a560-decb612b2af1",
+   "fields": {
+    "LCSC": "C25741",
+    "MPN": "0402WGF1003TCE",
+    "Manufacturer": "UNI-ROYAL",
+    "Description": "BOOT_CFG pad: defined low at reset"
+   },
+   "pads": {
+    "1": "LCD_RST_N",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R92",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "134e4965-6366-506e-8989-4197f03ced97",
+   "fields": {
+    "LCSC": "C25741",
+    "MPN": "0402WGF1003TCE",
+    "Manufacturer": "UNI-ROYAL",
+    "Description": "BOOT_CFG pad: defined low at reset"
+   },
+   "pads": {
+    "1": "TOUCH_RST_N",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R93",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "e7861c01-0fc8-56eb-8b4a-35be52bd8d47",
+   "fields": {
+    "LCSC": "C25741",
+    "MPN": "0402WGF1003TCE",
+    "Manufacturer": "UNI-ROYAL",
+    "Description": "BOOT_CFG pad: defined low at reset"
+   },
+   "pads": {
+    "1": "BL_PWM",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R94",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "80c86465-84d0-5770-8227-912d28979bd4",
+   "fields": {
+    "LCSC": "C25741",
+    "MPN": "0402WGF1003TCE",
+    "Manufacturer": "UNI-ROYAL",
+    "Description": "BOOT_CFG pad: defined low at reset"
+   },
+   "pads": {
+    "1": "AMP_SD",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R95",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "78e5e03a-8f23-5f57-9a55-94be2f80a06f",
+   "fields": {
+    "LCSC": "C25741",
+    "MPN": "0402WGF1003TCE",
+    "Manufacturer": "UNI-ROYAL",
+    "Description": "BOOT_CFG pad: defined low at reset"
+   },
+   "pads": {
+    "1": "ESP_PWR_EN",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "R96",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "dnp": false,
+   "sheet": "mcu_core",
+   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+   "sheetfile": "mcu_core.kicad_sch",
+   "sym_uuid": "3edc5de9-3172-54ba-a6fd-d6994217c194",
+   "fields": {
+    "LCSC": "C25741",
+    "MPN": "0402WGF1003TCE",
+    "Manufacturer": "UNI-ROYAL",
+    "Description": "BOOT_CFG pad: defined low at reset"
+   },
+   "pads": {
+    "1": "ESP_EN",
+    "2": "GND"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "U1",
+   "value": "MIMXRT1062DVJ6B",
+   "footprint": "hackerslide:NXP_MAPBGA-196_12x12mm_Layout14x14_P0.8mm",
+   "dnp": false,
+   "sheet": "mcu_power",
+   "sheet_uuid": "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+   "sheetfile": "mcu_power.kicad_sch",
+   "sym_uuid": "94560528-ef61-5b47-94f6-d2ec439a4c11",
+   "fields": {
+    "LCSC": "C3216699",
+    "MPN": "MIMXRT1062DVJ6B",
+    "Manufacturer": "NXP",
+    "Description": "i.MX RT1062, 600 MHz, 196 MAPBGA 12 x 12 mm 0.8 mm; buy at DigiKey (468 on 2026-11-29)"
+   },
+   "pads": {
+    "L1": "+3V3",
+    "L2": "+3V3",
+    "K4": "+3V3",
+    "P12": "+3V3",
+    "E9": "+3V3",
+    "F10": "+3V3",
+    "J10": "+3V3",
+    "E6": "+3V3",
+    "F5": "+3V3",
+    "J6": "+3V3",
+    "K5": "+3V3",
+    "N14": "+3V3",
+    "F6": "VDD_SOC",
+    "F7": "VDD_SOC",
+    "F8": "VDD_SOC",
+    "F9": "VDD_SOC",
+    "G6": "VDD_SOC",
+    "G9": "VDD_SOC",
+    "H6": "VDD_SOC",
+    "H9": "VDD_SOC",
+    "J9": "VDD_SOC",
+    "J5": "VDD_SOC",
+    "M1": "DCDC_LP",
+    "M2": "DCDC_LP",
+    "K3": "DCDC_PSWITCH",
+    "M9": "VDD_SNVS_IN",
+    "P8": "VDD_HIGH_CAP",
+    "M10": "VDD_SNVS_CAP",
+    "K8": "VDD_USB_CAP",
+    "P10": "NVCC_PLL",
+    "A1": "GND",
+    "A14": "GND",
+    "B5": "GND",
+    "B10": "GND",
+    "E2": "GND",
+    "E13": "GND",
+    "G7": "GND",
+    "G8": "GND",
+    "H7": "GND",
+    "H8": "GND",
+    "J7": "GND",
+    "J8": "GND",
+    "K2": "GND",
+    "K13": "GND",
+    "L9": "GND",
+    "N5": "GND",
+    "N8": "GND",
+    "P1": "GND",
+    "P14": "GND",
+    "N1": "GND",
+    "N2": "GND",
+    "K9": "GND",
+    "P11": "XTAL24_I",
+    "N11": "XTAL24_O",
+    "N9": "XTAL32_I",
+    "P9": "XTAL32_O",
+    "M7": "POR_B",
+    "M6": "ONOFF",
+    "K7": "PMIC_ON_REQ",
+    "L7": "PMIC_STBY_REQ",
+    "L6": "WAKEUP",
+    "K6": "GND",
+    "L8": "USB_DP",
+    "M8": "USB_DM",
+    "N6": "VBUS",
+    "F11": "BOOT_MODE0",
+    "G14": "BOOT_MODE1",
+    "E14": "SWDIO",
+    "F12": "SWCLK",
+    "G13": "SWO",
+    "F13": "JTAG_MOD",
+    "K14": "UART1_TX",
+    "L14": "UART1_RX",
+    "M14": "LED_STATUS",
+    "L3": "FLASH_CS",
+    "L4": "FLASH_SCK",
+    "P3": "FLASH_D0",
+    "N4": "FLASH_D1",
+    "P4": "FLASH_D2",
+    "P5": "FLASH_D3",
+    "D3": "PSRAM_CS0",
+    "F1": "PSRAM_CS1",
+    "D2": "PSRAM_SCK",
+    "B3": "PSRAM_D0",
+    "A2": "PSRAM_D1",
+    "D1": "PSRAM_D2",
+    "E1": "PSRAM_D3",
+    "D7": "LCD_CS_N",
+    "E7": "LCD_MISO",
+    "E8": "LCD_MOSI",
+    "D8": "LCD_SCK",
+    "C8": "LCD_DC",
+    "B8": "LCD_RST_N",
+    "A8": "TOUCH_RST_N",
+    "D9": "BL_PWM",
+    "A12": "TOUCH_INT_N",
+    "J11": "I2C1_SCL",
+    "K11": "I2C1_SDA",
+    "M13": "SAI_MCLK",
+    "J13": "SAI_BCLK",
+    "L13": "SAI_LRCK",
+    "B11": "SAI_TXD",
+    "A11": "SAI_RXD",
+    "D10": "AMP_SD",
+    "L12": "HP_DET",
+    "H12": "ESP_CS",
+    "H11": "ESP_MISO",
+    "G12": "ESP_MOSI",
+    "J14": "ESP_SCK",
+    "L11": "ESP_RXD",
+    "M12": "ESP_TXD",
+    "E10": "ESP_PWR_EN",
+    "E11": "ESP_EN",
+    "A13": "ESP_BOOT",
+    "B13": "ESP_HANDSHAKE",
+    "C13": "ESP_DATA_READY",
+    "J4": "SD_CMD",
+    "J3": "SD_CLK",
+    "J1": "SD_D0",
+    "K1": "SD_D1",
+    "H2": "SD_D2",
+    "J2": "SD_D3",
+    "K12": "SD_CD_N",
+    "C1": "SD_PWR_EN",
+    "J12": "SPARE1",
+    "K10": "SPARE2",
+    "M11": "SPARE3",
+    "G11": "SPARE4",
+    "A3": "KC0",
+    "A4": "KC1",
+    "A5": "KC2",
+    "A6": "KC3",
+    "A7": "KC4",
+    "B4": "KC5",
+    "B6": "KC6",
+    "B7": "KC7",
+    "B2": "KC8",
+    "B1": "KC9",
+    "A9": "KR0",
+    "B9": "KR1",
+    "C9": "KR2",
+    "A10": "KR3",
+    "C10": "KR4"
+   },
+   "in_bom": true,
+   "nc": {
+    "N10": "unconnected-(U1-GPANAIO-PadN10)",
+    "E3": "unconnected-(U1-GPIO_EMC_00-PadE3)",
+    "F3": "unconnected-(U1-GPIO_EMC_01-PadF3)",
+    "F4": "unconnected-(U1-GPIO_EMC_02-PadF4)",
+    "G4": "unconnected-(U1-GPIO_EMC_03-PadG4)",
+    "F2": "unconnected-(U1-GPIO_EMC_04-PadF2)",
+    "G5": "unconnected-(U1-GPIO_EMC_05-PadG5)",
+    "H5": "unconnected-(U1-GPIO_EMC_06-PadH5)",
+    "H4": "unconnected-(U1-GPIO_EMC_07-PadH4)",
+    "H3": "unconnected-(U1-GPIO_EMC_08-PadH3)",
+    "C2": "unconnected-(U1-GPIO_EMC_09-PadC2)",
+    "G1": "unconnected-(U1-GPIO_EMC_10-PadG1)",
+    "G3": "unconnected-(U1-GPIO_EMC_11-PadG3)",
+    "H1": "unconnected-(U1-GPIO_EMC_12-PadH1)",
+    "G2": "unconnected-(U1-GPIO_EMC_23-PadG2)",
+    "C6": "unconnected-(U1-GPIO_EMC_30-PadC6)",
+    "C5": "unconnected-(U1-GPIO_EMC_31-PadC5)",
+    "D5": "unconnected-(U1-GPIO_EMC_32-PadD5)",
+    "C4": "unconnected-(U1-GPIO_EMC_33-PadC4)",
+    "D4": "unconnected-(U1-GPIO_EMC_34-PadD4)",
+    "E5": "unconnected-(U1-GPIO_EMC_35-PadE5)",
+    "C3": "unconnected-(U1-GPIO_EMC_36-PadC3)",
+    "E4": "unconnected-(U1-GPIO_EMC_37-PadE4)",
+    "D6": "unconnected-(U1-GPIO_EMC_38-PadD6)",
+    "C7": "unconnected-(U1-GPIO_EMC_41-PadC7)",
+    "H10": "unconnected-(U1-GPIO_AD_B0_01-PadH10)",
+    "F14": "unconnected-(U1-GPIO_AD_B0_09-PadF14)",
+    "G10": "unconnected-(U1-GPIO_AD_B0_11-PadG10)",
+    "H14": "unconnected-(U1-GPIO_AD_B0_14-PadH14)",
+    "L10": "unconnected-(U1-GPIO_AD_B0_15-PadL10)",
+    "H13": "unconnected-(U1-GPIO_AD_B1_08-PadH13)",
+    "C11": "unconnected-(U1-GPIO_B1_02-PadC11)",
+    "D11": "unconnected-(U1-GPIO_B1_03-PadD11)",
+    "E12": "unconnected-(U1-GPIO_B1_04-PadE12)",
+    "D12": "unconnected-(U1-GPIO_B1_05-PadD12)",
+    "C12": "unconnected-(U1-GPIO_B1_06-PadC12)",
+    "B12": "unconnected-(U1-GPIO_B1_07-PadB12)",
+    "D13": "unconnected-(U1-GPIO_B1_12-PadD13)",
+    "D14": "unconnected-(U1-GPIO_B1_13-PadD14)",
+    "C14": "unconnected-(U1-GPIO_B1_14-PadC14)",
+    "B14": "unconnected-(U1-GPIO_B1_15-PadB14)",
+    "L5": "unconnected-(U1-GPIO_SD_B1_00-PadL5)",
+    "M5": "unconnected-(U1-GPIO_SD_B1_01-PadM5)",
+    "M3": "unconnected-(U1-GPIO_SD_B1_02-PadM3)",
+    "M4": "unconnected-(U1-GPIO_SD_B1_03-PadM4)",
+    "P2": "unconnected-(U1-GPIO_SD_B1_04-PadP2)",
+    "N3": "unconnected-(U1-GPIO_SD_B1_05-PadN3)",
+    "P13": "unconnected-(U1-CCM_CLK1_N-PadP13)",
+    "N13": "unconnected-(U1-CCM_CLK1_P-PadN13)",
+    "N12": "unconnected-(U1-USB_OTG1_CHD_B-PadN12)",
+    "N7": "unconnected-(U1-USB_OTG2_DN-PadN7)",
+    "P7": "unconnected-(U1-USB_OTG2_DP-PadP7)",
+    "P6": "unconnected-(U1-USB_OTG2_VBUS-PadP6)"
+   }
+  }
+ ]
+}

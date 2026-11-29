@@ -1,0 +1,588 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "35230255-0b6a-5f1c-9bcc-f39c034f770f")
+	(paper "A3")
+	(title_block
+		(title "Hamnix handheld main board - Boot NOR flash (FlexSPI) and 16 MB PSRAM (FlexSPI2)")
+		(rev "0.1")
+		(company "HackerSlide project (AGPL-3.0)")
+		(comment 1 "Rev 0.1 DRAFT, not built. NXP i.MX RT1062, 16 MB PSRAM, 16 MB NOR, ST7796U touch panel, 50 keys, ESP32-C6 (off by default).")
+		(comment 2 "Pad functions checked against hardware/handheld/data/pinmux.csv (NXP IMXRT1060RM rev 3 and MCUXpresso SDK). Pin table: docs/handheld/pins.md.")
+	)
+	(lib_symbols
+		(symbol
+			"Device:C"
+			(pin_numbers (hide yes))
+			(pin_names (offset 0.254))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "C" (at 0.635 2.54 0) (effects (font (size 1.27 1.27)) (justify left)))
+			(property "Value" "C" (at 0.635 -2.54 0) (effects (font (size 1.27 1.27)) (justify left)))
+			(property "Footprint" "" (at 0.9652 -3.81 0) (effects (font (size 1.27 1.27)) (hide yes)))
+			(property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+			(property
+				"Description"
+				"Unpolarized capacitor"
+				(at 0 0 0)
+				(effects (font (size 1.27 1.27)) (hide yes))
+			)
+			(property "ki_keywords" "cap capacitor" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+			(property "ki_fp_filters" "C_*" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+			(symbol
+				"C_0_1"
+				(polyline
+					(pts (xy -2.032 0.762) (xy 2.032 0.762))
+					(stroke (width 0.508) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy -2.032 -0.762) (xy 2.032 -0.762))
+					(stroke (width 0.508) (type default))
+					(fill (type none))
+				)
+			)
+			(symbol
+				"C_1_1"
+				(pin
+					passive
+					line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name "~" (effects (font (size 1.27 1.27))))
+					(number "1" (effects (font (size 1.27 1.27))))
+				)
+				(pin
+					passive
+					line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name "~" (effects (font (size 1.27 1.27))))
+					(number "2" (effects (font (size 1.27 1.27))))
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol
+			"Device:R"
+			(pin_numbers (hide yes))
+			(pin_names (offset 0))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "R" (at 2.032 0 90) (effects (font (size 1.27 1.27))))
+			(property "Value" "R" (at 0 0 90) (effects (font (size 1.27 1.27))))
+			(property "Footprint" "" (at -1.778 0 90) (effects (font (size 1.27 1.27)) (hide yes)))
+			(property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+			(property "Description" "Resistor" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+			(property "ki_keywords" "R res resistor" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+			(property "ki_fp_filters" "R_*" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+			(symbol
+				"R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke (width 0.254) (type default))
+					(fill (type none))
+				)
+			)
+			(symbol
+				"R_1_1"
+				(pin
+					passive
+					line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name "~" (effects (font (size 1.27 1.27))))
+					(number "1" (effects (font (size 1.27 1.27))))
+				)
+				(pin
+					passive
+					line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name "~" (effects (font (size 1.27 1.27))))
+					(number "2" (effects (font (size 1.27 1.27))))
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol
+			"Memory_Flash:W25Q128JVP"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U" (at -6.35 11.43 0) (effects (font (size 1.27 1.27))))
+			(property "Value" "W25Q128JVP" (at 7.62 11.43 0) (effects (font (size 1.27 1.27))))
+			(property
+				"Footprint"
+				"Package_SON:WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm"
+				(at 0 22.86 0)
+				(effects (font (size 1.27 1.27)) (hide yes))
+			)
+			(property
+				"Datasheet"
+				"https://www.winbond.com/resource-files/w25q128jv_dtr%20revc%2003272018%20plus.pdf"
+				(at 0 25.4 0)
+				(effects (font (size 1.27 1.27)) (hide yes))
+			)
+			(property
+				"Description"
+				"128Mbit / 16MiB Serial Flash Memory, Standard/Dual/Quad SPI, 2.7-3.6V, WSON-8"
+				(at 0 27.94 0)
+				(effects (font (size 1.27 1.27)) (hide yes))
+			)
+			(property
+				"ki_keywords"
+				"flash memory SPI QPI DTR"
+				(at 0 0 0)
+				(effects (font (size 1.27 1.27)) (hide yes))
+			)
+			(property
+				"ki_fp_filters"
+				"WSON*1EP*6x5mm*P1.27mm*EP3.4x4.3mm*"
+				(at 0 0 0)
+				(effects (font (size 1.27 1.27)) (hide yes))
+			)
+			(symbol
+				"W25Q128JVP_0_1"
+				(rectangle
+					(start -7.62 10.16)
+					(end 10.16 -10.16)
+					(stroke (width 0.254) (type default))
+					(fill (type background))
+				)
+			)
+			(symbol
+				"W25Q128JVP_1_1"
+				(pin
+					input
+					line
+					(at -10.16 7.62 0)
+					(length 2.54)
+					(name "~{CS}" (effects (font (size 1.27 1.27))))
+					(number "1" (effects (font (size 1.27 1.27))))
+				)
+				(pin
+					input
+					line
+					(at -10.16 5.08 0)
+					(length 2.54)
+					(name "CLK" (effects (font (size 1.27 1.27))))
+					(number "6" (effects (font (size 1.27 1.27))))
+				)
+				(pin
+					bidirectional
+					line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "DI/IO_{0}" (effects (font (size 1.27 1.27))))
+					(number "5" (effects (font (size 1.27 1.27))))
+				)
+				(pin
+					bidirectional
+					line
+					(at -10.16 0 0)
+					(length 2.54)
+					(name "DO/IO_{1}" (effects (font (size 1.27 1.27))))
+					(number "2" (effects (font (size 1.27 1.27))))
+				)
+				(pin
+					bidirectional
+					line
+					(at -10.16 -2.54 0)
+					(length 2.54)
+					(name "~{WP}/IO_{2}" (effects (font (size 1.27 1.27))))
+					(number "3" (effects (font (size 1.27 1.27))))
+				)
+				(pin
+					bidirectional
+					line
+					(at -10.16 -5.08 0)
+					(length 2.54)
+					(name "~{HOLD}/~{RESET}/IO_{3}" (effects (font (size 1.27 1.27))))
+					(number "7" (effects (font (size 1.27 1.27))))
+				)
+				(pin
+					power_in
+					line
+					(at 0 12.7 270)
+					(length 2.54)
+					(name "VCC" (effects (font (size 1.27 1.27))))
+					(number "8" (effects (font (size 1.27 1.27))))
+				)
+				(pin
+					power_in
+					line
+					(at 0 -12.7 90)
+					(length 2.54)
+					(name "GND" (effects (font (size 1.27 1.27))))
+					(number "4" (effects (font (size 1.27 1.27))))
+				)
+				(pin
+					passive
+					line
+					(at 2.54 -12.7 90)
+					(length 2.54)
+					(name "EP" (effects (font (size 1.27 1.27))))
+					(number "9" (effects (font (size 1.27 1.27))))
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol
+			"Memory_RAM:APS6404L-3SQRx-ZR"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U" (at -6.35 11.43 0) (effects (font (size 1.27 1.27))))
+			(property "Value" "APS6404L-3SQRx-ZR" (at 11.684 11.43 0) (effects (font (size 1.27 1.27))))
+			(property
+				"Footprint"
+				"Package_SON:Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm"
+				(at 0 -15.24 0)
+				(effects (font (size 1.27 1.27)) (hide yes))
+			)
+			(property
+				"Datasheet"
+				"https://www.mouser.com/datasheet/2/1127/APM_PSRAM_QSPI_APS6404L_3SQR_v2_3_PKG-1954826.pdf"
+				(at 0 -17.78 0)
+				(effects (font (size 1.27 1.27)) (hide yes))
+			)
+			(property
+				"Description"
+				"64 Mbit / 8M x 8-bits serial pseudo SRAM MEMORY, up to 133MHz, 2.7-3.6V supply, USON-8 (XSON-8)"
+				(at 0 -20.32 0)
+				(effects (font (size 1.27 1.27)) (hide yes))
+			)
+			(property
+				"ki_keywords"
+				"qspi qpi spi psram"
+				(at 0 0 0)
+				(effects (font (size 1.27 1.27)) (hide yes))
+			)
+			(property
+				"ki_fp_filters"
+				"*SON*3x2mm*P0.5mm*EP0.2x1.6mm*"
+				(at 0 0 0)
+				(effects (font (size 1.27 1.27)) (hide yes))
+			)
+			(symbol
+				"APS6404L-3SQRx-ZR_0_1"
+				(rectangle
+					(start -7.62 10.16)
+					(end 7.62 -10.16)
+					(stroke (width 0.254) (type default))
+					(fill (type background))
+				)
+			)
+			(symbol
+				"APS6404L-3SQRx-ZR_1_1"
+				(pin
+					input
+					line
+					(at -10.16 7.62 0)
+					(length 2.54)
+					(name "~{CE}" (effects (font (size 1.27 1.27))))
+					(number "1" (effects (font (size 1.27 1.27))))
+				)
+				(pin
+					input
+					line
+					(at -10.16 5.08 0)
+					(length 2.54)
+					(name "SCLK" (effects (font (size 1.27 1.27))))
+					(number "6" (effects (font (size 1.27 1.27))))
+				)
+				(pin
+					bidirectional
+					line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "SI/SIO0" (effects (font (size 1.27 1.27))))
+					(number "5" (effects (font (size 1.27 1.27))))
+				)
+				(pin
+					bidirectional
+					line
+					(at -10.16 0 0)
+					(length 2.54)
+					(name "SO/SIO1" (effects (font (size 1.27 1.27))))
+					(number "2" (effects (font (size 1.27 1.27))))
+				)
+				(pin
+					bidirectional
+					line
+					(at -10.16 -2.54 0)
+					(length 2.54)
+					(name "SIO2" (effects (font (size 1.27 1.27))))
+					(number "3" (effects (font (size 1.27 1.27))))
+				)
+				(pin
+					bidirectional
+					line
+					(at -10.16 -5.08 0)
+					(length 2.54)
+					(name "SIO3" (effects (font (size 1.27 1.27))))
+					(number "7" (effects (font (size 1.27 1.27))))
+				)
+				(pin
+					power_in
+					line
+					(at 0 12.7 270)
+					(length 2.54)
+					(name "VDD" (effects (font (size 1.27 1.27))))
+					(number "8" (effects (font (size 1.27 1.27))))
+				)
+				(pin
+					power_in
+					line
+					(at 0 -12.7 90)
+					(length 2.54)
+					(name "VSS" (effects (font (size 1.27 1.27))))
+					(number "4" (effects (font (size 1.27 1.27))))
+				)
+				(pin
+					passive
+					line
+					(at 2.54 -12.7 90)
+					(length 2.54)
+					(name "EPAD" (effects (font (size 1.27 1.27))))
+					(number "9" (effects (font (size 1.27 1.27))))
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(symbol (lib_id "Memory_Flash:W25Q128JVP") (at 43.18 66.04 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ea411387-c40c-5932-8324-6da7cb4e8c61")
+		(property "Reference" "U2" (at 45.72 62.23 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "W25Q128JVPIQ" (at 45.72 69.85 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Package_SON:WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm" (at 43.18 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "~" (at 43.18 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "16 MB QSPI NOR, WSON-8 6 x 5, 0.8 mm" (at 43.18 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C190862" (at 43.18 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "W25Q128JVPIQ" (at 43.18 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Manufacturer" "Winbond" (at 43.18 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "cedc832b-e8d3-51a2-bd40-3d0896a83673"))
+		(pin "6" (uuid "d34c17ae-6fa0-5f5a-ae24-42345c892f39"))
+		(pin "5" (uuid "78beb362-b0ae-50bc-9068-4408ca40f0e4"))
+		(pin "2" (uuid "4acfdd05-522a-5bc1-be95-b4d4a029b6e3"))
+		(pin "3" (uuid "87018645-654d-5020-ad45-376d74762628"))
+		(pin "7" (uuid "923aee12-f571-5e72-92d8-a81b6f675da8"))
+		(pin "8" (uuid "7cbaac71-2b60-515f-9434-8ef009f0a681"))
+		(pin "4" (uuid "4b75950d-0a10-5edd-9952-b7d8cfba5d43"))
+		(pin "9" (uuid "a3acc040-f55e-5c0a-9c3f-41e454676c72"))
+		(instances (project "handheld" (path "/691092ef-953b-520a-99f2-1e70182e0737/316e5291-a6c7-51b4-8cb5-eaddfb7e8825" (reference "U2") (unit 1))))
+	)
+	(global_label "FLASH_CS" (shape bidirectional) (at 33.02 58.42 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "caec9915-1922-5b08-9cde-2a50ac8b901a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 33.02 58.42 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "FLASH_SCK" (shape bidirectional) (at 33.02 60.96 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "f92017d4-61bf-5e04-8b82-825033295887") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 33.02 60.96 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "FLASH_D0" (shape bidirectional) (at 33.02 63.5 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "cb04b628-c394-57e8-acf8-b54a34b1c186") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 33.02 63.5 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "FLASH_D1" (shape bidirectional) (at 33.02 66.04 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "900ad611-5745-538b-927c-a35a7b6e13b1") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 33.02 66.04 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "FLASH_D2" (shape bidirectional) (at 33.02 68.58 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "7926516b-6d12-5e12-9d20-89cba704c3cd") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 33.02 68.58 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "FLASH_D3" (shape bidirectional) (at 33.02 71.12 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "edb6bee0-efaa-5dc0-a1c9-3365b9c63f5a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 33.02 71.12 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "+3V3" (shape bidirectional) (at 43.18 53.34 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "a15513dc-1a95-5581-baa4-c05a9cf6b2f0") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 43.18 53.34 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "GND" (shape bidirectional) (at 43.18 78.74 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "fe816250-7dfb-53e1-8491-cb3aac8ccf22") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 43.18 78.74 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "GND" (shape bidirectional) (at 45.72 78.74 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "3959f68b-6841-5bec-abf1-b51836e291cb") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 45.72 78.74 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "Device:R") (at 66.04 55.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6bbd96fa-df81-5ee5-b9f0-6886d9ebe830")
+		(property "Reference" "R20" (at 68.58 52.07 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "10k" (at 68.58 59.69 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 66.04 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "~" (at 66.04 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 66.04 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C25744" (at 66.04 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "0402WGF1002TCE" (at 66.04 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Manufacturer" "UNI-ROYAL" (at 66.04 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "2ae6d160-6faf-5606-8d7d-3181c0cea1c6"))
+		(pin "2" (uuid "1979447b-50a5-5b3e-9725-ebf2aa9f3407"))
+		(instances (project "handheld" (path "/691092ef-953b-520a-99f2-1e70182e0737/316e5291-a6c7-51b4-8cb5-eaddfb7e8825" (reference "R20") (unit 1))))
+	)
+	(global_label "FLASH_CS" (shape bidirectional) (at 66.04 52.07 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "e5e1ddbf-a8e6-51fd-ace5-d7bf73414568") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 66.04 52.07 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "+3V3" (shape bidirectional) (at 66.04 59.69 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "303f008c-d7a2-5c8c-8f50-bfa07757d71f") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 66.04 59.69 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "Device:C") (at 83.82 50.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "67efa6c3-2a92-599e-9179-3d6965f418c5")
+		(property "Reference" "C100" (at 86.36 46.99 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "100n" (at 86.36 54.61 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 83.82 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "~" (at 83.82 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 83.82 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C1525" (at 83.82 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "CL05B104KO5NNNC" (at 83.82 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Manufacturer" "Samsung" (at 83.82 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "7a00fbc0-2d72-54c9-aa09-3a21525e8c26"))
+		(pin "2" (uuid "2ebe824e-6564-57b5-bfad-17d0a9cacb2d"))
+		(instances (project "handheld" (path "/691092ef-953b-520a-99f2-1e70182e0737/316e5291-a6c7-51b4-8cb5-eaddfb7e8825" (reference "C100") (unit 1))))
+	)
+	(global_label "+3V3" (shape bidirectional) (at 83.82 46.99 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b08cc71d-1d73-5c10-a879-a2f274bbb4ed") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 83.82 46.99 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "GND" (shape bidirectional) (at 83.82 54.61 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "151cda93-2746-5cf7-915b-5c798c84627c") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 83.82 54.61 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "Device:C") (at 99.06 50.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "19b5325e-810a-565e-b14b-825f700dc58e")
+		(property "Reference" "C101" (at 101.6 46.99 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1u" (at 101.6 54.61 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 99.06 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "~" (at 99.06 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 99.06 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C52923" (at 99.06 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "CL05A105KA5NQNC" (at 99.06 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Manufacturer" "Samsung" (at 99.06 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "96ca65ba-f9a9-51fa-8ab4-7baf85eee353"))
+		(pin "2" (uuid "2897ae48-db27-5c0f-885a-1a9ff4174f9d"))
+		(instances (project "handheld" (path "/691092ef-953b-520a-99f2-1e70182e0737/316e5291-a6c7-51b4-8cb5-eaddfb7e8825" (reference "C101") (unit 1))))
+	)
+	(global_label "+3V3" (shape bidirectional) (at 99.06 46.99 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "13603083-7a9c-5c5a-85fe-c3ab0b097e71") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 99.06 46.99 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "GND" (shape bidirectional) (at 99.06 54.61 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "dce35025-77d7-5b0c-b690-908b499a3615") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 99.06 54.61 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "Memory_RAM:APS6404L-3SQRx-ZR") (at 134.62 66.04 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b9c887df-abb9-56ee-9547-98a2af7691cb")
+		(property "Reference" "U3" (at 137.16 62.23 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "APS6404L-3SQR-ZR" (at 137.16 69.85 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Package_SON:Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm" (at 134.62 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "~" (at 134.62 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "8 MB QSPI PSRAM, USON-8 3 x 2" (at 134.62 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C3040877" (at 134.62 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "APS6404L-3SQR-ZR" (at 134.62 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Manufacturer" "AP Memory" (at 134.62 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "1a04b9a9-6bde-559b-b25e-71b292368418"))
+		(pin "6" (uuid "9269a81d-596c-50dd-8234-e39ed1a7acbb"))
+		(pin "5" (uuid "9fbde040-28a2-5b96-b440-9b052c1f74fa"))
+		(pin "2" (uuid "360daf48-70eb-5c3c-af21-84861fd0a6d6"))
+		(pin "3" (uuid "00b4d9e1-c83e-5482-bb87-773be60bab84"))
+		(pin "7" (uuid "147b57bf-a8ad-50f7-ac86-1dd91c325809"))
+		(pin "8" (uuid "14f240bd-e68e-5ab7-a9bb-5db1d76a4722"))
+		(pin "4" (uuid "e7f8970d-5095-583f-b7e5-5da9bf8af02a"))
+		(pin "9" (uuid "889d6c2f-a286-5313-94c8-d152326c7332"))
+		(instances (project "handheld" (path "/691092ef-953b-520a-99f2-1e70182e0737/316e5291-a6c7-51b4-8cb5-eaddfb7e8825" (reference "U3") (unit 1))))
+	)
+	(global_label "PSRAM_CS0" (shape bidirectional) (at 124.46 58.42 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "676069d2-792f-53cd-96d9-ac74cc411594") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 124.46 58.42 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "PSRAM_SCK" (shape bidirectional) (at 124.46 60.96 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "8bf0956d-0693-55b4-87b1-719f5f437aec") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 124.46 60.96 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "PSRAM_D0" (shape bidirectional) (at 124.46 63.5 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "7b4a07f1-92f0-5aee-bbdd-3245421f602f") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 124.46 63.5 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "PSRAM_D1" (shape bidirectional) (at 124.46 66.04 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "f5e890f6-5c08-55a8-8ac7-118f26d4cdd3") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 124.46 66.04 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "PSRAM_D2" (shape bidirectional) (at 124.46 68.58 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "572e4308-b77a-5960-9d28-2f42c1ba9912") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 124.46 68.58 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "PSRAM_D3" (shape bidirectional) (at 124.46 71.12 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "f8990c62-9930-521b-9fe2-5ae8963fee81") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 124.46 71.12 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "+3V3" (shape bidirectional) (at 134.62 53.34 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "37c2100e-d773-5018-9bb2-dc87fc62460e") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 134.62 53.34 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "GND" (shape bidirectional) (at 134.62 78.74 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "fca3e5f1-7270-52b3-bea3-5906eec442eb") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 134.62 78.74 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "GND" (shape bidirectional) (at 137.16 78.74 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "f8d80e89-a719-5f45-9d19-c782683d7158") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 137.16 78.74 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "Device:R") (at 154.94 55.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d14d90f0-9796-5c63-aaeb-018eeb2e3a52")
+		(property "Reference" "R21" (at 157.48 52.07 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "10k" (at 157.48 59.69 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 154.94 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "~" (at 154.94 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 154.94 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C25744" (at 154.94 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "0402WGF1002TCE" (at 154.94 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Manufacturer" "UNI-ROYAL" (at 154.94 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "9009ab02-4562-56bf-a181-f008662583f0"))
+		(pin "2" (uuid "28fadb6e-0843-517e-923e-1558964c36e3"))
+		(instances (project "handheld" (path "/691092ef-953b-520a-99f2-1e70182e0737/316e5291-a6c7-51b4-8cb5-eaddfb7e8825" (reference "R21") (unit 1))))
+	)
+	(global_label "PSRAM_CS0" (shape bidirectional) (at 154.94 52.07 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "1a8515c9-0d98-5d0b-825a-74347b1a4772") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 154.94 52.07 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "+3V3" (shape bidirectional) (at 154.94 59.69 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "a73195ea-28c3-50de-8163-3630f8dd53f0") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 154.94 59.69 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "Device:C") (at 172.72 50.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8b068dff-9bf7-552c-b7c4-86a8278a8d77")
+		(property "Reference" "C102" (at 175.26 46.99 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "100n" (at 175.26 54.61 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 172.72 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "~" (at 172.72 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 172.72 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C1525" (at 172.72 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "CL05B104KO5NNNC" (at 172.72 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Manufacturer" "Samsung" (at 172.72 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "d766b96e-2dfe-5a47-864b-57abe4fc3096"))
+		(pin "2" (uuid "b93704dd-5b4a-542f-a5fe-68dd54c357fd"))
+		(instances (project "handheld" (path "/691092ef-953b-520a-99f2-1e70182e0737/316e5291-a6c7-51b4-8cb5-eaddfb7e8825" (reference "C102") (unit 1))))
+	)
+	(global_label "+3V3" (shape bidirectional) (at 172.72 46.99 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "95bf98c1-2ded-5b8a-a9cc-0b2c82f49ebc") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 172.72 46.99 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "GND" (shape bidirectional) (at 172.72 54.61 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "dc565369-ddd4-50cf-97b5-77b3ab868048") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 172.72 54.61 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "Device:C") (at 187.96 50.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "14cb53dd-8606-505c-8a8f-8242a0bf3826")
+		(property "Reference" "C103" (at 190.5 46.99 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1u" (at 190.5 54.61 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 187.96 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "~" (at 187.96 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 187.96 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C52923" (at 187.96 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "CL05A105KA5NQNC" (at 187.96 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Manufacturer" "Samsung" (at 187.96 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "e4001a1d-14ba-5f5e-9978-774b1abfec3f"))
+		(pin "2" (uuid "3d4cc881-6692-536d-9d1c-825268e25a70"))
+		(instances (project "handheld" (path "/691092ef-953b-520a-99f2-1e70182e0737/316e5291-a6c7-51b4-8cb5-eaddfb7e8825" (reference "C103") (unit 1))))
+	)
+	(global_label "+3V3" (shape bidirectional) (at 187.96 46.99 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "f94b857d-9e9f-549b-a3e2-da9617ce22a4") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 187.96 46.99 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "GND" (shape bidirectional) (at 187.96 54.61 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "2cc345bf-2bcd-5b2a-b350-0faa49bb6934") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 187.96 54.61 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "Memory_RAM:APS6404L-3SQRx-ZR") (at 223.52 66.04 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "afbd45a7-7ecb-5f6d-aebc-00b72c854ba4")
+		(property "Reference" "U4" (at 226.06 62.23 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "APS6404L-3SQR-ZR" (at 226.06 69.85 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Package_SON:Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm" (at 223.52 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "~" (at 223.52 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "8 MB QSPI PSRAM, USON-8 3 x 2" (at 223.52 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C3040877" (at 223.52 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "APS6404L-3SQR-ZR" (at 223.52 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Manufacturer" "AP Memory" (at 223.52 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "5b9e72f6-8220-5c5c-b6d7-790031bddb77"))
+		(pin "6" (uuid "a4cbda78-78d2-595f-8d1b-17c5606b7ddc"))
+		(pin "5" (uuid "cc312420-f64d-5991-b5aa-1780651aa931"))
+		(pin "2" (uuid "e5fee2d4-c174-5533-8bf5-6d8556307861"))
+		(pin "3" (uuid "b204c476-f6ab-521c-abb6-3e123384dacf"))
+		(pin "7" (uuid "05a414f7-6e65-506c-a257-b6a02532dcf4"))
+		(pin "8" (uuid "1b899cfb-2f4d-514e-b1a4-2a8910d6dd4c"))
+		(pin "4" (uuid "3fbefdb7-f3d7-5eab-838c-c159fca7deda"))
+		(pin "9" (uuid "fefbcfcc-140f-51bc-895c-6f884aed38c0"))
+		(instances (project "handheld" (path "/691092ef-953b-520a-99f2-1e70182e0737/316e5291-a6c7-51b4-8cb5-eaddfb7e8825" (reference "U4") (unit 1))))
+	)
+	(global_label "PSRAM_CS1" (shape bidirectional) (at 213.36 58.42 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "65674281-7c04-516b-ac68-baa43e547436") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 213.36 58.42 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "PSRAM_SCK" (shape bidirectional) (at 213.36 60.96 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "4fba1cc8-47d6-562e-ac25-dbb00b71e3bc") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 213.36 60.96 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "PSRAM_D0" (shape bidirectional) (at 213.36 63.5 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "756c093a-cc29-514e-bcaa-a359f326b76b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 213.36 63.5 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "PSRAM_D1" (shape bidirectional) (at 213.36 66.04 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "bd9fa825-38e4-5882-8a37-93d12678ab61") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 213.36 66.04 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "PSRAM_D2" (shape bidirectional) (at 213.36 68.58 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "3c0cea15-8daa-5fee-9106-f85cf6fe74e8") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 213.36 68.58 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "PSRAM_D3" (shape bidirectional) (at 213.36 71.12 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "fd9a7201-dcda-5884-98ca-6bce399e326c") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 213.36 71.12 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "+3V3" (shape bidirectional) (at 223.52 53.34 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "bc5a76a7-749c-565c-9683-4d65fe7cbb7a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 223.52 53.34 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "GND" (shape bidirectional) (at 223.52 78.74 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "b4c044d1-e1fa-562c-87a9-61c2328c9605") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 223.52 78.74 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "GND" (shape bidirectional) (at 226.06 78.74 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "8e3f7e09-978d-57d8-8ddd-19e13c55942a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 226.06 78.74 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "Device:R") (at 243.84 55.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4b72cefa-8d53-54c2-9202-4ba50ddf24c1")
+		(property "Reference" "R22" (at 246.38 52.07 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "10k" (at 246.38 59.69 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 243.84 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "~" (at 243.84 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 243.84 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C25744" (at 243.84 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "0402WGF1002TCE" (at 243.84 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Manufacturer" "UNI-ROYAL" (at 243.84 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "1f7cd743-2eb4-50a4-bdfc-e498c1f88b20"))
+		(pin "2" (uuid "753f77ed-6e56-5e09-9917-9e9101942368"))
+		(instances (project "handheld" (path "/691092ef-953b-520a-99f2-1e70182e0737/316e5291-a6c7-51b4-8cb5-eaddfb7e8825" (reference "R22") (unit 1))))
+	)
+	(global_label "PSRAM_CS1" (shape bidirectional) (at 243.84 52.07 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "3a8ab57b-aef1-5b0d-b9e9-ff3dd63ba40c") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 243.84 52.07 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "+3V3" (shape bidirectional) (at 243.84 59.69 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "92797909-b76d-5d8f-aeae-d445e90c24cc") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 243.84 59.69 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "Device:C") (at 259.08 50.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f49e69e1-4b63-53e8-890b-6818f5de6d91")
+		(property "Reference" "C104" (at 261.62 46.99 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "100n" (at 261.62 54.61 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 259.08 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "~" (at 259.08 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 259.08 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C1525" (at 259.08 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "CL05B104KO5NNNC" (at 259.08 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Manufacturer" "Samsung" (at 259.08 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "4819f1da-cd7a-5e82-895d-1a694712c55b"))
+		(pin "2" (uuid "c9cb3012-25a0-5b63-8322-6b63466380fd"))
+		(instances (project "handheld" (path "/691092ef-953b-520a-99f2-1e70182e0737/316e5291-a6c7-51b4-8cb5-eaddfb7e8825" (reference "C104") (unit 1))))
+	)
+	(global_label "+3V3" (shape bidirectional) (at 259.08 46.99 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "3aad6630-e45d-52d6-bbe4-d177e92f96f2") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 259.08 46.99 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "GND" (shape bidirectional) (at 259.08 54.61 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "db2fef97-140f-5321-a79d-7b1b860ea5bd") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 259.08 54.61 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "Device:C") (at 276.86 50.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4fb6db41-2838-5b95-a3e5-5736b69b2407")
+		(property "Reference" "C105" (at 279.4 46.99 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1u" (at 279.4 54.61 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 276.86 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "~" (at 276.86 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 276.86 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C52923" (at 276.86 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "CL05A105KA5NQNC" (at 276.86 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Manufacturer" "Samsung" (at 276.86 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "e2c96d27-56ee-59d6-b671-99c5b198fe49"))
+		(pin "2" (uuid "2db37094-9780-5baf-9f98-e179110dee79"))
+		(instances (project "handheld" (path "/691092ef-953b-520a-99f2-1e70182e0737/316e5291-a6c7-51b4-8cb5-eaddfb7e8825" (reference "C105") (unit 1))))
+	)
+	(global_label "+3V3" (shape bidirectional) (at 276.86 46.99 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "610b7992-77e5-58d1-b016-1a2a41971bce") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 276.86 46.99 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "GND" (shape bidirectional) (at 276.86 54.61 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "38066745-4655-52f7-a6e3-3d2d59a87501") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 276.86 54.61 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(text "Boot NOR flash (FlexSPI) and 16 MB PSRAM (FlexSPI2)" (exclude_from_sim no) (at 15.24 15.24 0) (effects (font (size 3.0 3.0)) (justify left bottom)) (uuid "3edf7680-a389-568a-b3a6-07ac50a4df0a"))
+	(text "NOR: W25Q128JV (16 MB, 3.3 V, Q type: quad enable set at the factory) on FlexSPI port A, the ROM's primary pads" (exclude_from_sim no) (at 15.24 21.24 0) (effects (font (size 1.6 1.6)) (justify left bottom)) (uuid "c2f5e369-f91d-5035-bad5-71652436858f"))
+	(text "    GPIO_SD_B1_06..11 (RM table 9-1). GPIO_SD_B1_05 (FLEXSPI_A_DQS) is left unconnected so the read strobe can loop back." (exclude_from_sim no) (at 15.24 25.44 0) (effects (font (size 1.6 1.6)) (justify left bottom)) (uuid "4d907fe4-c283-5277-a552-8f883a83a301"))
+	(text "PSRAM: two APS6404L (8 MB each) on FlexSPI2 port A, as the Teensy 4.1 places its PSRAM: GPIO_EMC_24 SS0 (U3), GPIO_EMC_22" (exclude_from_sim no) (at 15.24 29.64 0) (effects (font (size 1.6 1.6)) (justify left bottom)) (uuid "fb85ba0d-7035-5ebb-a00f-ae3426154b4e"))
+	(text "    SS1 (U4), EMC_25 SCLK, EMC_26..29 DATA0..3. 3.3 V parts: 109 MHz wrapped burst at 3.3 V (APS6404L data sheet rev 2.3)." (exclude_from_sim no) (at 15.24 33.84 0) (effects (font (size 1.6 1.6)) (justify left bottom)) (uuid "f4c44366-5131-5a8e-ba5f-4740b4bac384"))
+	(text "Route each bus short and length-matched (+-1 mm within a bus); chip selects pulled up so the parts stay deselected at reset." (exclude_from_sim no) (at 15.24 38.04 0) (effects (font (size 1.6 1.6)) (justify left bottom)) (uuid "d43cdc03-1568-5029-8b48-1b0002c3100b"))
+	(embedded_fonts no)
+)

@@ -15,6 +15,11 @@ the documents themselves are not redistributed here.
 | `Jack_3.5mm_SHOUHAN_PJ-342` | SHOU HAN PJ-342 drawing (LCSC C668606), PCB terminal view | Land positions read off the drawing; pole assignment inferred. **Check with a sample** |
 | `SW_Alps_SKSWCFE010_3x2mm` | Alps SKSW drawing (LCSC C255576 datasheet p.2) | Audit: matches. The current Alps catalogue gives 2.7 mm inner gap against 2.6 here |
 | `SW_Keystone_5135_Dome_7mm` | Keystone catalogue p.97 for the dome; **the lands are NOT Keystone's** (theirs do not fit the key pitch) | Not verified. Get Keystone's Mini-series land drawing |
+| `NXP_MAPBGA-196_12x12mm_Layout14x14_P0.8mm` | NXP IMXRT1060CEC rev 4, figure 54 (SOT1968-1): 14 x 14 balls, 0.8 mm, balls 0.38-0.48 mm; 0.40 mm lands | Generated from the drawing's grid; ball names checked against table 86 by `handheld_data.py` |
+| `SW_GSwitch_GT-TC066A_3.7x3.7mm` | G-Switch GT-TC066A-H0035-L1 drawing (JLCPCB C778137), "P.C.B LAND DIMENSION" (0.9 x 0.6 lands, 2.0/3.8 across, 2.75 centres) | Read off the drawing by one person; nets on two diagonal lands because the drawing does not say which lands pair |
+| `USB_C_Receptacle_HRO_TYPE-C-31-M-14_MidMount` | HRO TYPE-C-31-M-14 drawing 2017-12-26 (JLCPCB C223907): shell legs 11.15 apart at 0 and 4.68 mm, board edge 6.43 mm, sink 1.10 mm; contact row as the M-12 | Read off a raster drawing: **needs a second check with a sample** |
+| `Hirose_FH34SRJ-40S...` | as the other FH34SRJ sizes (Hirose FH34 catalogue p.5) | As above |
+| `WirePads_1x02_P2.5mm` | Plain shapes, no source | - |
 | `MountingHole_M2.5_CM4_Standoff` | 2.7 mm drill as on the CM4IO board | Unused since the carrier moved to SMT spacers; kept for reference |
 | `MountingHole_M1.6_NPTH`, `MountingHole_M1.6_Pad`, `MountingHole_M2_NPTH_BodyScrew`, `ContactPad_2x4mm` | Plain shapes, no source | - |
 
@@ -29,6 +34,7 @@ the documents themselves are not redistributed here.
 | `MAX17048` | Maxim 19-6171 Rev 7, TDFN pin table |
 | `PJ-342` | SHOU HAN PJ-342 drawing, terminal numbers |
 | `KeySwitch` | Two-terminal contact, no source |
+| `MIMXRT1062_MAPBGA196` | NXP IMXRT1060CEC rev 4, tables 85 and 86, through `hardware/handheld/data/ballmap.csv` |
 
 ## From KiCad's own libraries
 
