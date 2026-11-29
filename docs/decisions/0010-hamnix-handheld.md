@@ -80,6 +80,10 @@ Proposals below await David; nothing is laid out.
 - **Thickness** (David's decision): about 10.1 mm with the recommended parts (keyboard zone
   5.75 mm, screen zone 10.1 mm); 8.7 mm without touch; BlackBerry Q10 10.35 mm, hack pad 15.4 mm.
 
+- **Phase 2 (2026-11-29), for David to review:** schematic, board, body and renders in
+  [docs/handheld/README.md](../handheld/README.md): a 92 x 102.5 x 10.1 mm slab with the panel in landscape (so the
+  80 x 24 console fits), an 11-across key layout proposal, the panel connector still provisional.
+
 ## Rules that still hold
 
 Every part in active production and orderable in ones with visible stock.
