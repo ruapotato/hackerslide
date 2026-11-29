@@ -420,6 +420,22 @@ def poly_tube(name, pts, radius, material, floor=None):
     return o
 
 
+def ribbon(centre, o):
+    """The centre line moved o to the right of its direction (a flat cable's wires), mitred at the corners so the
+    wires keep their spacing round a bend."""
+    def right(a, b):
+        t = Vector((b[0] - a[0], b[1] - a[1], 0)).normalized()
+        return Vector((t.y, -t.x, 0))
+    out = []
+    for i, p in enumerate(centre):
+        ns = [right(centre[i - 1], p)] if i else []
+        ns += [right(p, centre[i + 1])] if i < len(centre) - 1 else []
+        n = sum(ns, Vector()).normalized()
+        k = 1.0 / max(0.5, n.dot(ns[0]))
+        out.append((p[0] + o * k * n.x, p[1] + o * k * n.y, p[2]))
+    return out
+
+
 def wire(name, pts, colour, m, r=0.65):
     poly_tube(name, pts, r, m.wires[colour])
 
@@ -464,45 +480,158 @@ class Kit:
         return world(self.bb, (x, D.BB_COLS[col], D.BREADBOARD['H']))
 
     def wires(self, dpins, grove_exit):
+        """Jumpers from the display's header to the breadboard, and the keyboard's 4-wire cable.
+
+        On the mat the wires keep the order of the display's pins, each to its own landing point beside the
+        breadboard, so none cross there.  From the landing point a wire rises, runs level at its own height to
+        above its hole and drops straight into the housing; route() picks each wire the lowest height at which it
+        touches neither a part nor a wire already placed, and check_wires() tests the result."""
         m = self.m
-        # Display pin -> (Teensy row, pin index from the USB end, breadboard column, colour).  A proposal drawn for
-        # the picture (bom/devkit/README.md); the left row (-Y) faces the display.
         left, right = -1, 1
-        plan = {'VCC': (left, 2, 1, 'red'), 'GND': (left, 1, 0, 'black'), 'LCD_CS': (right, 11, 9, 'orange'),
+        # Display pin -> (Teensy row, pin index from the USB end, breadboard column, colour).  A proposal drawn for
+        # the picture (bom/devkit/README.md); the left row (-Y) faces the display.  3.3V: the up row's index 14.
+        plan = {'VCC': (right, 14, 9, 'red'), 'GND': (left, 1, 0, 'black'), 'LCD_CS': (right, 11, 9, 'orange'),
                 'LCD_RST': (right, 9, 9, 'brown'), 'LCD_RS': (right, 10, 9, 'yellow'), 'SDI': (right, 12, 9, 'green'),
                 'SCK': (left, 13, 0, 'blue'), 'LED': (right, 8, 9, 'white'), 'SDO': (right, 13, 9, 'purple'),
                 'CTP_SCL': (left, 10, 0, 'grey'), 'CTP_RST': (left, 6, 0, 'brown'), 'CTP_SDA': (left, 9, 0, 'white'),
                 'CTP_INT': (left, 5, 0, 'orange')}
-        for k, ((px, py), name) in enumerate(zip(dpins, D.DISPLAY['pins'])):
-            if name not in plan:
-                continue
+        land_x = D.LAYOUT['breadboard'][0] - D.BREADBOARD['W'] / 2 - 9.0     # landing points: 9 mm off the edge
+        self.housings = {}
+        specs = []
+
+        def housing(name, p, male):
+            q = jumper_end(name, p, m, male)
+            x, y, z = p
+            self.housings[name] = (x - 1.25, y - 1.25, z, x + 1.25, y + 1.25, z + 12.0) if male else \
+                (x - 1.25, y - 1.25, z - 14.0, x + 1.25, y + 1.25, z)
+            return q
+
+        used = [(k, n) for k, n in enumerate(D.DISPLAY['pins']) if n in plan]
+        for j, (k, name) in enumerate(used):
             row, idx, col, colour = plan[name]
-            top = world(self.display, (px, py, -2.5))
-            w0 = jumper_end(f'dj_f{k}', top, m, male=False)
-            end = self.hole(idx, row, col)
-            w1 = jumper_end(f'dj_m{k}', end, m, male=True)
-            sx, sy, sz = w0
-            ex, ey, ez = w1
-            j = (k - 6) * 0.9
-            if row == right:                                     # round the SD end of the Teensy, over the breadboard
-                bb = D.LAYOUT['breadboard']
-                pts = [(sx, sy, sz), (sx + 2, sy, 0.8), (sx + 25 + j, lerp(sy, -12, 0.5), 0.8), (bb[0] - 31, -14 + j, 1.0),
-                       (bb[0] - 18, -27 + j * 0.5, 10.5), (bb[0] + 2, -29 + j * 0.5, 10.0), (ex + 5, ey - 8, ez - 2),
-                       (ex, ey, ez + 1.0), (ex, ey, ez)]
-            else:
-                pts = [(sx, sy, sz), (sx + 2, sy, 0.8), (sx + 22 + j, lerp(sy, ey, 0.5), 0.8), (ex - 14, ey + j * 0.5, 2.0),
-                       (ex - 3, ey, ez + 7), (ex, ey, ez)]
-            wire(f'dj_w{k}', pts, colour, m)
+            px, py = dpins[k]
+            sx, sy, sz = housing(f'dj_f{k}', world(self.display, (px, py, -2.5)), male=False)
+            hole = housing(f'dj_m{k}', self.hole(idx, row, col), male=True)
+            ya = 44.0 - 2.5 * j
+            r = 0.65
+            mat = [(sx, sy, sz), (sx + 0.6, sy, sz - 1.6), (sx + 5, sy, r), (lerp(sx, land_x, 0.6), lerp(sy, ya, 0.6), r),
+                   (land_x, ya, r)]
+            specs.append(dict(name=f'dj_w{k}', mat=mat, hole=hole, r=r, colour=colour, own=(f'dj_f{k}', f'dj_m{k}'),
+                              rank=0 if row == left else 1))
         # the keyboard's 4-wire cable: G (black), 5V (red, to 3.3 V here: see the README), SDA (yellow), SCL (white)
         gx, gy, gz = grove_exit
+        r = 0.55
+        centre = [(gx - 6, gy, 2.5), (gx - 13, gy, r), (-114, -64, r), (-114, -84, r), (-100, -100, r), (-30, -101, r),
+                  (10, -86, r), (24, -62, r), (27, -30, r), (28, -16, r)]
         for i, (colour, idx) in enumerate((('black', 14), ('red', 2), ('yellow', 8), ('white', 7))):
-            o = (i - 1.5) * 1.3
-            end = self.hole(idx, left, 0)
-            w1 = jumper_end(f'kb_m{i}', end, m, male=True)
-            ex, ey, ez = w1
-            pts = [(gx, gy + o, gz), (gx - 12, gy + o, 1.0), (gx - 20 + o, gy - 30, 0.9), (gx - 8 + o, -112 + o, 0.9),
-                   (-20, -110 + o, 0.9), (30 + o, -75, 0.9), (ex - 18, ey + o, 1.5), (ex - 4, ey, ez + 8), (ex, ey, ez)]
-            wire(f'kb_w{i}', pts, colour, m, r=0.55)
+            o = (i - 1.5) * 1.5
+            hole = housing(f'kb_m{i}', self.hole(idx, left, 0), male=True)
+            ya = 10.0 - 1.6 * i
+            mat = [(gx, gy + o, gz)] + ribbon(centre, o) + [(28 + o, ya - 6, r), (29.5 + o, ya - 1.2, r), (land_x, ya, r)]
+            specs.append(dict(name=f'kb_w{i}', mat=mat, hole=hole, r=r, colour=colour, own=(f'kb_m{i}',), rank=0))
+        self.route(specs)
+        for sp in specs:
+            wire(sp['name'], sp['final'], sp['colour'], m, r=sp['r'])
+        self.wire_specs = specs
+
+    @staticmethod
+    def path(sp, h):
+        """The wire's control points with its level run at height h."""
+        ax, ay, _ = sp['mat'][-1]
+        ex, ey, ez = sp['hole']
+        # straight up from the landing point, then east 6 mm (clear of the other risers), then level to the hole
+        b = Vector((ax + 7.0, ay, 0))
+        u = Vector((ex - b.x, ey - b.y, 0)).normalized()
+        air = [(ax + 0.6, ay, 3.0), (ax + 1.2, ay, h - 3.0), (ax + 3.0, ay, h), (b.x, b.y, h), (b.x + 3 * u.x, b.y + 3 * u.y, h),
+               (ex - 4.0 * u.x, ey - 4.0 * u.y, h), (ex, ey, h - 3.0), (ex, ey, ez + 1.5), (ex, ey, ez)]
+        return sp['mat'] + air
+
+    def route(self, specs):
+        obs = self.obstacles()
+        placed = []
+        for sp in sorted(specs, key=lambda q: q['rank']):
+            for level in range(40):
+                h = 24.0 + 1.5 * level
+                sp['final'] = self.path(sp, h)
+                sp['samples'] = spline(sp['final'], floor=sp['r'])
+                sp['level'] = level
+                hit = self.hits(sp, obs)
+                near = [q['name'] for q in placed if self.min_dist(sp, q) < sp['r'] + q['r'] + 0.15]
+                if not hit and not near:
+                    break
+                if os.environ.get('DK_DEBUG') == sp['name']:
+                    print('ROUTE', sp['name'], level, [n for n, _ in hit], near, flush=True)
+            placed.append(sp)
+
+    @staticmethod
+    def hits(sp, obs):
+        r = sp['r'] + 0.2
+        out = []
+        for name, x0, y0, z0, x1, y1, z1 in obs:
+            if name in sp['own']:
+                continue
+            h = [p for p in sp['samples'] if x0 - r < p.x < x1 + r and y0 - r < p.y < y1 + r and z0 - r < p.z < z1 + r]
+            if h:
+                out.append((name, h))
+        return out
+
+    @staticmethod
+    def closest(a, b):
+        best = (1e9, None)
+        for p in a['samples'][::2]:
+            for q in b['samples'][::2]:
+                d = (p - q).length
+                if d < best[0]:
+                    best = (d, p)
+        return best
+
+    @classmethod
+    def min_dist(cls, a, b):
+        return cls.closest(a, b)[0]
+
+    def obstacles(self):
+        """Axis-aligned boxes (name, x0, y0, z0, x1, y1, z1) of everything a wire must keep clear of."""
+        bx, by, _ = D.LAYOUT['breadboard']
+        bb = D.BREADBOARD
+        t = D.TEENSY
+        out = [('breadboard', bx - bb['W'] / 2, by - bb['L'] / 2, 0, bx + bb['W'] / 2, by + bb['L'] / 2, bb['H'])]
+        tx = bx + D.TEENSY_ON_BB
+        out.append(('teensy', tx - t['W'] / 2, by - t['L'] / 2 - 0.5, bb['H'], tx + t['W'] / 2, by + t['L'] / 2 + 1.0, 19.0))
+        dx, dy, _ = D.LAYOUT['display']
+        d = D.DISPLAY
+        zs = d['standoff']
+        out.append(('display', dx - d['L'] / 2, dy - d['W'] / 2, zs - 2.6, dx + d['L'] / 2, dy + d['W'] / 2, zs + 6.0))
+        for i, (x, y) in enumerate(d['holes']):
+            out.append((f'standoff{i}', dx + x - 2.8, dy + y - 2.8, 0, dx + x + 2.8, dy + y + 2.8, zs))
+        out.append(('display_header', dx + d['header']['x'] - 1.3, dy - 18.0, zs - d['header']['below'], dx + d['header']['x'] + 1.3,
+                    dy + 18.0, zs))
+        kx, ky, _ = D.LAYOUT['keyboard']
+        k = D.KEYBOARD
+        out.append(('keyboard', kx - k['L'] / 2, ky - k['W'] / 2, 0, kx + k['L'] / 2, ky + k['W'] / 2, 4.8))
+        fx, fy, _ = D.LAYOUT['feather']
+        f = D.FEATHER
+        out.append(('feather', fx - f['W'] / 2, fy - f['L'] / 2 - 1, 0, fx + f['W'] / 2, fy + f['L'] / 2 + 1, 15.0))
+        for name, (x0, y0, z0, x1, y1, z1) in self.housings.items():
+            out.append((name, x0, y0, z0, x1, y1, z1))
+        return out
+
+    def check_wires(self):
+        """Every wire against every box (with 0.2 mm to spare) and against every other wire; prints what touches."""
+        bad = 0
+        obs = self.obstacles()
+        for sp in self.wire_specs:
+            for name, h in self.hits(sp, obs):
+                bad += 1
+                print(f'CHECK {sp["name"]} touches {name} at ({h[0].x:.1f}, {h[0].y:.1f}, {h[0].z:.1f}) [{len(h)} samples]')
+        for i, a in enumerate(self.wire_specs):
+            for b in self.wire_specs[i + 1:]:
+                dmin, p = self.closest(a, b)
+                if dmin < a['r'] + b['r'] + 0.1:
+                    bad += 1
+                    print(f'CHECK {a["name"]} touches {b["name"]} ({dmin:.2f} mm) at ({p.x:.1f}, {p.y:.1f}, {p.z:.1f})')
+        levels = {sp['name']: sp['level'] for sp in self.wire_specs if sp['level']}
+        print(f'CHECK done: {bad} problems; layers {levels}', flush=True)
+        return bad
 
     def cables(self):
         m = self.m
@@ -574,7 +703,12 @@ def s_pan(u):
     return dict(target=(lerp(-5, 30, e), lerp(5, -5, e), 6), az=lerp(-48, 26, e), el=lerp(42, 30, e), dist=lerp(700, 600, e), lens=55)
 
 
-SHOTS = {'dk_top': (s_top, 1), 'dk_hero': (s_hero, 1), 'dk_screen': (s_screen, 1), 'dk_lineage': (s_lineage, 1),
+def s_wires(u):
+    """A check shot, low over the mat at the breadboard, to see that the wires clear everything."""
+    return dict(target=(45, 12, 12), az=-62 + 30 * u, el=10, dist=230, lens=50)
+
+
+SHOTS = {'dk_wires': (s_wires, 2), 'dk_top': (s_top, 1), 'dk_hero': (s_hero, 1), 'dk_screen': (s_screen, 1), 'dk_lineage': (s_lineage, 1),
          'dk_pan': (s_pan, 240)}
 
 
@@ -605,6 +739,10 @@ def main():
     samples = arg('--samples', 1, [128])[0]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     kit = Kit()
+    if kit.check_wires() and '--check' in argv:
+        sys.exit(1)
+    if '--check' in argv:
+        return
     cam = S.stage('cycles', samples, size, floor=False)
     lights((20, 0, 0))
     os.makedirs(out, exist_ok=True)

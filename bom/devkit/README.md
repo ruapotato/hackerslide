@@ -69,10 +69,13 @@ alone would also do.
 ## Wiring drawn in the renders (a proposal, untested)
 
 The wiring is drawn so the pictures look plausible. It is not a tested pin map.
+The scene routes every wire so that it clears the breadboard, the boards, the
+headers and the other wires. `devkit_scene.py ... --check` prints any wire that
+touches something.
 
 | Display pin | Teensy 4.1 | | Keyboard wire | Teensy 4.1 |
 |---|---|---|---|---|
-| VCC | 3.3V | | GND (black) | GND |
+| VCC | 3.3V (the pin beside 12) | | GND (black) | GND |
 | GND | GND | | 5V (red) | 3.3V (see the note above) |
 | LCD_CS | 10 | | SDA (yellow) | 18 (SDA) |
 | LCD_RST | 8 | | SCL (white) | 19 (SCL) |
