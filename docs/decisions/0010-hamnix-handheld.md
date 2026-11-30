@@ -56,6 +56,11 @@ From [parts-survey](../handheld/parts-survey.md) and [feasibility](../handheld/f
   only) and HaLow (a later revision).
 - **Battery on a small plug**, not soldered tabs.
 
+- **Layout: portrait** (David, 2026-11-29: "it's a BlackBerry style"), after
+  seeing both: the screen upright over a 4-row BlackBerry-style thumb keyboard,
+  63 x 127 x 10.1 mm ([portrait-concept](../handheld/portrait-concept.md)). The
+  landscape layout (92 x 102.5 mm) is kept in the history as an alternative.
+
 ## Open
 
 Phase 1 research done 2026-11-29: [parts survey](../handheld/parts-survey.md),
