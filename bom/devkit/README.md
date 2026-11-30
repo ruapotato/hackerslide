@@ -60,11 +60,10 @@ alone would also do.
   ATmega8A is rated from 2.7 V) or put a level shifter on SDA and SCL. The
   renders show it on 3.3 V.
 - **Hamnix Micro on the Teensy.** The OS builds for the board (`BOARD=teensy41`),
-  but **it has not run on hardware yet**. No display driver or keyboard driver
-  is bound on that board yet. The OS's text screen and TCA8418 key scanner
-  driver exist for other boards. The CardKB, unlike the TCA8418, is a
-  microcontroller at I2C address 0x5F that sends key codes, so it needs its own
-  small driver.
+  but **it has not run on hardware yet**. Since 2026-11-29 it has an ST7796 panel
+  driver with an 80 x 24 console and a CardKB keyboard driver (I2C 0x5F), tested
+  only against emulator models; the wiring table and first-boot steps are in the
+  OS repository's `docs/boards/teensy41-first-boot.md`.
 
 ## Wiring drawn in the renders (a proposal, untested)
 
@@ -109,9 +108,9 @@ BLENDER=~/bin/blender-4.1.0-linux-x64/blender ./devkit_render.sh ~/Videos/hacker
 | ![The Feather beside the Teensy](../../docs/img/devkit/dk_lineage.jpg) | |
 
 **The screen picture is composited for the render.** The Teensy port has not run
-on hardware, and no display is bound on that board yet. The picture follows the
-console layout in the OS's graphics plan (`docs/graphics-plan.md`, branch
-`gfxreview`): 480 x 320 landscape, the X11 misc-fixed 6 x 13 font (public domain),
+on hardware (its panel console exists but has run only on emulator models). The
+picture follows the console layout in the OS's graphics plan
+(`docs/graphics-plan.md`): 480 x 320 landscape, the X11 misc-fixed 6 x 13 font (public domain),
 80 x 24 cells, light text on dark. Today's text screen draws 8 x 16 cells (60 x 20)
 black on white, so this layout is the planned one. The commands and the form of
 their output are real shell sessions from the Feather (the OS's `docs/tour.md`).
