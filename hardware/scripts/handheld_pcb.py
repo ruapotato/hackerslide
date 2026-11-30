@@ -16,9 +16,12 @@ import sys
 
 import pcbnew
 
-import handheld_layout as HL
+import handheld_layout as HL_LANDSCAPE
+import handheld_portrait_layout as HL_PORTRAIT
 from pcbgen import Board, finish_routing, save_scripted, set_project_rules
 
+VARIANT = os.environ.get('HH_VARIANT', 'portrait')       # the layout the build makes (see handheld_design.py)
+HL = HL_PORTRAIT if VARIANT == 'portrait' else HL_LANDSCAPE
 MM = pcbnew.ToMM            # internal units -> mm (pcbgen's MM goes the other way)
 HERE = os.path.dirname(os.path.abspath(__file__))
 VIA_D, VIA_DRILL = 0.45, 0.25
@@ -40,52 +43,96 @@ def P(x, y):
     return HL.pcb(x, y)
 
 
-# ---- explicit positions: (layout x, y, rotation, side).  NOTE: KiCad mirrors a bottom-side footprint in Y (seen from the
-# top), so for B parts the rotation below is the one that gives the stated direction after that mirror
-# ---- explicit positions: (layout x, y, rotation, side); everything else is packed near an anchor -------------------
-BGA = (46.0, 27.0)
-PLACE = {
-    'U1': (*BGA, 0, 'B'),
-    'J1': (HL.USB_X, 1.7 + 6.43, 180, 'B'),           # USB-C: datum line 6.43 mm in from the bottom edge
-    'J5': (HL.JACK_X, HL.JACK_Y, 270, 'B'),                  # jack in a notch at the left edge, plug from the left
-    'J7': (8.0, 31.5, 90, 'B'),                # microSD at the left edge, card from the left
-    'U16': (82.0, 13.5, 0, 'B'),              # ESP32-C6: antenna at the bottom edge, bottom-right corner
-    'J4': (70.0, 41.8, 0, 'B'),               # panel FPC, opening toward the top edge (the panel)
-    'J2': (24.0, 42.0, 0, 'B'),               # cell plug at the top edge
-    'J6': (86.0, 43.0, 0, 'B'),                 # speaker wire pads at the top-right corner
-    'SW60': (88.0, 31.0, 270, 'B'),              # power key on the right edge
-    'SW61': (20.0, 6.0, 0, 'B'), 'SW62': (25.0, 6.0, 0, 'B'),     # pin-hole keys (back shell)
-    'J3': (31.0, 5.4, 90, 'B'),                 # Tag-Connect, bottom margin
-    'MK1': (36.8, 4.6, 0, 'B'),                 # microphone, port hole to the front
-    'D2': (53.5, 4.5, 0, 'F'), 'D3': (56.5, 4.5, 0, 'F'),        # LEDs on the top side, seen through the deck
-    'U2': (32.5, 30.5, 90, 'B'),                # NOR flash, near SD_B1 (top-left of the BGA)
-    'U3': (34.5, 21.5, 90, 'B'), 'U4': (34.5, 17.0, 90, 'B'),    # PSRAM, near EMC_22-29 (bottom-left of the BGA)
-    'Y1': (55.0, 35.0, 0, 'B'), 'Y2': (50.5, 36.2, 0, 'B'),     # crystals at the BGA's top edge (row P)
-    'L1': (37.8, 35.2, 0, 'B'),                 # core converter inductor at the DCDC corner
-    'U8': (8.0, 41.5, 0, 'B'), 'U10': (14.0, 41.5, 0, 'B'), 'L2': (17.6, 41.5, 90, 'B'),   # charger, 3.3 V converter
-    'U11': (29.5, 40.0, 0, 'B'), 'U9': (29.5, 43.0, 0, 'B'),    # SNVS LDO, fuel gauge
-    'U7': (46.0, 11.6, 0, 'B'), 'D4': (55.0, 12.0, 90, 'B'),    # USB ESD, VBUS TVS
-    'U5': (55.0, 31.0, 0, 'B'),                 # POR supervisor
-    'U12': (59.5, 37.0, 0, 'B'), 'L3': (63.5, 36.5, 0, 'B'), 'D5': (59.5, 34.6, 0, 'B'),    # backlight boost
-    'U13': (17.5, 14.5, 0, 'B'), 'U14': (12.5, 21.5, 0, 'B'), 'U15': (19.0, 21.5, 90, 'B'),  # amp, codec, codec LDO
-    'U17': (70.5, 18.0, 90, 'B'),               # ESP load switch
-    'U19': (18.5, 35.5, 90, 'B'),               # card supply switch
-    'U20': (16.0, 29.0, 90, 'B'), 'U21': (19.5, 29.0, 90, 'B'),
-}
+# ---- explicit positions: (layout x, y, rotation, side); everything else is packed near an anchor.  NOTE: KiCad mirrors a
+# bottom-side footprint in Y (seen from the top), so for B parts the rotation is the one that gives the stated direction
+# after that mirror.  VDD_SOC capacitors sit in a column left of the BGA (VDD_SOC_COL, relative to it).
+if VARIANT == 'landscape':
+    # ---- explicit positions: (layout x, y, rotation, side).  NOTE: KiCad mirrors a bottom-side footprint in Y (seen from the
+    # top), so for B parts the rotation below is the one that gives the stated direction after that mirror
+    # ---- explicit positions: (layout x, y, rotation, side); everything else is packed near an anchor -------------------
+    BGA = (46.0, 27.0)
+    PLACE = {
+        'U1': (*BGA, 0, 'B'),
+        'J1': (HL.USB_X, 1.7 + 6.43, 180, 'B'),           # USB-C: datum line 6.43 mm in from the bottom edge
+        'J5': (HL.JACK_X, HL.JACK_Y, 270, 'B'),                  # jack in a notch at the left edge, plug from the left
+        'J7': (8.0, 31.5, 90, 'B'),                # microSD at the left edge, card from the left
+        'U16': (82.0, 13.5, 0, 'B'),              # ESP32-C6: antenna at the bottom edge, bottom-right corner
+        'J4': (70.0, 41.8, 0, 'B'),               # panel FPC, opening toward the top edge (the panel)
+        'J2': (24.0, 42.0, 0, 'B'),               # cell plug at the top edge
+        'J6': (86.0, 43.0, 0, 'B'),                 # speaker wire pads at the top-right corner
+        'SW60': (88.0, 31.0, 270, 'B'),              # power key on the right edge
+        'SW61': (20.0, 6.0, 0, 'B'), 'SW62': (25.0, 6.0, 0, 'B'),     # pin-hole keys (back shell)
+        'J3': (31.0, 5.4, 90, 'B'),                 # Tag-Connect, bottom margin
+        'MK1': (36.8, 4.6, 0, 'B'),                 # microphone, port hole to the front
+        'D2': (53.5, 4.5, 0, 'F'), 'D3': (56.5, 4.5, 0, 'F'),        # LEDs on the top side, seen through the deck
+        'U2': (32.5, 30.5, 90, 'B'),                # NOR flash, near SD_B1 (top-left of the BGA)
+        'U3': (34.5, 21.5, 90, 'B'), 'U4': (34.5, 17.0, 90, 'B'),    # PSRAM, near EMC_22-29 (bottom-left of the BGA)
+        'Y1': (55.0, 35.0, 0, 'B'), 'Y2': (50.5, 36.2, 0, 'B'),     # crystals at the BGA's top edge (row P)
+        'L1': (37.8, 35.2, 0, 'B'),                 # core converter inductor at the DCDC corner
+        'U8': (8.0, 41.5, 0, 'B'), 'U10': (14.0, 41.5, 0, 'B'), 'L2': (17.6, 41.5, 90, 'B'),   # charger, 3.3 V converter
+        'U11': (29.5, 40.0, 0, 'B'), 'U9': (29.5, 43.0, 0, 'B'),    # SNVS LDO, fuel gauge
+        'U7': (46.0, 11.6, 0, 'B'), 'D4': (55.0, 12.0, 90, 'B'),    # USB ESD, VBUS TVS
+        'U5': (55.0, 31.0, 0, 'B'),                 # POR supervisor
+        'U12': (59.5, 37.0, 0, 'B'), 'L3': (63.5, 36.5, 0, 'B'), 'D5': (59.5, 34.6, 0, 'B'),    # backlight boost
+        'U13': (17.5, 14.5, 0, 'B'), 'U14': (12.5, 21.5, 0, 'B'), 'U15': (19.0, 21.5, 90, 'B'),  # amp, codec, codec LDO
+        'U17': (70.5, 18.0, 90, 'B'),               # ESP load switch
+        'U19': (18.5, 35.5, 90, 'B'),               # card supply switch
+        'U20': (16.0, 29.0, 90, 'B'), 'U21': (19.5, 29.0, 90, 'B'),
+    }
+    # packed parts: ref prefix rules -> anchor (layout); parts are sorted to their anchor by the nets they share
+    ANCHORS = {'U1': BGA, 'U2': (32.5, 30.5), 'U3': (34.5, 21.5), 'U4': (34.5, 17.0), 'Y1': (55.0, 35.0), 'Y2': (50.5, 36.2),
+               'J1': (46.0, 10.0), 'U8': (8.0, 41.5), 'U10': (14.0, 41.5), 'U11': (29.5, 40.0), 'U9': (29.5, 43.0), 'U5': (55.0, 31.0),
+               'U12': (59.5, 37.0), 'U13': (17.5, 14.5), 'U14': (12.5, 21.5), 'U15': (19.0, 21.5), 'U16': (72.0, 12.0),
+               'U17': (70.5, 18.0), 'U19': (18.5, 35.5), 'J7': (16.0, 32.0), 'J4': (70.0, 40.0), 'J5': (8.0, 8.0), 'D2': (53.5, 4.5),
+               'MK1': (36.8, 7.0)}
+    HEIGHT = {   # mm above the board face, from data sheets (for the body model); default 0.6
+        'U1': 1.52, 'U2': 0.8, 'U3': 0.55, 'U4': 0.55, 'J1': 1.76, 'J5': 2.15, 'J7': 1.42, 'U16': 2.4, 'J4': 1.0, 'J2': 2.9,
+        'SW60': 1.35, 'L1': 1.2, 'L2': 1.2, 'L3': 3.0, 'Y1': 0.8, 'Y2': 0.9, 'U8': 1.0, 'U10': 1.0, 'U11': 1.45, 'U15': 1.45,
+        'U5': 1.45, 'U17': 1.45, 'U19': 1.45, 'U12': 1.1, 'U13': 0.8, 'U14': 0.9, 'MK1': 0.98, 'D4': 1.1, 'D5': 1.1}
+    ESP_KEEPOUT = None                          # the footprint's own keep-out (21.6 mm each side) applies
+else:
+    BGA = (24.0, 45.0)
+    PLACE = {
+        'U1': (*BGA, 0, 'B'),
+        'J1': (HL.USB_X, 1.7 + 6.43, 180, 'B'),         # USB-C off centre at the bottom edge
+        'J5': (HL.JACK_X, HL.JACK_Y, 270, 'B'),         # jack in a notch at the left edge
+        'J7': (8.0, 22.0, 90, 'B'),                     # microSD at the left edge, beside the keys
+        'U16': (54.6, 13.0, 0, 'B'),                    # ESP32-C6: antenna at the bottom edge, bottom-right corner
+        'J4': (41.0, 54.1, 0, 'B'),                     # panel FPC at the top edge (the tail wraps round it: provisional)
+        'J2': (56.5, 54.0, 0, 'B'),                     # cell plug at the top edge, under the cell's lower end
+        'J6': (31.0, 13.7, 0, 'F'),                     # speaker wire pads, top side, just above the speaker
+        'SW60': (59.0, 45.5, 270, 'B'),                 # power key on the right edge
+        'SW61': (35.5, 39.6, 0, 'B'), 'SW62': (41.0, 39.6, 0, 'B'),
+        'J3': (5.0, 39.6, 90, 'B'),                     # Tag-Connect, below the panel's lower end
+        'MK1': (31.5, 3.8, 0, 'B'),
+        'D2': (28.2, 10.8, 0, 'F'), 'D3': (31.4, 10.8, 0, 'F'),
+        'U2': (8.0, 53.0, 90, 'B'), 'U3': (11.5, 47.0, 90, 'B'), 'U4': (11.5, 42.5, 90, 'B'),
+        'Y1': (33.0, 50.0, 0, 'B'), 'Y2': (27.0, 54.6, 0, 'B'),
+        'L1': (BGA[0] - 8.2, BGA[1] + 8.2, 0, 'B'),
+        'U8': (52.0, 41.0, 0, 'B'), 'U10': (46.0, 41.5, 0, 'B'), 'L2': (46.0, 44.5, 0, 'B'),
+        'U11': (56.8, 40.6, 90, 'B'), 'U9': (52.0, 45.2, 0, 'B'),
+        'U7': (HL.USB_X, 11.6, 0, 'B'), 'D4': (28.0, 12.6, 90, 'B'),
+        'U5': (35.0, 45.5, 0, 'B'),
+        'U12': (37.2, 51.4, 0, 'B'), 'L3': (40.5, 46.0, 0, 'B'), 'D5': (40.6, 51.2, 0, 'B'),
+        'U13': (17.6, 14.8, 0, 'B'), 'U14': (19.6, 19.6, 0, 'B'), 'U15': (25.0, 19.6, 90, 'B'),
+        'U17': (45.0, 21.0, 90, 'B'),
+        'U19': (20.2, 27.6, 90, 'B'), 'U20': (16.6, 24.0, 90, 'B'), 'U21': (16.6, 27.6, 90, 'B'),
+    }
+    ANCHORS = {'U1': BGA, 'U2': (8.0, 53.0), 'U3': (11.5, 47.0), 'U4': (11.5, 42.5), 'Y1': (33.0, 50.0), 'Y2': (27.0, 54.6),
+               'J1': (HL.USB_X, 12.0), 'U8': (52.0, 41.0), 'U10': (46.0, 41.5), 'U11': (56.8, 40.6), 'U9': (52.0, 45.2),
+               'U5': (35.0, 45.5), 'U12': (37.2, 51.4), 'U13': (17.6, 14.8), 'U14': (19.6, 19.6), 'U15': (25.0, 19.6),
+               'U16': (44.0, 14.0), 'U17': (45.0, 21.0), 'U19': (19.6, 27.6), 'J7': (16.0, 24.0), 'J4': (41.0, 51.0),
+               'J5': (16.0, 10.0), 'D2': (29.8, 12.5), 'MK1': (31.5, 6.5)}
+    HEIGHT = {'U1': 1.52, 'U2': 0.8, 'U3': 0.55, 'U4': 0.55, 'J1': 1.76, 'J5': 2.15, 'J7': 1.42, 'U16': 2.4, 'J4': 1.0, 'J2': 1.4,
+              'SW60': 1.35, 'L1': 1.2, 'L2': 1.2, 'L3': 1.5, 'Y1': 0.8, 'Y2': 0.9, 'U8': 1.0, 'U10': 1.0, 'U11': 1.45, 'U15': 1.45,
+              'U5': 1.45, 'U17': 1.45, 'U19': 1.45, 'U12': 1.1, 'U13': 0.8, 'U14': 0.9, 'MK1': 0.98, 'D4': 1.1, 'D5': 1.1}
+    # the radio's antenna: no copper on any layer under it (instead of the footprint's 43 x 20 mm area, most of which
+    # would cover the keys); the module's PCB antenna ends at the board edge
+    ESP_KEEPOUT = (PLACE['U16'][0] - 7.0, 1.4, 61.6, PLACE['U16'][1] - 5.0)
 # VDD_SOC (core) capacitors in a column just left of the BGA, from L1 down: the In2 VDD_SOC island reaches them
 VDD_SOC_CAPS = ['C305', 'C306', 'C307', 'C308', 'C309', 'C310', 'C311', 'C312']
 for _i, _r in enumerate(VDD_SOC_CAPS):
-    PLACE[_r] = (37.9, 32.6 - 1.25 * _i, 0, 'B')
-# packed parts: ref prefix rules -> anchor (layout); parts are sorted to their anchor by the nets they share
-ANCHORS = {'U1': BGA, 'U2': (32.5, 30.5), 'U3': (34.5, 21.5), 'U4': (34.5, 17.0), 'Y1': (55.0, 35.0), 'Y2': (50.5, 36.2),
-           'J1': (46.0, 10.0), 'U8': (8.0, 41.5), 'U10': (14.0, 41.5), 'U11': (29.5, 40.0), 'U9': (29.5, 43.0), 'U5': (55.0, 31.0),
-           'U12': (59.5, 37.0), 'U13': (17.5, 14.5), 'U14': (12.5, 21.5), 'U15': (19.0, 21.5), 'U16': (72.0, 12.0),
-           'U17': (70.5, 18.0), 'U19': (18.5, 35.5), 'J7': (16.0, 32.0), 'J4': (70.0, 40.0), 'J5': (8.0, 8.0), 'D2': (53.5, 4.5),
-           'MK1': (36.8, 7.0)}
-HEIGHT = {   # mm above the board face, from data sheets (for the body model); default 0.6
-    'U1': 1.52, 'U2': 0.8, 'U3': 0.55, 'U4': 0.55, 'J1': 1.76, 'J5': 2.15, 'J7': 1.42, 'U16': 2.4, 'J4': 1.0, 'J2': 2.9,
-    'SW60': 1.35, 'L1': 1.2, 'L2': 1.2, 'L3': 3.0, 'Y1': 0.8, 'Y2': 0.9, 'U8': 1.0, 'U10': 1.0, 'U11': 1.45, 'U15': 1.45,
-    'U5': 1.45, 'U17': 1.45, 'U19': 1.45, 'U12': 1.1, 'U13': 0.8, 'U14': 0.9, 'MK1': 0.98, 'D4': 1.1, 'D5': 1.1}
+    PLACE[_r] = (BGA[0] - 8.1, BGA[1] + 5.6 - 1.25 * _i, 0, 'B')
 
 
 def outline(B):
@@ -229,7 +276,7 @@ def usb_pair(B):
     # pair on F.Cu, centres 0.28 apart, straight up to the bottom edge of the BGA (between the lands of key "B")
     xm = vm[0] - 0.11 * (1 if vm[0] > vp[0] else -1)
     xp = xm - 0.28 * (1 if vm[0] > vp[0] else -1)
-    yend = P(0, 22.0)[1]
+    yend = P(0, BGA[1] - 5.0)[1]
     B.track('USB_DM', [vm, (xm, vm[1]), (xm, yend)], W, pcbnew.F_Cu)
     B.track('USB_DP', [vp, (xp, vp[1] + s_ * 0.26), (xp, yend)], W, pcbnew.F_Cu)
 
@@ -318,7 +365,9 @@ def forbidden(vx, vy):
     """the ESP32-C6 antenna keep-out, the USB-C cut-out and the jack notch (with edge clearance)"""
     x, y = vx - HL.PCB_X0, HL.PCB_Y0 - vy
     ex, ey = PLACE['U16'][0], PLACE['U16'][1]
-    if x > ex - 21.6 - 0.5 and y < ey - 5.6 + 0.5:      # the footprint's keep-out: 21.6 mm each side, from 5.6 mm off centre
+    if ESP_KEEPOUT is None and x > ex - 21.6 - 0.5 and y < ey - 5.6 + 0.5:   # the footprint's keep-out
+        return True
+    if ESP_KEEPOUT and ESP_KEEPOUT[0] - 0.5 < x < ESP_KEEPOUT[2] + 0.5 and y < ESP_KEEPOUT[3] + 0.5:
         return True
     if abs(x - PLACE['J1'][0]) < 4.6 + 0.6 and y < 1.7 + 5.9 + 0.6:
         return True
@@ -338,12 +387,31 @@ def pad_clear(fp, vx, vy, net, m):
     return True
 
 
+def antenna_keepout(B):
+    """replace the ESP32-C6 footprint's keep-out zone with one under the module's antenna end only, on every copper layer"""
+    fp = B.fps['U16']
+    for z in list(fp.Zones()):
+        fp.Remove(z)
+    x0, y0, x1, y1 = ESP_KEEPOUT
+    z = pcbnew.ZONE(B.b)
+    z.SetIsRuleArea(True)
+    z.SetLayerSet(pcbnew.LSET.AllCuMask())
+    ol = z.Outline()
+    ol.NewOutline()
+    for (x, y) in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+        ol.Append(pcbnew.FromMM(P(x, y)[0]), pcbnew.FromMM(P(x, y)[1]))
+    z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(True); z.SetDoNotAllowCopperPour(True)
+    z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False)
+    z.SetZoneName('esp_antenna_no_copper')
+    B.b.Add(z)
+
+
 def build(bdir, do_route=False):
     B = Board(os.path.join(bdir, 'netlist.json'), layers=4, thickness=HL.PCB_T)
     B.margin = 0.1
     pts = outline(B)
     # ---- top side: key switches
-    import handheld_layout as L
+    L = HL
     n = 0
     sw_xy = {}
     for k in L.keys():
@@ -356,6 +424,8 @@ def build(bdir, do_route=False):
         B.place(ref, *P(x, y), rot, side)
     # USB-C cut-out and jack notch are in the outline; keep them free for packing
     keep = [(*P(40.8, 9.0)[:1], 0, 0, 0)]
+    if ESP_KEEPOUT:
+        antenna_keepout(B)
     # ---- BGA fan-out before the passives, so they keep clear of its vias
     stubs, nvia, failed = bga_fanout(B)
     usb_pair(B)
@@ -403,8 +473,9 @@ def build(bdir, do_route=False):
     B.zone('+3V3', pcbnew.In2_Cu, poly, clearance=0.1, min_width=0.12)
     bx, by = P(*BGA)
     # VDD_SOC island on In2: under the BGA's core balls, a corridor out to the left and the capacitor column with L1
-    soc = [P(x, y) for (x, y) in ((35.8, 36.4), (39.4, 36.4), (39.4, 29.4), (BGA[0] + 2.2, 29.4), (BGA[0] + 2.2, 24.6),
-                                  (39.4, 24.6), (39.4, 22.6), (35.8, 22.6))]
+    bxx, byy = BGA
+    soc = [P(bxx + dx, byy + dy) for (dx, dy) in ((-10.2, 9.4), (-6.6, 9.4), (-6.6, 2.4), (2.2, 2.4), (2.2, -2.4),
+                                                  (-6.6, -2.4), (-6.6, -4.4), (-10.2, -4.4))]
     B.zone('VDD_SOC', pcbnew.In2_Cu, soc, priority=2, clearance=0.1, min_width=0.12)
     # and the capacitor column joined on B.Cu, with L1's output
     B.track('VDD_SOC', [B.pad_xy('C312', '1'), B.pad_xy('C305', '1'), B.pad_xy('L1', '2')], 0.4, pcbnew.B_Cu)
@@ -416,7 +487,9 @@ def build(bdir, do_route=False):
     # the jack's lands sit 0.1 mm from its own notch (repo footprint, lands widened outward): allowed for J5 only
     open(path.replace('.kicad_pcb', '.kicad_dru'), 'w').write(
         '(version 1)\n(rule "jack_lands_at_notch"\n  (condition "A.memberOfFootprint(\'J5\')")\n'
-        '  (constraint edge_clearance (min 0.05mm)))\n')
+        '  (constraint edge_clearance (min 0.05mm)))\n'
+        '(rule "esp_courtyard_is_its_antenna_area"\n  (condition "A.Reference == \'U16\' || B.Reference == \'U16\'")\n'
+        '  (constraint courtyard_clearance (min -50mm)))\n')
     write_placement(path, bdir)
     print(f'BGA: {stubs} escape stubs, {nvia} vias, no room for {failed}')
     save_scripted(path)
@@ -458,7 +531,9 @@ def route(bdir, passes=None):
     board = os.path.join(os.path.abspath(bdir), 'handheld.kicad_pcb')
     gr = os.path.join(HERE, 'gridroute.sh')
     common = ['--layers', 'F.Cu,B.Cu', '--via', str(VIA_D), '--drill', str(VIA_DRILL), '--edge', '0.3']
-    for extra in passes or (['--width', '0.12', '--clearance', '0.15', '--power-width', '0.3'],
+    first = ','.join(['FLASH_SCK', 'FLASH_CS', 'FLASH_D0', 'FLASH_D1', 'FLASH_D2', 'FLASH_D3', 'PSRAM_SCK', 'PSRAM_CS0', 'PSRAM_CS1',
+                      'PSRAM_D0', 'PSRAM_D1', 'PSRAM_D2', 'PSRAM_D3', 'XTAL24_I', 'XTAL24_O', 'XTAL32_I', 'XTAL32_O', 'USB_DP', 'USB_DM'])
+    for extra in passes or (['--width', '0.12', '--clearance', '0.15', '--power-width', '0.3', '--first', first],
                             ['--width', '0.1', '--clearance', '0.13', '--power-width', '0.25', '--stitch'],
                             ['--width', '0.1', '--clearance', '0.12', '--power-width', '0.2', '--stitch']):
         subprocess.run([gr, os.path.abspath(bdir), 'handheld'] + common + extra, check=True)

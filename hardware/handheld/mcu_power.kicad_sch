@@ -8,7 +8,7 @@
 		(title "Hamnix handheld main board - Brain: supplies, core converter and decoupling")
 		(rev "0.1")
 		(company "HackerSlide project (AGPL-3.0)")
-		(comment 1 "Rev 0.1 DRAFT, not built. NXP i.MX RT1062, 16 MB PSRAM, 16 MB NOR, ST7796U touch panel, 50 keys, ESP32-C6 (off by default).")
+		(comment 1 "Rev 0.1 DRAFT, not built. NXP i.MX RT1062, 16 MB PSRAM, 16 MB NOR, ST7796U touch panel, 37 keys (portrait), ESP32-C6 (off by default).")
 		(comment 2 "Pad functions checked against hardware/handheld/data/pinmux.csv (NXP IMXRT1060RM rev 3 and MCUXpresso SDK). Pin table: docs/handheld/pins.md.")
 	)
 	(lib_symbols
@@ -2803,7 +2803,7 @@
 	(global_label "KR2" (shape bidirectional) (at 378.46 115.57 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "43c26b70-0f1f-513e-963a-3d60043d3399") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 378.46 115.57 0) (effects (font (size 1.27 1.27)) (hide yes))))
 	(global_label "BL_PWM" (shape bidirectional) (at 378.46 118.11 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "0266c40f-20fa-588f-8ce8-4bd21fd8db16") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 378.46 118.11 0) (effects (font (size 1.27 1.27)) (hide yes))))
 	(global_label "KR3" (shape bidirectional) (at 378.46 120.65 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "5ed6814a-c813-51cf-8120-301eed8eef7e") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 378.46 120.65 0) (effects (font (size 1.27 1.27)) (hide yes))))
-	(global_label "KR4" (shape bidirectional) (at 378.46 123.19 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "7b65d674-8125-59ed-bbac-e1ef8d5806fa") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 378.46 123.19 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "BOOT_CFG8" (shape bidirectional) (at 378.46 123.19 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "1a355ecd-a188-53cc-8752-dcfe3363aef9") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 378.46 123.19 0) (effects (font (size 1.27 1.27)) (hide yes))))
 	(global_label "AMP_SD" (shape bidirectional) (at 378.46 125.73 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "812bbe0d-8ccd-5e81-98c2-23f7739f2447") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 378.46 125.73 0) (effects (font (size 1.27 1.27)) (hide yes))))
 	(global_label "ESP_PWR_EN" (shape bidirectional) (at 378.46 128.27 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "c5841f59-a073-5571-a692-08a4199c15b0") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 378.46 128.27 0) (effects (font (size 1.27 1.27)) (hide yes))))
 	(global_label "ESP_EN" (shape bidirectional) (at 378.46 130.81 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "54bf1cf7-ef4c-50c0-84fb-1d86d564f663") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 378.46 130.81 0) (effects (font (size 1.27 1.27)) (hide yes))))

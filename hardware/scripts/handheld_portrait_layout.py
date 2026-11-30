@@ -1,8 +1,8 @@
-"""Hamnix handheld, PORTRAIT CONCEPT (2026-11-29, for David to compare with the landscape design): dimensions only.
+"""Hamnix handheld, PORTRAIT layout (David's choice, 2026-11-29, decision 0010): the dimensions the board script, the body
+model and the renders share.
 
 The same 3.5" 320 x 480 panel turned upright at the top of a tall, narrow body, with a BlackBerry-style thumb keyboard
-below it.  No board layout yet: this module gives the body, panel, cell, board outline and key positions that
-mechanical/src/handheld_portrait.py and the renders use.  Frame as handheld_layout: X across, Y up (USB-C edge at 0), Z out.
+below it.  Frame as handheld_layout: X across, Y up (USB-C edge at 0), Z out.
 
 The board is LOWER than in the landscape design so that it can also run under the panel (in the 20 mm the cell leaves
 free there): parts under it at most 2.4 mm (ESP32-C6 module), and the keys reach the deck through 5.5 mm of key stack.
@@ -51,8 +51,45 @@ ALT = dict(Q='#', W='1', E='2', R='3', T='(', Y=')', U='_', I='-', O='+', P='@',
 # Fn layer: arrows on E/S/D/F, page and line moves, F1-F10 on the top row (not drawn on the caps)
 KEY_Y0 = KEY_Y1 - len(ROWS) * PITCH_Y
 SPEAKER = dict(w=15.0, h=11.0, t=3.2)                      # on top of the board, below the keys, firing through the front
-SPK_X0, SPK_Y0 = BODY_W - WALL - 3.5 - SPEAKER['w'], 2.2
+SPK_X0, SPK_Y0 = 32.5, 2.2                                 # between the LEDs and the radio's antenna corner
 BOARD = dict(x0=WALL + 0.2, y0=WALL + 0.2, x1=BODY_W - WALL - 0.2, y1=CELL_Y0 - 0.5)   # under keys and the panel's lower 20 mm
+
+
+BOARD['r'] = CORNER_R - WALL - 0.2
+USB_X, USB_CUT = 2.0 + 3.5 * 5.9, (9.2, 5.9)                          # USB-C off centre: the radio's antenna takes the bottom-right corner
+JACK_X, JACK_Y, JACK_NOTCH = 2.5, 7.6, (7.6, 13.4)
+USB_PAIR_X = KEY_X0 + 3.5 * PITCH_X                        # the USB pair runs up between the lands of key column 3
+PCB_X0, PCB_Y0 = 50.0, 150.0
+PCB_T = LS.PCB_T
+
+
+def pcb(x, y):
+    return PCB_X0 + x, PCB_Y0 - y
+
+
+def board_outline():
+    """rounded rectangle (top corners square: they lie under the panel), USB-C cut-out, jack notch"""
+    import math
+    b = BOARD
+    x0, y0, x1, y1, r = b['x0'], b['y0'], b['x1'], b['y1'], b['r']
+    jy, (jw, jd) = JACK_Y, JACK_NOTCH
+    (uw, ud), ux = USB_CUT, USB_X
+    pts = []
+
+    def arc(cx, cy, a0, a1, n=8):
+        for i in range(n + 1):
+            a = math.radians(a0 + (a1 - a0) * i / n)
+            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    pts += [(ux - uw / 2, y0), (ux - uw / 2, y0 + ud), (ux + uw / 2, y0 + ud), (ux + uw / 2, y0)]
+    arc(x1 - r, y0 + r, -90, 0)
+    pts += [(x1, y1), (x0, y1)]
+    yb = jy - jw / 2
+    a0 = 180 + math.degrees(math.asin((y0 + r - yb) / r)) if yb < y0 + r else 180
+    pts += [(x0, jy + jw / 2), (x0 + jd, jy + jw / 2), (x0 + jd, yb)]
+    if yb >= y0 + r:
+        pts.append((x0, yb))
+    arc(x0 + r, y0 + r, a0, 270)
+    return pts
 
 
 def keys():
@@ -63,9 +100,11 @@ def keys():
             name, w = (k if isinstance(k, tuple) else (k, 1))
             x = KEY_X0 + (c + w / 2) * PITCH_X
             y = KEY_Y1 - (r + 0.5) * PITCH_Y
-            sw = [(x, y)] if w == 1 else [(x - (w / 2 - 0.75) * PITCH_X, y), (x + (w / 2 - 0.75) * PITCH_X, y)]
-            out.append(dict(name=name, row=r, col=c, x=x, y=y, w=w, switches=sw, sym=ALT.get(name, '')))
+            sw = [(x, y)] if w == 1 else [(x - (w / 2 - 1) * PITCH_X, y), (x + (w / 2 - 1) * PITCH_X, y)]
+            out.append(dict(name=name, row=r, col=c, x=x, y=y, w=w, switches=sw, sym=ALT.get(name, ''),
+                            mrow=r, mcol=len([k for k in out if k['row'] == r])))
             c += w
+    assert len({(k['mrow'], k['mcol']) for k in out}) == len(out)
     return out
 
 

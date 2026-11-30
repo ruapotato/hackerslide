@@ -380,6 +380,11 @@ class Design:
             rows.append(f'  (lib (name "{l}")(type "KiCad")(uri "{uri}")(options "")(descr ""))')
         open(os.path.join(outdir, 'fp-lib-table'), 'w').write('(fp_lib_table\n  (version 7)\n' + '\n'.join(rows) + '\n)\n')
 
+    @staticmethod
+    def _unit_ref(p, unit):
+        """KiCad names a multi-unit symbol's unconnected pin after the unit (U1D), so the board must too"""
+        return p.ref + (chr(ord('A') + unit - 1) if len(sym_units(p.node)) > 1 and unit > 0 else '')
+
     def _write_netlist(self, outdir):
         comps = []
         for p in self.parts:
@@ -387,6 +392,6 @@ class Design:
                           'sheet': p.sheet.name, 'sheet_uuid': p.sheet.uuid, 'sheetfile': p.sheet.file,
                           'sym_uuid': uid(p.uuid, sym_units(p.node)[0]),
                           'fields': p.fields, 'pads': p.nets, 'in_bom': p.in_bom,
-                          'nc': {pp[1]: 'unconnected-(%s-%s-Pad%s)' % (p.ref, (pp[2] if pp[2] != '~' else '').replace(' ', '_'), pp[1])
+                          'nc': {pp[1]: 'unconnected-(%s-%s-Pad%s)' % (self._unit_ref(p, pp[0]), (pp[2] if pp[2] != '~' else '').replace(' ', '_'), pp[1])
                                  for pp in p.pins if not p.nets.get(pp[1])}})
         json.dump({'name': self.name, 'components': comps}, open(os.path.join(outdir, 'netlist.json'), 'w'), indent=1)

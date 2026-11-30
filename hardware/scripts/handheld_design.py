@@ -14,11 +14,16 @@ import csv
 import os
 import sys
 
-import handheld_layout as HL
+import handheld_layout as HL_LANDSCAPE
+import handheld_portrait_layout as HL_PORTRAIT
 from kigen import Design
 from parts import C, CAP, R, RES, TP, TVS, fields
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# which layout the build makes: 'portrait' (David's choice, 2026-11-29) or 'landscape' (the first layout, kept for reference)
+VARIANT = os.environ.get('HH_VARIANT', 'portrait')
+HL = HL_PORTRAIT if VARIANT == 'portrait' else HL_LANDSCAPE
+LOW = VARIANT == 'portrait'       # portrait: every part under the board at most 2.4 mm high
 DATA = os.path.join(HERE, '..', 'handheld', 'data')
 DOCS = os.path.join(HERE, '..', '..', 'docs', 'handheld')
 BALLS = list(csv.DictReader(open(os.path.join(DATA, 'ballmap.csv'))))
@@ -70,7 +75,7 @@ def dedicated(name, net, note=''):
 
 def build():
     d = Design('handheld', 'Hamnix handheld main board', comments=[
-        'Rev 0.1 DRAFT, not built. NXP i.MX RT1062, 16 MB PSRAM, 16 MB NOR, ST7796U touch panel, 50 keys, ESP32-C6 (off by default).',
+        'Rev 0.1 DRAFT, not built. NXP i.MX RT1062, 16 MB PSRAM, 16 MB NOR, ST7796U touch panel, ' + f'{len(HL.keys())} keys ({VARIANT}), ESP32-C6 (off by default).',
         'Pad functions checked against hardware/handheld/data/pinmux.csv (NXP IMXRT1060RM rev 3 and MCUXpresso SDK). Pin table: docs/handheld/pins.md.'])
 
     # ================================================================================ brain: supplies
@@ -251,9 +256,14 @@ def build():
     pw.add('D3', 'Device', 'LED', 'red', 'LED_SMD:LED_0603_1608Metric', {'2': 'CHG_LED_A', '1': 'CHG_STAT_N'},
            fields=fields('C2286', 'KT-0603R', 'Hubei KENTO', Description='charging (driven by the charger itself), top side'))
     C(pw, 'C202', '10u', 'VSYS'); C(pw, 'C203', '10u', 'VBAT')
-    pw.add('J2', 'Connector_Generic_MountingPin', 'Conn_01x02_MountingPin', 'BATT', 'Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal',
-           {'1': 'VBAT', '2': 'GND', 'MP': 'GND'},
-           fields=fields('C160402', 'SM02B-SRSS-TB(LF)(SN)', 'JST', Description='cell plug: 1 = +, 2 = -'))
+    if LOW:
+        pw.add('J2', 'Connector_Generic_MountingPin', 'Conn_01x02_MountingPin', 'BATT', 'Connector_JST:JST_ACH_BM02B-ACHSS-GAN-ETF_1x02-1MP_P1.20mm_Vertical',
+               {'1': 'VBAT', '2': 'GND', 'MP': 'GND'},
+               fields=fields('C5118738', 'BM02B-ACHSS-GAN-ETF(LF)(SN)', 'JST', Description='cell plug, JST ACH 1.2 mm, 1.4 mm high, 2 A: 1 = +, 2 = -'))
+    else:
+        pw.add('J2', 'Connector_Generic_MountingPin', 'Conn_01x02_MountingPin', 'BATT', 'Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal',
+               {'1': 'VBAT', '2': 'GND', 'MP': 'GND'},
+               fields=fields('C160402', 'SM02B-SRSS-TB(LF)(SN)', 'JST', Description='cell plug: 1 = +, 2 = -'))
     pw.add('U9', 'hackerslide', 'MAX17048', 'MAX17048G+T10', 'Package_DFN_QFN:TDFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.2mm',
            {'1': 'GND', '2': 'VBAT', '3': 'VBAT', '4': 'GND', '5': 'GAUGE_ALRT_N', '6': 'GND', '7': 'I2C1_SCL', '8': 'I2C1_SDA', '9': 'GND'},
            fields=fields('C2682616', 'MAX17048G+T10', 'Analog Devices / Maxim', Description='fuel gauge, address 0x36'))
@@ -308,8 +318,12 @@ def build():
     dp.add('U12', 'hackerslide', 'TPS61169', 'TPS61169DCKR', 'Package_TO_SOT_SMD:SOT-353_SC-70-5',
            {'5': 'VSYS', '4': 'BL_PWM', '1': 'BL_SW', '3': 'LED_K', '2': 'GND'},
            fields=fields('C71045', 'TPS61169DCKR', 'Texas Instruments', Description='backlight boost'))
-    dp.add('L3', 'Device', 'L', '10uH', 'Inductor_SMD:L_Sunlord_SWPA4030S', {'1': 'VSYS', '2': 'BL_SW'},
-           fields=fields('C38117', 'SWPA4030S100MT', 'Sunlord', Description='10 uH, Isat 1.95 A, 4 x 4 x 3 mm'))
+    if LOW:
+        dp.add('L3', 'Device', 'L', '10uH', 'Inductor_SMD:L_Sunlord_SWPA3015S', {'1': 'VSYS', '2': 'BL_SW'},
+               fields=fields('C45403', 'SWPA3015S100MT', 'Sunlord', Description='10 uH, Isat 0.77 A, 3 x 3 x 1.5 mm (peak about 0.5 A here)'))
+    else:
+        dp.add('L3', 'Device', 'L', '10uH', 'Inductor_SMD:L_Sunlord_SWPA4030S', {'1': 'VSYS', '2': 'BL_SW'},
+               fields=fields('C38117', 'SWPA4030S100MT', 'Sunlord', Description='10 uH, Isat 1.95 A, 4 x 4 x 3 mm'))
     dp.add('D5', 'Device', 'D_Schottky', 'NSR0240H', 'Diode_SMD:D_SOD-323', {'2': 'BL_SW', '1': 'LED_A'},
            fields=fields('C152519', 'NSR0240HT1G', 'onsemi', Description='the diode the TPS61169 data sheet recommends'))
     C(dp, 'C43', '2.2u/50V', 'LED_A'); C(dp, 'C44', '4.7u', 'VSYS')
@@ -451,8 +465,9 @@ def build():
         TP(cd, f'TP{71 + i}', net)
 
     # ================================================================================ keyboard
-    kb = d.sheet('keyboard', 'Keyboard: 50 keys on a 5 x 10 matrix, scanned by the RT1062', paper='A2', notes=[
-        'Layout: hardware/scripts/handheld_layout.py (11 keys across, BlackBerry-style flat keys; docs/handheld/README.md shows it).',
+    nk = len(HL.keys())
+    kb = d.sheet('keyboard', f'Keyboard: {nk} keys on a {max(k["mrow"] for k in HL.keys()) + 1} x 10 matrix, scanned by the RT1062', paper='A2', notes=[
+        f'Layout: hardware/scripts/{HL.__name__}.py ({VARIANT}; docs/handheld/README.md shows it). Proposal, open for David.',
         'Columns KC0-9 are outputs (driven high one at a time; all high while asleep), rows KR0-4 are inputs with 10k pull-downs',
         '    (they are BOOT_CFG pads: nothing drives them while the chip leaves reset). Each key: switch from its column to a',
         '    diode, diode anode to the switch, cathode to the row, so any combination reads without ghosting.',
@@ -461,11 +476,17 @@ def build():
         '    on the bottom side under each switch.'])
     cols = ['EMC_20', 'EMC_17', 'EMC_16', 'EMC_13', 'EMC_40', 'EMC_19', 'EMC_14', 'EMC_39', 'EMC_18', 'EMC_15']
     rows = ['B0_07', 'B0_08', 'B0_09', 'B0_11', 'B0_12']
+    nrow = max(k['mrow'] for k in HL.keys()) + 1
     for c, pd in enumerate(cols):
         io(pd, 'GPIO', f'KC{c}', 'key column (output)')
     for r, pd in enumerate(rows):
-        io(pd, 'GPIO', f'KR{r}', f'BOOT_CFG{[3, 4, 5, 7, 8][r]}: key row (input), 10k pull-down')
-        R(kb, f'R{100 + r}', '10k', f'KR{r}', 'GND')
+        if r < nrow:
+            io(pd, 'GPIO', f'KR{r}', f'BOOT_CFG{[3, 4, 5, 7, 8][r]}: key row (input), 10k pull-down')
+            R(kb, f'R{100 + r}', '10k', f'KR{r}', 'GND')
+        else:                                   # a BOOT_CFG pad the matrix does not need: held low, test pad
+            io(pd, 'GPIO', f'BOOT_CFG{[3, 4, 5, 7, 8][r]}', 'unused BOOT_CFG pad: 10k pull-down, test pad')
+            R(kb, f'R{100 + r}', '10k', f'BOOT_CFG{[3, 4, 5, 7, 8][r]}', 'GND')
+            TP(kb, f'TP{80 + r}', f'BOOT_CFG{[3, 4, 5, 7, 8][r]}')
     nsw = 0
     for key in HL.keys():
         node = f'K{key["mrow"]}_{key["mcol"]}'
@@ -477,7 +498,7 @@ def build():
         kb.add(f'D{10 + key["mrow"] * 10 + key["mcol"]}', 'Device', 'D', '1N4148W4', 'Diode_SMD:D_SOD-882',
                {'2': node, '1': f'KR{key["mrow"]}'},
                fields=fields('C42432416', '1N4148W4', 'BORN', Description='key diode, DFN1006'))
-    assert nsw == 51
+    assert nsw == sum(len(k['switches']) for k in HL.keys())
     # BOOT_CFG outputs: 100k pull-downs (key rows have their own 10k above)
     for i, net in enumerate(('LCD_DC', 'LCD_RST_N', 'TOUCH_RST_N', 'BL_PWM', 'AMP_SD', 'ESP_PWR_EN', 'ESP_EN')):
         R(k, f'R{90 + i}', '100k', net, 'GND', note='BOOT_CFG pad: defined low at reset')

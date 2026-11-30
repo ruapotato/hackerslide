@@ -8,7 +8,7 @@
 		(title "Hamnix handheld main board - Boot NOR flash (FlexSPI) and 16 MB PSRAM (FlexSPI2)")
 		(rev "0.1")
 		(company "HackerSlide project (AGPL-3.0)")
-		(comment 1 "Rev 0.1 DRAFT, not built. NXP i.MX RT1062, 16 MB PSRAM, 16 MB NOR, ST7796U touch panel, 50 keys, ESP32-C6 (off by default).")
+		(comment 1 "Rev 0.1 DRAFT, not built. NXP i.MX RT1062, 16 MB PSRAM, 16 MB NOR, ST7796U touch panel, 37 keys (portrait), ESP32-C6 (off by default).")
 		(comment 2 "Pad functions checked against hardware/handheld/data/pinmux.csv (NXP IMXRT1060RM rev 3 and MCUXpresso SDK). Pin table: docs/handheld/pins.md.")
 	)
 	(lib_symbols

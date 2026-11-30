@@ -2,3 +2,6 @@
 (rule "jack_lands_at_notch"
   (condition "A.memberOfFootprint('J5')")
   (constraint edge_clearance (min 0.05mm)))
+(rule "esp_courtyard_is_its_antenna_area"
+  (condition "A.Reference == 'U16' || B.Reference == 'U16'")
+  (constraint courtyard_clearance (min -50mm)))

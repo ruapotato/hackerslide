@@ -60,7 +60,7 @@ agree. Ball positions are from the data sheet (IMXRT1060CEC rev 4, table 86, 12 
 | KR2 | GPIO_B0_09 | C9 | 3 | GPIO2_IO09 | ALT5 | BOOT_CFG5: key row (input), 10k pull-down |
 | BL_PWM | GPIO_B0_10 | D9 | 4 | FLEXPWM2_PWMA02 | ALT2 | BOOT_CFG6: backlight PWM, 100k pull-down |
 | KR3 | GPIO_B0_11 | A10 | 1 | GPIO2_IO11 | ALT5 | BOOT_CFG7: key row (input), 10k pull-down |
-| KR4 | GPIO_B0_12 | C10 | 3 | GPIO2_IO12 | ALT5 | BOOT_CFG8: key row (input), 10k pull-down |
+| BOOT_CFG8 | GPIO_B0_12 | C10 | 3 | GPIO2_IO12 | ALT5 | unused BOOT_CFG pad: 10k pull-down, test pad |
 | AMP_SD | GPIO_B0_13 | D10 | 4 | GPIO2_IO13 | ALT5 | BOOT_CFG9: amplifier on/off, 100k pull-down |
 | ESP_PWR_EN | GPIO_B0_14 | E10 | 5 | GPIO2_IO14 | ALT5 | BOOT_CFG10: module power, 100k pull-down = off |
 | ESP_EN | GPIO_B0_15 | E11 | 4 | GPIO2_IO15 | ALT5 | BOOT_CFG11: module CHIP_PU, 100k pull-down |

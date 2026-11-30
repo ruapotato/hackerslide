@@ -2146,17 +2146,17 @@
   {
    "ref": "J2",
    "value": "BATT",
-   "footprint": "Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal",
+   "footprint": "Connector_JST:JST_ACH_BM02B-ACHSS-GAN-ETF_1x02-1MP_P1.20mm_Vertical",
    "dnp": false,
    "sheet": "power",
    "sheet_uuid": "70b200f3-0f18-558e-9783-b10ab0529142",
    "sheetfile": "power.kicad_sch",
    "sym_uuid": "da6b2b38-fc79-5505-a789-bbc194f07c5c",
    "fields": {
-    "LCSC": "C160402",
-    "MPN": "SM02B-SRSS-TB(LF)(SN)",
+    "LCSC": "C5118738",
+    "MPN": "BM02B-ACHSS-GAN-ETF(LF)(SN)",
     "Manufacturer": "JST",
-    "Description": "cell plug: 1 = +, 2 = -"
+    "Description": "cell plug, JST ACH 1.2 mm, 1.4 mm high, 2 A: 1 = +, 2 = -"
    },
    "pads": {
     "1": "VBAT",
@@ -2865,17 +2865,17 @@
   {
    "ref": "L3",
    "value": "10uH",
-   "footprint": "Inductor_SMD:L_Sunlord_SWPA4030S",
+   "footprint": "Inductor_SMD:L_Sunlord_SWPA3015S",
    "dnp": false,
    "sheet": "display",
    "sheet_uuid": "4f45f36f-e0e4-51b7-935a-d8143b4ddf7b",
    "sheetfile": "display.kicad_sch",
    "sym_uuid": "3a876b82-9d61-5e34-8d09-86b962daeb6b",
    "fields": {
-    "LCSC": "C38117",
-    "MPN": "SWPA4030S100MT",
+    "LCSC": "C45403",
+    "MPN": "SWPA3015S100MT",
     "Manufacturer": "Sunlord",
-    "Description": "10 uH, Isat 1.95 A, 4 x 4 x 3 mm"
+    "Description": "10 uH, Isat 0.77 A, 3 x 3 x 1.5 mm (peak about 0.5 A here)"
    },
    "pads": {
     "1": "VSYS",
@@ -4724,15 +4724,31 @@
     "Manufacturer": "UNI-ROYAL"
    },
    "pads": {
-    "1": "KR4",
+    "1": "BOOT_CFG8",
     "2": "GND"
    },
    "in_bom": true,
    "nc": {}
   },
   {
+   "ref": "TP84",
+   "value": "BOOT_CFG8",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "c17faa40-5da0-53e0-971c-fe77435da8cb",
+   "fields": {},
+   "pads": {
+    "1": "BOOT_CFG8"
+   },
+   "in_bom": false,
+   "nc": {}
+  },
+  {
    "ref": "SW1",
-   "value": "Esc",
+   "value": "Q",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
@@ -4743,7 +4759,7 @@
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"Esc\", matrix 0,0"
+    "Description": "key \"Q\", matrix 0,0"
    },
    "pads": {
     "1": "KC0",
@@ -4776,7 +4792,7 @@
   },
   {
    "ref": "SW2",
-   "value": "1",
+   "value": "W",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
@@ -4787,7 +4803,7 @@
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"1\", matrix 0,1"
+    "Description": "key \"W\", matrix 0,1"
    },
    "pads": {
     "1": "KC1",
@@ -4820,7 +4836,7 @@
   },
   {
    "ref": "SW3",
-   "value": "2",
+   "value": "E",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
@@ -4831,7 +4847,7 @@
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"2\", matrix 0,2"
+    "Description": "key \"E\", matrix 0,2"
    },
    "pads": {
     "1": "KC2",
@@ -4864,7 +4880,7 @@
   },
   {
    "ref": "SW4",
-   "value": "3",
+   "value": "R",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
@@ -4875,7 +4891,7 @@
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"3\", matrix 0,3"
+    "Description": "key \"R\", matrix 0,3"
    },
    "pads": {
     "1": "KC3",
@@ -4908,7 +4924,7 @@
   },
   {
    "ref": "SW5",
-   "value": "4",
+   "value": "T",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
@@ -4919,7 +4935,7 @@
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"4\", matrix 0,4"
+    "Description": "key \"T\", matrix 0,4"
    },
    "pads": {
     "1": "KC4",
@@ -4952,7 +4968,7 @@
   },
   {
    "ref": "SW6",
-   "value": "5",
+   "value": "Y",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
@@ -4963,7 +4979,7 @@
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"5\", matrix 0,5"
+    "Description": "key \"Y\", matrix 0,5"
    },
    "pads": {
     "1": "KC5",
@@ -4996,7 +5012,7 @@
   },
   {
    "ref": "SW7",
-   "value": "6",
+   "value": "U",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
@@ -5007,7 +5023,7 @@
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"6\", matrix 0,6"
+    "Description": "key \"U\", matrix 0,6"
    },
    "pads": {
     "1": "KC6",
@@ -5040,7 +5056,7 @@
   },
   {
    "ref": "SW8",
-   "value": "7",
+   "value": "I",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
@@ -5051,7 +5067,7 @@
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"7\", matrix 0,7"
+    "Description": "key \"I\", matrix 0,7"
    },
    "pads": {
     "1": "KC7",
@@ -5084,7 +5100,7 @@
   },
   {
    "ref": "SW9",
-   "value": "8",
+   "value": "O",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
@@ -5095,7 +5111,7 @@
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"8\", matrix 0,8"
+    "Description": "key \"O\", matrix 0,8"
    },
    "pads": {
     "1": "KC8",
@@ -5128,7 +5144,7 @@
   },
   {
    "ref": "SW10",
-   "value": "9",
+   "value": "P",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
@@ -5139,7 +5155,7 @@
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"9\", matrix 0,9"
+    "Description": "key \"P\", matrix 0,9"
    },
    "pads": {
     "1": "KC9",
@@ -5172,7 +5188,7 @@
   },
   {
    "ref": "SW11",
-   "value": "0",
+   "value": "A",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
@@ -5183,51 +5199,7 @@
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"0\", matrix 4,0"
-   },
-   "pads": {
-    "1": "KC0",
-    "2": "K4_0"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "D50",
-   "value": "1N4148W4",
-   "footprint": "Diode_SMD:D_SOD-882",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "363a4dfe-d64a-535f-ad4f-b221be6a9965",
-   "fields": {
-    "LCSC": "C42432416",
-    "MPN": "1N4148W4",
-    "Manufacturer": "BORN",
-    "Description": "key diode, DFN1006"
-   },
-   "pads": {
-    "2": "K4_0",
-    "1": "KR4"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "SW12",
-   "value": "Tab",
-   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "aa9222db-30a0-501f-abf8-e976e11fa565",
-   "fields": {
-    "LCSC": "C778137",
-    "MPN": "GT-TC066A-H0035-L1",
-    "Manufacturer": "G-Switch",
-    "Description": "key \"Tab\", matrix 1,0"
+    "Description": "key \"A\", matrix 1,0"
    },
    "pads": {
     "1": "KC0",
@@ -5259,19 +5231,19 @@
    "nc": {}
   },
   {
-   "ref": "SW13",
-   "value": "Q",
+   "ref": "SW12",
+   "value": "S",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "09304c39-2e97-5c8d-8967-6e64ad069b5f",
+   "sym_uuid": "aa9222db-30a0-501f-abf8-e976e11fa565",
    "fields": {
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"Q\", matrix 1,1"
+    "Description": "key \"S\", matrix 1,1"
    },
    "pads": {
     "1": "KC1",
@@ -5303,19 +5275,19 @@
    "nc": {}
   },
   {
-   "ref": "SW14",
-   "value": "W",
+   "ref": "SW13",
+   "value": "D",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "8f7f7d6d-1dcb-5214-8c99-562279309232",
+   "sym_uuid": "09304c39-2e97-5c8d-8967-6e64ad069b5f",
    "fields": {
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"W\", matrix 1,2"
+    "Description": "key \"D\", matrix 1,2"
    },
    "pads": {
     "1": "KC2",
@@ -5347,19 +5319,19 @@
    "nc": {}
   },
   {
-   "ref": "SW15",
-   "value": "E",
+   "ref": "SW14",
+   "value": "F",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "50290dd2-3772-51bc-a0ea-1accc196172a",
+   "sym_uuid": "8f7f7d6d-1dcb-5214-8c99-562279309232",
    "fields": {
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"E\", matrix 1,3"
+    "Description": "key \"F\", matrix 1,3"
    },
    "pads": {
     "1": "KC3",
@@ -5391,19 +5363,19 @@
    "nc": {}
   },
   {
-   "ref": "SW16",
-   "value": "R",
+   "ref": "SW15",
+   "value": "G",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "819eab59-3eeb-55a2-be0c-e918e167e33f",
+   "sym_uuid": "50290dd2-3772-51bc-a0ea-1accc196172a",
    "fields": {
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"R\", matrix 1,4"
+    "Description": "key \"G\", matrix 1,4"
    },
    "pads": {
     "1": "KC4",
@@ -5435,19 +5407,19 @@
    "nc": {}
   },
   {
-   "ref": "SW17",
-   "value": "T",
+   "ref": "SW16",
+   "value": "H",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "234ec3a8-2648-5844-8a61-a1ffbd2462b3",
+   "sym_uuid": "819eab59-3eeb-55a2-be0c-e918e167e33f",
    "fields": {
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"T\", matrix 1,5"
+    "Description": "key \"H\", matrix 1,5"
    },
    "pads": {
     "1": "KC5",
@@ -5479,19 +5451,19 @@
    "nc": {}
   },
   {
-   "ref": "SW18",
-   "value": "Y",
+   "ref": "SW17",
+   "value": "J",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "215dcecf-f5eb-5043-b211-7a2082e87b24",
+   "sym_uuid": "234ec3a8-2648-5844-8a61-a1ffbd2462b3",
    "fields": {
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"Y\", matrix 1,6"
+    "Description": "key \"J\", matrix 1,6"
    },
    "pads": {
     "1": "KC6",
@@ -5523,19 +5495,19 @@
    "nc": {}
   },
   {
-   "ref": "SW19",
-   "value": "U",
+   "ref": "SW18",
+   "value": "K",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "7ef74d1b-f7e5-5b69-b238-e465e57cdfb6",
+   "sym_uuid": "215dcecf-f5eb-5043-b211-7a2082e87b24",
    "fields": {
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"U\", matrix 1,7"
+    "Description": "key \"K\", matrix 1,7"
    },
    "pads": {
     "1": "KC7",
@@ -5567,19 +5539,19 @@
    "nc": {}
   },
   {
-   "ref": "SW20",
-   "value": "I",
+   "ref": "SW19",
+   "value": "L",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "4a87deb4-4650-5861-823f-93d4529611f2",
+   "sym_uuid": "7ef74d1b-f7e5-5b69-b238-e465e57cdfb6",
    "fields": {
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"I\", matrix 1,8"
+    "Description": "key \"L\", matrix 1,8"
    },
    "pads": {
     "1": "KC8",
@@ -5611,19 +5583,19 @@
    "nc": {}
   },
   {
-   "ref": "SW21",
-   "value": "O",
+   "ref": "SW20",
+   "value": "Del",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "5ae7c94d-0b4a-5a68-9cf4-bad311274ee8",
+   "sym_uuid": "4a87deb4-4650-5861-823f-93d4529611f2",
    "fields": {
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"O\", matrix 1,9"
+    "Description": "key \"Del\", matrix 1,9"
    },
    "pads": {
     "1": "KC9",
@@ -5655,63 +5627,19 @@
    "nc": {}
   },
   {
-   "ref": "SW22",
-   "value": "P",
+   "ref": "SW21",
+   "value": "Shift",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "853886e6-f703-59ee-95bf-50426fb7eb2d",
+   "sym_uuid": "5ae7c94d-0b4a-5a68-9cf4-bad311274ee8",
    "fields": {
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"P\", matrix 4,1"
-   },
-   "pads": {
-    "1": "KC1",
-    "2": "K4_1"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "D51",
-   "value": "1N4148W4",
-   "footprint": "Diode_SMD:D_SOD-882",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "f60def1c-52b6-5a35-aafc-f1b44f2274ab",
-   "fields": {
-    "LCSC": "C42432416",
-    "MPN": "1N4148W4",
-    "Manufacturer": "BORN",
-    "Description": "key diode, DFN1006"
-   },
-   "pads": {
-    "2": "K4_1",
-    "1": "KR4"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "SW23",
-   "value": "Ctrl",
-   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "c5909db0-9421-5edd-a834-ec7e9d4157ba",
-   "fields": {
-    "LCSC": "C778137",
-    "MPN": "GT-TC066A-H0035-L1",
-    "Manufacturer": "G-Switch",
-    "Description": "key \"Ctrl\", matrix 2,0"
+    "Description": "key \"Shift\", matrix 2,0"
    },
    "pads": {
     "1": "KC0",
@@ -5743,19 +5671,19 @@
    "nc": {}
   },
   {
-   "ref": "SW24",
-   "value": "A",
+   "ref": "SW22",
+   "value": "Z",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "bbf3837d-e7f1-52f0-8aba-3233aba8dee2",
+   "sym_uuid": "853886e6-f703-59ee-95bf-50426fb7eb2d",
    "fields": {
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"A\", matrix 2,1"
+    "Description": "key \"Z\", matrix 2,1"
    },
    "pads": {
     "1": "KC1",
@@ -5787,19 +5715,19 @@
    "nc": {}
   },
   {
-   "ref": "SW25",
-   "value": "S",
+   "ref": "SW23",
+   "value": "X",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "61c4717c-48ba-5850-aeca-016591087032",
+   "sym_uuid": "c5909db0-9421-5edd-a834-ec7e9d4157ba",
    "fields": {
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"S\", matrix 2,2"
+    "Description": "key \"X\", matrix 2,2"
    },
    "pads": {
     "1": "KC2",
@@ -5831,19 +5759,19 @@
    "nc": {}
   },
   {
-   "ref": "SW26",
-   "value": "D",
+   "ref": "SW24",
+   "value": "C",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "a7d2406d-cf5d-5a48-90aa-ea2e7fba01d7",
+   "sym_uuid": "bbf3837d-e7f1-52f0-8aba-3233aba8dee2",
    "fields": {
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"D\", matrix 2,3"
+    "Description": "key \"C\", matrix 2,3"
    },
    "pads": {
     "1": "KC3",
@@ -5875,19 +5803,19 @@
    "nc": {}
   },
   {
-   "ref": "SW27",
-   "value": "F",
+   "ref": "SW25",
+   "value": "V",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "b178c4a2-a0ed-5a9b-a490-b567f182a5e1",
+   "sym_uuid": "61c4717c-48ba-5850-aeca-016591087032",
    "fields": {
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"F\", matrix 2,4"
+    "Description": "key \"V\", matrix 2,4"
    },
    "pads": {
     "1": "KC4",
@@ -5919,19 +5847,19 @@
    "nc": {}
   },
   {
-   "ref": "SW28",
-   "value": "G",
+   "ref": "SW26",
+   "value": "B",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "2e8bc050-80eb-5155-84f9-0a53fca24168",
+   "sym_uuid": "a7d2406d-cf5d-5a48-90aa-ea2e7fba01d7",
    "fields": {
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"G\", matrix 2,5"
+    "Description": "key \"B\", matrix 2,5"
    },
    "pads": {
     "1": "KC5",
@@ -5963,19 +5891,19 @@
    "nc": {}
   },
   {
-   "ref": "SW29",
-   "value": "H",
+   "ref": "SW27",
+   "value": "N",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "1c201b99-a53f-53f2-876f-c819a60eaa0f",
+   "sym_uuid": "b178c4a2-a0ed-5a9b-a490-b567f182a5e1",
    "fields": {
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"H\", matrix 2,6"
+    "Description": "key \"N\", matrix 2,6"
    },
    "pads": {
     "1": "KC6",
@@ -6007,19 +5935,19 @@
    "nc": {}
   },
   {
-   "ref": "SW30",
-   "value": "J",
+   "ref": "SW28",
+   "value": "M",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "641791b8-8835-5a72-ae5f-024d35a9cc7a",
+   "sym_uuid": "2e8bc050-80eb-5155-84f9-0a53fca24168",
    "fields": {
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"J\", matrix 2,7"
+    "Description": "key \"M\", matrix 2,7"
    },
    "pads": {
     "1": "KC7",
@@ -6051,19 +5979,19 @@
    "nc": {}
   },
   {
-   "ref": "SW31",
-   "value": "K",
+   "ref": "SW29",
+   "value": "Sym",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "81aee28f-b0da-5891-9122-1cbc63ce3d5e",
+   "sym_uuid": "1c201b99-a53f-53f2-876f-c819a60eaa0f",
    "fields": {
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"K\", matrix 2,8"
+    "Description": "key \"Sym\", matrix 2,8"
    },
    "pads": {
     "1": "KC8",
@@ -6095,19 +6023,19 @@
    "nc": {}
   },
   {
-   "ref": "SW32",
-   "value": "L",
+   "ref": "SW30",
+   "value": "Enter",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "a8665d68-a5d4-5165-9c7a-54c36aef2aff",
+   "sym_uuid": "641791b8-8835-5a72-ae5f-024d35a9cc7a",
    "fields": {
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"L\", matrix 2,9"
+    "Description": "key \"Enter\", matrix 2,9"
    },
    "pads": {
     "1": "KC9",
@@ -6139,63 +6067,19 @@
    "nc": {}
   },
   {
-   "ref": "SW33",
-   "value": "Bksp",
+   "ref": "SW31",
+   "value": "Fn",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "44d7780a-0013-56b7-ab8e-dd482f34c946",
+   "sym_uuid": "81aee28f-b0da-5891-9122-1cbc63ce3d5e",
    "fields": {
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"Bksp\", matrix 4,2"
-   },
-   "pads": {
-    "1": "KC2",
-    "2": "K4_2"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "D52",
-   "value": "1N4148W4",
-   "footprint": "Diode_SMD:D_SOD-882",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "e2278912-50e3-5296-9d51-fadaa16ed5d9",
-   "fields": {
-    "LCSC": "C42432416",
-    "MPN": "1N4148W4",
-    "Manufacturer": "BORN",
-    "Description": "key diode, DFN1006"
-   },
-   "pads": {
-    "2": "K4_2",
-    "1": "KR4"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "SW34",
-   "value": "Shift",
-   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "d9a1078d-a2f5-5c43-bb37-fcf2f30ad7e1",
-   "fields": {
-    "LCSC": "C778137",
-    "MPN": "GT-TC066A-H0035-L1",
-    "Manufacturer": "G-Switch",
-    "Description": "key \"Shift\", matrix 3,0"
+    "Description": "key \"Fn\", matrix 3,0"
    },
    "pads": {
     "1": "KC0",
@@ -6227,19 +6111,19 @@
    "nc": {}
   },
   {
-   "ref": "SW35",
-   "value": "Z",
+   "ref": "SW32",
+   "value": "Alt",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "32a76cc3-43cd-5645-ae7e-7d657a13a9d2",
+   "sym_uuid": "a8665d68-a5d4-5165-9c7a-54c36aef2aff",
    "fields": {
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"Z\", matrix 3,1"
+    "Description": "key \"Alt\", matrix 3,1"
    },
    "pads": {
     "1": "KC1",
@@ -6271,19 +6155,19 @@
    "nc": {}
   },
   {
-   "ref": "SW36",
-   "value": "X",
+   "ref": "SW33",
+   "value": "Ctrl",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "bac0b70d-ee0d-541f-b641-dd27bc8f4513",
+   "sym_uuid": "44d7780a-0013-56b7-ab8e-dd482f34c946",
    "fields": {
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"X\", matrix 3,2"
+    "Description": "key \"Ctrl\", matrix 3,2"
    },
    "pads": {
     "1": "KC2",
@@ -6315,19 +6199,41 @@
    "nc": {}
   },
   {
-   "ref": "SW37",
-   "value": "C",
+   "ref": "SW34",
+   "value": "Space",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "2c0a4087-b1a8-5a9f-9752-e3a187f30cff",
+   "sym_uuid": "d9a1078d-a2f5-5c43-bb37-fcf2f30ad7e1",
    "fields": {
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"C\", matrix 3,3"
+    "Description": "key \"Space\", matrix 3,3"
+   },
+   "pads": {
+    "1": "KC3",
+    "2": "K3_3"
+   },
+   "in_bom": true,
+   "nc": {}
+  },
+  {
+   "ref": "SW35",
+   "value": "Space",
+   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
+   "dnp": false,
+   "sheet": "keyboard",
+   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+   "sheetfile": "keyboard.kicad_sch",
+   "sym_uuid": "32a76cc3-43cd-5645-ae7e-7d657a13a9d2",
+   "fields": {
+    "LCSC": "C778137",
+    "MPN": "GT-TC066A-H0035-L1",
+    "Manufacturer": "G-Switch",
+    "Description": "key \"Space\", matrix 3,3"
    },
    "pads": {
     "1": "KC3",
@@ -6359,19 +6265,19 @@
    "nc": {}
   },
   {
-   "ref": "SW38",
-   "value": "V",
+   "ref": "SW36",
+   "value": "Esc",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "6057ffa2-cf20-5842-97d5-8acf22b97909",
+   "sym_uuid": "bac0b70d-ee0d-541f-b641-dd27bc8f4513",
    "fields": {
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"V\", matrix 3,4"
+    "Description": "key \"Esc\", matrix 3,4"
    },
    "pads": {
     "1": "KC4",
@@ -6403,19 +6309,19 @@
    "nc": {}
   },
   {
-   "ref": "SW39",
-   "value": "B",
+   "ref": "SW37",
+   "value": "Tab",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "2f33a025-e9dc-5d64-9e93-9adb087ad2f3",
+   "sym_uuid": "2c0a4087-b1a8-5a9f-9752-e3a187f30cff",
    "fields": {
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"B\", matrix 3,5"
+    "Description": "key \"Tab\", matrix 3,5"
    },
    "pads": {
     "1": "KC5",
@@ -6447,19 +6353,19 @@
    "nc": {}
   },
   {
-   "ref": "SW40",
-   "value": "N",
+   "ref": "SW38",
+   "value": ".",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "934e6304-c90e-598f-8557-01991ed2140b",
+   "sym_uuid": "6057ffa2-cf20-5842-97d5-8acf22b97909",
    "fields": {
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"N\", matrix 3,6"
+    "Description": "key \".\", matrix 3,6"
    },
    "pads": {
     "1": "KC6",
@@ -6486,468 +6392,6 @@
    "pads": {
     "2": "K3_6",
     "1": "KR3"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "SW41",
-   "value": "M",
-   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "9db16378-effc-553d-a5ca-61ab0d06f101",
-   "fields": {
-    "LCSC": "C778137",
-    "MPN": "GT-TC066A-H0035-L1",
-    "Manufacturer": "G-Switch",
-    "Description": "key \"M\", matrix 3,7"
-   },
-   "pads": {
-    "1": "KC7",
-    "2": "K3_7"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "D47",
-   "value": "1N4148W4",
-   "footprint": "Diode_SMD:D_SOD-882",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "319b95c8-fc29-5755-b807-c1a723c78c29",
-   "fields": {
-    "LCSC": "C42432416",
-    "MPN": "1N4148W4",
-    "Manufacturer": "BORN",
-    "Description": "key diode, DFN1006"
-   },
-   "pads": {
-    "2": "K3_7",
-    "1": "KR3"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "SW42",
-   "value": ".",
-   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "0d256065-be1f-52d9-ae74-88d75cc6fcb5",
-   "fields": {
-    "LCSC": "C778137",
-    "MPN": "GT-TC066A-H0035-L1",
-    "Manufacturer": "G-Switch",
-    "Description": "key \".\", matrix 3,8"
-   },
-   "pads": {
-    "1": "KC8",
-    "2": "K3_8"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "D48",
-   "value": "1N4148W4",
-   "footprint": "Diode_SMD:D_SOD-882",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "ac72fb5e-f3e3-5e06-bea3-788af929e834",
-   "fields": {
-    "LCSC": "C42432416",
-    "MPN": "1N4148W4",
-    "Manufacturer": "BORN",
-    "Description": "key diode, DFN1006"
-   },
-   "pads": {
-    "2": "K3_8",
-    "1": "KR3"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "SW43",
-   "value": "Up",
-   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "44f9e3c8-e999-52a7-b359-874977c4e909",
-   "fields": {
-    "LCSC": "C778137",
-    "MPN": "GT-TC066A-H0035-L1",
-    "Manufacturer": "G-Switch",
-    "Description": "key \"Up\", matrix 3,9"
-   },
-   "pads": {
-    "1": "KC9",
-    "2": "K3_9"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "D49",
-   "value": "1N4148W4",
-   "footprint": "Diode_SMD:D_SOD-882",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "9601b0d4-c56d-5e0b-97f8-824db6d58809",
-   "fields": {
-    "LCSC": "C42432416",
-    "MPN": "1N4148W4",
-    "Manufacturer": "BORN",
-    "Description": "key diode, DFN1006"
-   },
-   "pads": {
-    "2": "K3_9",
-    "1": "KR3"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "SW44",
-   "value": "Enter",
-   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "30d14602-ae65-5f07-900c-869b51308670",
-   "fields": {
-    "LCSC": "C778137",
-    "MPN": "GT-TC066A-H0035-L1",
-    "Manufacturer": "G-Switch",
-    "Description": "key \"Enter\", matrix 4,3"
-   },
-   "pads": {
-    "1": "KC3",
-    "2": "K4_3"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "D53",
-   "value": "1N4148W4",
-   "footprint": "Diode_SMD:D_SOD-882",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "97265aa9-e3ac-5eee-9627-384e5fa4d6c5",
-   "fields": {
-    "LCSC": "C42432416",
-    "MPN": "1N4148W4",
-    "Manufacturer": "BORN",
-    "Description": "key diode, DFN1006"
-   },
-   "pads": {
-    "2": "K4_3",
-    "1": "KR4"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "SW45",
-   "value": "Fn",
-   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "d0dad30b-502e-579b-b083-48ccda300472",
-   "fields": {
-    "LCSC": "C778137",
-    "MPN": "GT-TC066A-H0035-L1",
-    "Manufacturer": "G-Switch",
-    "Description": "key \"Fn\", matrix 4,4"
-   },
-   "pads": {
-    "1": "KC4",
-    "2": "K4_4"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "D54",
-   "value": "1N4148W4",
-   "footprint": "Diode_SMD:D_SOD-882",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "abd34fd2-1443-5ef6-8996-557396127a78",
-   "fields": {
-    "LCSC": "C42432416",
-    "MPN": "1N4148W4",
-    "Manufacturer": "BORN",
-    "Description": "key diode, DFN1006"
-   },
-   "pads": {
-    "2": "K4_4",
-    "1": "KR4"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "SW46",
-   "value": "Sym",
-   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "e37ee08b-878d-5c50-a58e-47c376775b96",
-   "fields": {
-    "LCSC": "C778137",
-    "MPN": "GT-TC066A-H0035-L1",
-    "Manufacturer": "G-Switch",
-    "Description": "key \"Sym\", matrix 4,5"
-   },
-   "pads": {
-    "1": "KC5",
-    "2": "K4_5"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "D55",
-   "value": "1N4148W4",
-   "footprint": "Diode_SMD:D_SOD-882",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "acb439d8-03c0-59fd-8b76-7ef5f9c78217",
-   "fields": {
-    "LCSC": "C42432416",
-    "MPN": "1N4148W4",
-    "Manufacturer": "BORN",
-    "Description": "key diode, DFN1006"
-   },
-   "pads": {
-    "2": "K4_5",
-    "1": "KR4"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "SW47",
-   "value": "Space",
-   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "9f4c7812-e1f4-5f18-8f1a-81e06b70d27a",
-   "fields": {
-    "LCSC": "C778137",
-    "MPN": "GT-TC066A-H0035-L1",
-    "Manufacturer": "G-Switch",
-    "Description": "key \"Space\", matrix 4,6"
-   },
-   "pads": {
-    "1": "KC6",
-    "2": "K4_6"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "SW48",
-   "value": "Space",
-   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "830b06ee-6fd0-5c1a-8d80-9d0de1d116dc",
-   "fields": {
-    "LCSC": "C778137",
-    "MPN": "GT-TC066A-H0035-L1",
-    "Manufacturer": "G-Switch",
-    "Description": "key \"Space\", matrix 4,6"
-   },
-   "pads": {
-    "1": "KC6",
-    "2": "K4_6"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "D56",
-   "value": "1N4148W4",
-   "footprint": "Diode_SMD:D_SOD-882",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "f9b72dc9-2cd6-5199-b414-b8671d9d553a",
-   "fields": {
-    "LCSC": "C42432416",
-    "MPN": "1N4148W4",
-    "Manufacturer": "BORN",
-    "Description": "key diode, DFN1006"
-   },
-   "pads": {
-    "2": "K4_6",
-    "1": "KR4"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "SW49",
-   "value": "Left",
-   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "50fe1b58-7265-50ce-be54-dacfed4f8d35",
-   "fields": {
-    "LCSC": "C778137",
-    "MPN": "GT-TC066A-H0035-L1",
-    "Manufacturer": "G-Switch",
-    "Description": "key \"Left\", matrix 4,7"
-   },
-   "pads": {
-    "1": "KC7",
-    "2": "K4_7"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "D57",
-   "value": "1N4148W4",
-   "footprint": "Diode_SMD:D_SOD-882",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "60b51741-fae3-5796-af46-34edbb7591d1",
-   "fields": {
-    "LCSC": "C42432416",
-    "MPN": "1N4148W4",
-    "Manufacturer": "BORN",
-    "Description": "key diode, DFN1006"
-   },
-   "pads": {
-    "2": "K4_7",
-    "1": "KR4"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "SW50",
-   "value": "Down",
-   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "70773472-f8d3-5246-a090-b1d5ad8857ca",
-   "fields": {
-    "LCSC": "C778137",
-    "MPN": "GT-TC066A-H0035-L1",
-    "Manufacturer": "G-Switch",
-    "Description": "key \"Down\", matrix 4,8"
-   },
-   "pads": {
-    "1": "KC8",
-    "2": "K4_8"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "D58",
-   "value": "1N4148W4",
-   "footprint": "Diode_SMD:D_SOD-882",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "93d87fd7-535a-5ee0-8781-d2429570916e",
-   "fields": {
-    "LCSC": "C42432416",
-    "MPN": "1N4148W4",
-    "Manufacturer": "BORN",
-    "Description": "key diode, DFN1006"
-   },
-   "pads": {
-    "2": "K4_8",
-    "1": "KR4"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "SW51",
-   "value": "Right",
-   "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "a1d6eafb-26cb-5f38-b48f-2957b6fb0c9f",
-   "fields": {
-    "LCSC": "C778137",
-    "MPN": "GT-TC066A-H0035-L1",
-    "Manufacturer": "G-Switch",
-    "Description": "key \"Right\", matrix 4,9"
-   },
-   "pads": {
-    "1": "KC9",
-    "2": "K4_9"
-   },
-   "in_bom": true,
-   "nc": {}
-  },
-  {
-   "ref": "D59",
-   "value": "1N4148W4",
-   "footprint": "Diode_SMD:D_SOD-882",
-   "dnp": false,
-   "sheet": "keyboard",
-   "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
-   "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "d2a6f5e6-955b-507a-8836-6cf897f206ec",
-   "fields": {
-    "LCSC": "C42432416",
-    "MPN": "1N4148W4",
-    "Manufacturer": "BORN",
-    "Description": "key diode, DFN1006"
-   },
-   "pads": {
-    "2": "K4_9",
-    "1": "KR4"
    },
    "in_bom": true,
    "nc": {}
@@ -7264,63 +6708,63 @@
     "B9": "KR1",
     "C9": "KR2",
     "A10": "KR3",
-    "C10": "KR4"
+    "C10": "BOOT_CFG8"
    },
    "in_bom": true,
    "nc": {
-    "N10": "unconnected-(U1-GPANAIO-PadN10)",
-    "E3": "unconnected-(U1-GPIO_EMC_00-PadE3)",
-    "F3": "unconnected-(U1-GPIO_EMC_01-PadF3)",
-    "F4": "unconnected-(U1-GPIO_EMC_02-PadF4)",
-    "G4": "unconnected-(U1-GPIO_EMC_03-PadG4)",
-    "F2": "unconnected-(U1-GPIO_EMC_04-PadF2)",
-    "G5": "unconnected-(U1-GPIO_EMC_05-PadG5)",
-    "H5": "unconnected-(U1-GPIO_EMC_06-PadH5)",
-    "H4": "unconnected-(U1-GPIO_EMC_07-PadH4)",
-    "H3": "unconnected-(U1-GPIO_EMC_08-PadH3)",
-    "C2": "unconnected-(U1-GPIO_EMC_09-PadC2)",
-    "G1": "unconnected-(U1-GPIO_EMC_10-PadG1)",
-    "G3": "unconnected-(U1-GPIO_EMC_11-PadG3)",
-    "H1": "unconnected-(U1-GPIO_EMC_12-PadH1)",
-    "G2": "unconnected-(U1-GPIO_EMC_23-PadG2)",
-    "C6": "unconnected-(U1-GPIO_EMC_30-PadC6)",
-    "C5": "unconnected-(U1-GPIO_EMC_31-PadC5)",
-    "D5": "unconnected-(U1-GPIO_EMC_32-PadD5)",
-    "C4": "unconnected-(U1-GPIO_EMC_33-PadC4)",
-    "D4": "unconnected-(U1-GPIO_EMC_34-PadD4)",
-    "E5": "unconnected-(U1-GPIO_EMC_35-PadE5)",
-    "C3": "unconnected-(U1-GPIO_EMC_36-PadC3)",
-    "E4": "unconnected-(U1-GPIO_EMC_37-PadE4)",
-    "D6": "unconnected-(U1-GPIO_EMC_38-PadD6)",
-    "C7": "unconnected-(U1-GPIO_EMC_41-PadC7)",
-    "H10": "unconnected-(U1-GPIO_AD_B0_01-PadH10)",
-    "F14": "unconnected-(U1-GPIO_AD_B0_09-PadF14)",
-    "G10": "unconnected-(U1-GPIO_AD_B0_11-PadG10)",
-    "H14": "unconnected-(U1-GPIO_AD_B0_14-PadH14)",
-    "L10": "unconnected-(U1-GPIO_AD_B0_15-PadL10)",
-    "H13": "unconnected-(U1-GPIO_AD_B1_08-PadH13)",
-    "C11": "unconnected-(U1-GPIO_B1_02-PadC11)",
-    "D11": "unconnected-(U1-GPIO_B1_03-PadD11)",
-    "E12": "unconnected-(U1-GPIO_B1_04-PadE12)",
-    "D12": "unconnected-(U1-GPIO_B1_05-PadD12)",
-    "C12": "unconnected-(U1-GPIO_B1_06-PadC12)",
-    "B12": "unconnected-(U1-GPIO_B1_07-PadB12)",
-    "D13": "unconnected-(U1-GPIO_B1_12-PadD13)",
-    "D14": "unconnected-(U1-GPIO_B1_13-PadD14)",
-    "C14": "unconnected-(U1-GPIO_B1_14-PadC14)",
-    "B14": "unconnected-(U1-GPIO_B1_15-PadB14)",
-    "L5": "unconnected-(U1-GPIO_SD_B1_00-PadL5)",
-    "M5": "unconnected-(U1-GPIO_SD_B1_01-PadM5)",
-    "M3": "unconnected-(U1-GPIO_SD_B1_02-PadM3)",
-    "M4": "unconnected-(U1-GPIO_SD_B1_03-PadM4)",
-    "P2": "unconnected-(U1-GPIO_SD_B1_04-PadP2)",
-    "N3": "unconnected-(U1-GPIO_SD_B1_05-PadN3)",
-    "P13": "unconnected-(U1-CCM_CLK1_N-PadP13)",
-    "N13": "unconnected-(U1-CCM_CLK1_P-PadN13)",
-    "N12": "unconnected-(U1-USB_OTG1_CHD_B-PadN12)",
-    "N7": "unconnected-(U1-USB_OTG2_DN-PadN7)",
-    "P7": "unconnected-(U1-USB_OTG2_DP-PadP7)",
-    "P6": "unconnected-(U1-USB_OTG2_VBUS-PadP6)"
+    "N10": "unconnected-(U1A-GPANAIO-PadN10)",
+    "E3": "unconnected-(U1B-GPIO_EMC_00-PadE3)",
+    "F3": "unconnected-(U1B-GPIO_EMC_01-PadF3)",
+    "F4": "unconnected-(U1B-GPIO_EMC_02-PadF4)",
+    "G4": "unconnected-(U1B-GPIO_EMC_03-PadG4)",
+    "F2": "unconnected-(U1B-GPIO_EMC_04-PadF2)",
+    "G5": "unconnected-(U1B-GPIO_EMC_05-PadG5)",
+    "H5": "unconnected-(U1B-GPIO_EMC_06-PadH5)",
+    "H4": "unconnected-(U1B-GPIO_EMC_07-PadH4)",
+    "H3": "unconnected-(U1B-GPIO_EMC_08-PadH3)",
+    "C2": "unconnected-(U1B-GPIO_EMC_09-PadC2)",
+    "G1": "unconnected-(U1B-GPIO_EMC_10-PadG1)",
+    "G3": "unconnected-(U1B-GPIO_EMC_11-PadG3)",
+    "H1": "unconnected-(U1B-GPIO_EMC_12-PadH1)",
+    "G2": "unconnected-(U1B-GPIO_EMC_23-PadG2)",
+    "C6": "unconnected-(U1B-GPIO_EMC_30-PadC6)",
+    "C5": "unconnected-(U1B-GPIO_EMC_31-PadC5)",
+    "D5": "unconnected-(U1B-GPIO_EMC_32-PadD5)",
+    "C4": "unconnected-(U1B-GPIO_EMC_33-PadC4)",
+    "D4": "unconnected-(U1B-GPIO_EMC_34-PadD4)",
+    "E5": "unconnected-(U1B-GPIO_EMC_35-PadE5)",
+    "C3": "unconnected-(U1B-GPIO_EMC_36-PadC3)",
+    "E4": "unconnected-(U1B-GPIO_EMC_37-PadE4)",
+    "D6": "unconnected-(U1B-GPIO_EMC_38-PadD6)",
+    "C7": "unconnected-(U1B-GPIO_EMC_41-PadC7)",
+    "H10": "unconnected-(U1C-GPIO_AD_B0_01-PadH10)",
+    "F14": "unconnected-(U1C-GPIO_AD_B0_09-PadF14)",
+    "G10": "unconnected-(U1C-GPIO_AD_B0_11-PadG10)",
+    "H14": "unconnected-(U1C-GPIO_AD_B0_14-PadH14)",
+    "L10": "unconnected-(U1C-GPIO_AD_B0_15-PadL10)",
+    "H13": "unconnected-(U1C-GPIO_AD_B1_08-PadH13)",
+    "C11": "unconnected-(U1D-GPIO_B1_02-PadC11)",
+    "D11": "unconnected-(U1D-GPIO_B1_03-PadD11)",
+    "E12": "unconnected-(U1D-GPIO_B1_04-PadE12)",
+    "D12": "unconnected-(U1D-GPIO_B1_05-PadD12)",
+    "C12": "unconnected-(U1D-GPIO_B1_06-PadC12)",
+    "B12": "unconnected-(U1D-GPIO_B1_07-PadB12)",
+    "D13": "unconnected-(U1D-GPIO_B1_12-PadD13)",
+    "D14": "unconnected-(U1D-GPIO_B1_13-PadD14)",
+    "C14": "unconnected-(U1D-GPIO_B1_14-PadC14)",
+    "B14": "unconnected-(U1D-GPIO_B1_15-PadB14)",
+    "L5": "unconnected-(U1E-GPIO_SD_B1_00-PadL5)",
+    "M5": "unconnected-(U1E-GPIO_SD_B1_01-PadM5)",
+    "M3": "unconnected-(U1E-GPIO_SD_B1_02-PadM3)",
+    "M4": "unconnected-(U1E-GPIO_SD_B1_03-PadM4)",
+    "P2": "unconnected-(U1E-GPIO_SD_B1_04-PadP2)",
+    "N3": "unconnected-(U1E-GPIO_SD_B1_05-PadN3)",
+    "P13": "unconnected-(U1E-CCM_CLK1_N-PadP13)",
+    "N13": "unconnected-(U1E-CCM_CLK1_P-PadN13)",
+    "N12": "unconnected-(U1E-USB_OTG1_CHD_B-PadN12)",
+    "N7": "unconnected-(U1E-USB_OTG2_DN-PadN7)",
+    "P7": "unconnected-(U1E-USB_OTG2_DP-PadP7)",
+    "P6": "unconnected-(U1E-USB_OTG2_VBUS-PadP6)"
    }
   }
  ]
