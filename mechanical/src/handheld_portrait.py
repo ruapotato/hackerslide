@@ -1,10 +1,9 @@
-"""Hamnix handheld, PORTRAIT CONCEPT: body model (CadQuery), collision check, thickness stack, scene files.
+"""Hamnix handheld, PORTRAIT layout (David's choice): body model (CadQuery), collision check, thickness stack, scene files.
 
   VENV/bin/python handheld_portrait.py [--out DIR]       (default mechanical/handheld_portrait/)
 
-For David to compare with the landscape design (docs/handheld/portrait-concept.md).  Dimensions from
-hardware/scripts/handheld_portrait_layout.py.  THERE IS NO BOARD LAYOUT FOR THIS VERSION: the parts under the board are
-blocks of the right size in plausible places, to show that they fit (heights from data sheets).  A concept of an unbuilt design.
+Dimensions from hardware/scripts/handheld_portrait_layout.py; the parts on the board from hardware/handheld/placement.json
+(written by handheld_pcb.py), as boxes of their body outline and data-sheet height.  A model of an unbuilt design.
 """
 import argparse
 import json
@@ -21,36 +20,46 @@ import handheld_portrait_layout as L  # noqa: E402
 from handheld import box, cyl_x, cyl_z, collisions  # noqa: E402
 
 W, H, R, WALL = L.BODY_W, L.BODY_H, L.CORNER_R, L.WALL
-USB_X, JACK_Y = W / 2, 7.0
-# blocks under the board (x0, y0, x1, y1, height): concept placement, heights from the data sheets in the BOM
-UNDER = {'RT1062': (17.0, 41.0, 29.0, 53.0, 1.52), 'PSRAM1': (8.0, 48.0, 11.0, 50.0, 0.55), 'PSRAM2': (8.0, 44.0, 11.0, 46.0, 0.55),
-         'NOR': (4.0, 38.5, 9.0, 44.5, 0.8), 'charger+3V3+gauge': (33.0, 46.0, 43.0, 54.0, 1.45), 'panel FPC connector': (20.0, 54.0, 43.0, 57.2, 1.0),
-         'ESP32-C6 module': (44.7, 16.0, 61.3, 29.2, 2.4), 'microSD': (1.7, 17.0, 13.6, 28.5, 1.42), 'USB-C': (USB_X - 4.47, 1.4, USB_X + 4.47, 7.55, 1.76),
-         'jack': (2.4, JACK_Y - 3.0, 14.6, JACK_Y + 3.0, 2.15), 'audio': (17.0, 18.0, 24.0, 24.0, 0.9), 'backlight': (33.0, 39.0, 40.0, 44.0, 2.0),
-         'cell plug (low, 1.2 mm type)': (46.0, 52.0, 52.0, 56.0, 1.2), 'power key': (W - WALL - 3.6, 44.0, W - WALL - 0.3, 47.5, 1.35)}
+USB_X, JACK_Y = L.USB_X, L.JACK_Y
+PLACEMENT = json.load(open(os.path.join(ROOT, 'hardware', 'handheld', 'placement.json')))
+PART = {p['ref']: p for p in PLACEMENT}
+UP = {'J5': 1.15, 'J1': 0.30}        # sunk parts on the bottom that also stand above the top face (data sheets)
+
+
+def cxy(ref):
+    p = PART[ref]
+    return (p['x0'] + p['x1']) / 2, (p['y0'] + p['y1']) / 2
 
 
 def board():
-    b = L.BOARD
-    s = box(b['x0'], b['y0'], L.Z_PCB, b['x1'], b['y1'], L.Z_PCB_TOP, R - WALL - 0.2)
-    s = s.cut(box(USB_X - 4.6, 0, L.Z_PCB - 1, USB_X + 4.6, b['y0'] + 5.9, L.Z_PCB_TOP + 1))
-    s = s.cut(box(0, JACK_Y - 3.8, L.Z_PCB - 1, b['x0'] + 13.4, JACK_Y + 3.8, L.Z_PCB_TOP + 1))
-    return s
+    pts = L.board_outline()
+    return cq.Workplane('XY').polyline(pts).close().extrude(L.PCB_T).translate((0, 0, L.Z_PCB))
 
 
-def parts_bottom():
+def parts_on_board(side):
     out = None
-    for n, (x0, y0, x1, y1, h) in UNDER.items():
-        z1 = L.Z_PCB_TOP + 1.15 if n == 'jack' else L.Z_PCB_TOP + 0.3 if n == 'USB-C' else L.Z_PCB - 0.01
-        b = box(x0, y0, L.Z_PCB - h, x1, y1, z1)
+    for p in PLACEMENT:
+        if p['side'] != side or p['ref'].startswith(('TP', 'SW')) or p['value'] in ('SWD', 'SPEAKER'):
+            continue
+        x0, y0, x1, y1 = p['x0'], p['y0'], p['x1'], p['y1']
+        if side == 'B':
+            z0, z1 = L.Z_PCB - p['h'], L.Z_PCB - 0.01
+            if p['ref'] == 'J5':
+                x0, y0, x1, y1, z1 = L.JACK_X + 0.05, JACK_Y - 3.0, L.JACK_X + 12.2, JACK_Y + 3.0, L.Z_PCB_TOP + UP['J5']
+            if p['ref'] == 'J1':
+                x0, y0, x1, y1, z1 = USB_X - 4.47, 1.4, USB_X + 4.47, 1.7 + 5.85, L.Z_PCB_TOP + UP['J1']
+        else:
+            z0, z1 = L.Z_PCB_TOP + 0.01, L.Z_PCB_TOP + p['h']
+        b = box(x0, y0, z0, x1, y1, z1)
         out = b if out is None else out.union(b)
     return out
 
 
 def switches():
     out = None
-    for k in L.keys():
-        for (x, y) in k['switches']:
+    for p in PLACEMENT:
+        if p['side'] == 'F' and p['ref'].startswith('SW'):
+            x, y = cxy(p['ref'])
             b = box(x - 1.85, y - 1.85, L.Z_PCB_TOP, x + 1.85, y + 1.85, L.Z_PCB_TOP + L.SWITCH_H)
             out = b if out is None else out.union(b)
     return out
@@ -90,8 +99,12 @@ def back_shell():
     s = s.cut(box(WALL, WALL, L.BACK, W - WALL, H - WALL, L.Z_DECK + 1, R - WALL))
     s = s.cut(box(USB_X - 4.9, -1, L.Z_PCB - 1.76 - 0.4, USB_X + 4.9, WALL + 1, L.Z_PCB_TOP + 0.3 + 0.4, 1.3))
     s = s.cut(cyl_x(-1, WALL + 1, JACK_Y, L.Z_PCB - 0.1, 5.2))
-    s = s.cut(box(-1, 16.5, L.Z_PCB - 1.62, WALL + 1, 29.0, L.Z_PCB + 0.1, 0.4))           # microSD slot
-    s = s.cut(box(W - WALL - 1, 43.75, L.Z_PCB - 1.6, W + 1, 47.75, L.Z_PCB - 0.1, 0.5))    # power key
+    sx, sy = cxy('J7')
+    s = s.cut(box(-1, sy - 6.2, L.Z_PCB - 1.62, WALL + 1, sy + 6.2, L.Z_PCB + 0.1, 0.4))     # microSD slot
+    px, py = cxy('SW60')
+    s = s.cut(box(W - WALL - 1, py - 2.0, L.Z_PCB - 1.6, W + 1, py + 2.0, L.Z_PCB - 0.1, 0.5))   # power key
+    for ref in ('SW61', 'SW62'):                                                              # RESET, RECOVERY pin holes
+        s = s.cut(cyl_z(*cxy(ref), -1, L.BACK + 0.1, 1.0))
     return s
 
 
@@ -103,20 +116,22 @@ def front_plate():
     for i in range(5):                                       # speaker grille over the speaker
         x = L.SPK_X0 + 2.0 + i * 2.4
         s = s.cut(box(x, L.SPK_Y0 + 2.5, L.Z_DECK - 1, x + 1.0, L.SPK_Y0 + L.SPEAKER['h'] - 2.5, L.Z_TOP + 1, 0.45))
-    s = s.cut(cyl_z(20.0, 5.0, L.Z_DECK - 1, L.Z_TOP + 1, 0.8))       # microphone
-    for x in (24.0, 26.5):
-        s = s.cut(cyl_z(x, 11.0, L.Z_DECK - 1, L.Z_TOP + 1, 1.2))      # status and charge LEDs
+    s = s.cut(cyl_z(*cxy('MK1'), L.Z_DECK - 1, L.Z_TOP + 1, 0.8))      # microphone
+    for ref in ('D2', 'D3'):
+        s = s.cut(cyl_z(*cxy(ref), L.Z_DECK - 1, L.Z_TOP + 1, 1.2))     # status and charge LEDs
     return s
 
 
 def build():
     spk = box(L.SPK_X0, L.SPK_Y0, L.Z_PCB_TOP + 0.01, L.SPK_X0 + L.SPEAKER['w'], L.SPK_Y0 + L.SPEAKER['h'], L.Z_PCB_TOP + 0.01 + L.SPEAKER['t'], 1.0)
-    return dict(back_shell=back_shell(), front_plate=front_plate(), board=board(), parts_bottom=parts_bottom(), switches=switches(),
+    py = cxy('SW60')[1]
+    return dict(back_shell=back_shell(), front_plate=front_plate(), board=board(), parts_bottom=parts_on_board('B'),
+                parts_top=parts_on_board('F'), switches=switches(),
                 membrane=sheet(), keycaps=keycaps(), speaker=spk,
                 cell=box(L.CELL_X0, L.CELL_Y0, L.Z_CELL, L.CELL_X0 + L.CELL['w'], L.CELL_Y1, L.Z_CELL + L.CELL_T, 1.5),
                 panel=box(L.PANEL_X0, L.PANEL_Y0, L.Z_PANEL, L.PANEL_X0 + L.PANEL['w'], L.PANEL_Y1, L.Z_TOP - 0.7, 0.3),
                 lens=box(L.PANEL_X0, L.PANEL_Y0, L.Z_TOP - 0.7, L.PANEL_X0 + L.PANEL['w'], L.PANEL_Y1, L.Z_TOP, 0.6),
-                power_button=box(W - WALL - 0.25, 44.0, L.Z_PCB - 1.5, W + 0.3, 47.5, L.Z_PCB - 0.2, 0.4))
+                power_button=box(W - WALL - 0.25, py - 1.8, L.Z_PCB - 1.5, W + 0.3, py + 1.8, L.Z_PCB - 0.2, 0.4))
 
 
 def main():

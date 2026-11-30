@@ -97,7 +97,7 @@ else:
         'J1': (HL.USB_X, 1.7 + 6.43, 180, 'B'),         # USB-C off centre at the bottom edge
         'J5': (HL.JACK_X, HL.JACK_Y, 270, 'B'),         # jack in a notch at the left edge
         'J7': (8.0, 22.0, 90, 'B'),                     # microSD at the left edge, beside the keys
-        'U16': (54.6, 13.0, 0, 'B'),                    # ESP32-C6: antenna at the bottom edge, bottom-right corner
+        'U16': (52.8, 13.6, 0, 'B'),                    # ESP32-C6: antenna at the bottom edge, bottom-right corner
         'J4': (41.0, 54.1, 0, 'B'),                     # panel FPC at the top edge (the tail wraps round it: provisional)
         'J2': (56.5, 54.0, 0, 'B'),                     # cell plug at the top edge, under the cell's lower end
         'J6': (31.0, 13.7, 0, 'F'),                     # speaker wire pads, top side, just above the speaker
@@ -123,12 +123,12 @@ else:
                'U5': (35.0, 45.5), 'U12': (37.2, 51.4), 'U13': (17.6, 14.8), 'U14': (19.6, 19.6), 'U15': (25.0, 19.6),
                'U16': (44.0, 14.0), 'U17': (45.0, 21.0), 'U19': (19.6, 27.6), 'J7': (16.0, 24.0), 'J4': (41.0, 51.0),
                'J5': (16.0, 10.0), 'D2': (29.8, 12.5), 'MK1': (31.5, 6.5)}
-    HEIGHT = {'U1': 1.52, 'U2': 0.8, 'U3': 0.55, 'U4': 0.55, 'J1': 1.76, 'J5': 2.15, 'J7': 1.42, 'U16': 2.4, 'J4': 1.0, 'J2': 1.4,
+    HEIGHT = {'U1': 1.52, 'U2': 0.8, 'U3': 0.55, 'U4': 0.55, 'J1': 1.76, 'J5': 2.15, 'J7': 1.42, 'U16': 2.4, 'J4': 1.0, 'J2': 2.2,
               'SW60': 1.35, 'L1': 1.2, 'L2': 1.2, 'L3': 1.5, 'Y1': 0.8, 'Y2': 0.9, 'U8': 1.0, 'U10': 1.0, 'U11': 1.45, 'U15': 1.45,
               'U5': 1.45, 'U17': 1.45, 'U19': 1.45, 'U12': 1.1, 'U13': 0.8, 'U14': 0.9, 'MK1': 0.98, 'D4': 1.1, 'D5': 1.1}
     # the radio's antenna: no copper on any layer under it (instead of the footprint's 43 x 20 mm area, most of which
     # would cover the keys); the module's PCB antenna ends at the board edge
-    ESP_KEEPOUT = (PLACE['U16'][0] - 7.0, 1.4, 61.6, PLACE['U16'][1] - 5.0)
+    ESP_KEEPOUT = (PLACE['U16'][0] - 7.0, 1.4, 61.6, PLACE['U16'][1] - 5.6)
 # VDD_SOC (core) capacitors in a column just left of the BGA, from L1 down: the In2 VDD_SOC island reaches them
 VDD_SOC_CAPS = ['C305', 'C306', 'C307', 'C308', 'C309', 'C310', 'C311', 'C312']
 for _i, _r in enumerate(VDD_SOC_CAPS):
@@ -319,7 +319,7 @@ def plane_vias(B, nets=('GND', '+3V3', 'VDD_SOC')):
                         if not (box[2] <= o[0] or box[0] >= o[2] or box[3] <= o[1] or box[1] >= o[3]):
                             hit = True
                             break
-                    if hit or not path_clear(B, (x, y), (vx, vy), net, side) or forbidden(vx, vy):
+                    if hit or not path_clear(B, (x, y), (vx, vy), net, side) or forbidden(vx, vy) or forbidden((x + vx) / 2, (y + vy) / 2):
                         continue
                     B.track(net, [(x, y), (vx, vy)], 0.2, layer)
                     B.via(net, vx, vy, VIA_D, VIA_DRILL)
