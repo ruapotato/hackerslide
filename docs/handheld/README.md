@@ -6,6 +6,8 @@ A BlackBerry-style pocket computer to run [Hamnix Micro](../decisions/0010-hamni
 16 MB of PSRAM and 16 MB of NOR flash. Decisions: [0010](../decisions/0010-hamnix-handheld.md); phase 1:
 [parts survey](parts-survey.md), [feasibility](feasibility.md).
 
+**A portrait alternative** (screen upright, 37-key BlackBerry-style keyboard, 63 x 127 x 10.1 mm) is drawn as a body and render concept for David to choose between: [portrait-concept.md](portrait-concept.md).
+
 **Status: a design, not built (rev 0.1 draft).** Every picture below is a render of an unbuilt design; the screen
 content is composited. See [Status](#status) for what is finished and what is open.
 
