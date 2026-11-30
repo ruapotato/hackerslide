@@ -102,7 +102,7 @@ def keys():
             y = KEY_Y1 - (r + 0.5) * PITCH_Y
             sw = [(x, y)] if w == 1 else [(x - (w / 2 - 1) * PITCH_X, y), (x + (w / 2 - 1) * PITCH_X, y)]
             out.append(dict(name=name, row=r, col=c, x=x, y=y, w=w, switches=sw, sym=ALT.get(name, ''),
-                            mrow=r, mcol=len([k for k in out if k['row'] == r])))
+                            mrow=r, mcol=c))     # matrix column = the physical column the key starts in
             c += w
     assert len({(k['mrow'], k['mcol']) for k in out}) == len(out)
     return out

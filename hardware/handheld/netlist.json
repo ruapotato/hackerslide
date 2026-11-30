@@ -6277,24 +6277,24 @@
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"Esc\", matrix 3,4"
+    "Description": "key \"Esc\", matrix 3,7"
    },
    "pads": {
-    "1": "KC4",
-    "2": "K3_4"
+    "1": "KC7",
+    "2": "K3_7"
    },
    "in_bom": true,
    "nc": {}
   },
   {
-   "ref": "D44",
+   "ref": "D47",
    "value": "1N4148W4",
    "footprint": "Diode_SMD:D_SOD-882",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "239d374e-7d30-5830-8cc5-5a6dcf8abc6b",
+   "sym_uuid": "319b95c8-fc29-5755-b807-c1a723c78c29",
    "fields": {
     "LCSC": "C42432416",
     "MPN": "1N4148W4",
@@ -6302,7 +6302,7 @@
     "Description": "key diode, DFN1006"
    },
    "pads": {
-    "2": "K3_4",
+    "2": "K3_7",
     "1": "KR3"
    },
    "in_bom": true,
@@ -6321,24 +6321,24 @@
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"Tab\", matrix 3,5"
+    "Description": "key \"Tab\", matrix 3,8"
    },
    "pads": {
-    "1": "KC5",
-    "2": "K3_5"
+    "1": "KC8",
+    "2": "K3_8"
    },
    "in_bom": true,
    "nc": {}
   },
   {
-   "ref": "D45",
+   "ref": "D48",
    "value": "1N4148W4",
    "footprint": "Diode_SMD:D_SOD-882",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "ea1c31a9-d9fd-5cb7-bf16-1f4fb655f650",
+   "sym_uuid": "ac72fb5e-f3e3-5e06-bea3-788af929e834",
    "fields": {
     "LCSC": "C42432416",
     "MPN": "1N4148W4",
@@ -6346,7 +6346,7 @@
     "Description": "key diode, DFN1006"
    },
    "pads": {
-    "2": "K3_5",
+    "2": "K3_8",
     "1": "KR3"
    },
    "in_bom": true,
@@ -6365,24 +6365,24 @@
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \".\", matrix 3,6"
+    "Description": "key \".\", matrix 3,9"
    },
    "pads": {
-    "1": "KC6",
-    "2": "K3_6"
+    "1": "KC9",
+    "2": "K3_9"
    },
    "in_bom": true,
    "nc": {}
   },
   {
-   "ref": "D46",
+   "ref": "D49",
    "value": "1N4148W4",
    "footprint": "Diode_SMD:D_SOD-882",
    "dnp": false,
    "sheet": "keyboard",
    "sheet_uuid": "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
    "sheetfile": "keyboard.kicad_sch",
-   "sym_uuid": "8eeee9ed-0b0d-58a2-a8e8-5bee8509cc0f",
+   "sym_uuid": "9601b0d4-c56d-5e0b-97f8-824db6d58809",
    "fields": {
     "LCSC": "C42432416",
     "MPN": "1N4148W4",
@@ -6390,7 +6390,7 @@
     "Description": "key diode, DFN1006"
    },
    "pads": {
-    "2": "K3_6",
+    "2": "K3_9",
     "1": "KR3"
    },
    "in_bom": true,

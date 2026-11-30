@@ -284,6 +284,8 @@ def usb_pair(B):
 def plane_vias(B, nets=('GND', '+3V3', 'VDD_SOC')):
     """A via beside every SMD pad of a plane net (GND to In1, +3V3 to In2), at the first of 16 spots that is clear of
     everything placed so far on either side, joined to the pad by a short track.  Leaves the router only the signals."""
+    global _PADS
+    _PADS = None                     # every part is placed now: read the pads again
     n, miss = 0, []
     for ref, fp in B.fps.items():
         if ref == 'U1':
@@ -406,9 +408,47 @@ def antenna_keepout(B):
     B.b.Add(z)
 
 
+def key_matrix(B, sw_xy):
+    """Scripted part of the key matrix (portrait).  Each physical key column KCn is one vertical F.Cu track 2.45 mm left of
+    its switches' centres, every switch's land 1 joined to it; the column ends above the key field, where the router takes
+    it on to the RT1062.  Each switch's land 2 (its node) drops through a via just inside the switch, where its diode (on
+    the bottom side) is packed.  Rows (4 nets on the bottom side) and the diodes' links are left to the router.  Returns
+    {node net: via position}."""
+    W = 0.15
+    cols = {}
+    nodes = {}
+    for ref, (x, y) in sw_xy.items():
+        p1 = B.pad_xy(ref, '1')
+        p2 = B.pad_xy(ref, '2')
+        kc = [p.GetNetname() for p in B.fps[ref].Pads() if p.GetNumber() == '1'][0]
+        node = [p.GetNetname() for p in B.fps[ref].Pads() if p.GetNumber() == '2'][0]
+        X, Y = P(x, y)
+        cols.setdefault(kc, []).append((X, Y, p1))
+        for v in ((p2[0], Y + 0.45), (p2[0], Y - 0.25), (X + 0.5, Y + 0.45), (p2[0] + 0.9, Y + 0.45), (X, Y + 0.45)):
+            if path_clear(B, p2, v, node, 'F') and not forbidden(*v):
+                B.track(node, [p2, (v[0], p2[1]), v] if v[0] != p2[0] else [p2, v], W, pcbnew.F_Cu)
+                B.via(node, *v, VIA_D, VIA_DRILL)
+                nodes.setdefault(node, v)
+                break
+        else:
+            nodes.setdefault(node, (X, Y))         # no room under this key: the router brings the node down
+    top = P(0, HL.KEY_Y1 + 1.3)[1]
+    for kc, sws in cols.items():
+        # the line of the column whose first (top-row) switch decides x; switches of other columns on the same net
+        # (the second Space switch) are joined along the gap above their row
+        sws.sort(key=lambda t: t[1])
+        X0 = sws[0][0] - 2.45
+        low = max(t[1] for t in sws if abs(t[0] - sws[0][0]) < 0.5)
+        B.track(kc, [(X0, top), (X0, low - 1.375)], W, pcbnew.F_Cu)
+        for (X, Y, p1) in sws:
+            if abs(X - sws[0][0]) < 0.5:            # the second Space switch (another column) is left to the router
+                B.track(kc, [p1, (X0, p1[1])], W, pcbnew.F_Cu)
+    return nodes
+
+
 def build(bdir, do_route=False):
     B = Board(os.path.join(bdir, 'netlist.json'), layers=4, thickness=HL.PCB_T)
-    B.margin = 0.1
+    B.margin = 0.25                     # room between packed parts for the router's tracks
     pts = outline(B)
     # ---- top side: key switches
     L = HL
@@ -429,6 +469,13 @@ def build(bdir, do_route=False):
     # ---- BGA fan-out before the passives, so they keep clear of its vias
     stubs, nvia, failed = bga_fanout(B)
     usb_pair(B)
+    node_via = key_matrix(B, sw_xy) if VARIANT == 'portrait' else {}
+    # key diodes first, each as close as the parts under the keys allow to its key's node via
+    comp0 = B.comp
+    for ref in [r for r in B.unplaced() if r.startswith('D') and comp0[r]['value'] == '1N4148W4']:
+        node = [v for v in comp0[ref]['pads'].values() if v.startswith('K') and '_' in v][0]
+        if node in node_via:
+            B.pack([ref], *node_via[node], side='B', rot=90)
     # ---- passives: each packed near the part it serves (the first explicit part it shares a non-power net with,
     # else the part whose power net it decouples), keyboard diodes near their switch
     comp = B.comp
@@ -463,7 +510,14 @@ def build(bdir, do_route=False):
     for ref in tps:
         net = list(comp[ref]['pads'].values())[0]
         a = next((a for a in ANCHORS if net in nets_of[a]), 'U1')
-        B.pack([ref], *P(*ANCHORS[a]), side='B')
+        if VARIANT == 'portrait':
+            # test pads on the top side under the panel (free there; reached with the panel lifted)
+            x0, y1 = P(HL.BOARD['x0'] + 1.0, HL.KEY_Y1 + 2.2)
+            x1, y0 = P(HL.BOARD['x1'] - 1.0, HL.BOARD['y1'] - 1.0)
+            ax, ay = ANCHORS[a]
+            B.pack([ref], *P(ax, max(ay, HL.KEY_Y1 + 3.0)), side='F', region=(x0, y0, x1, y1))
+        else:
+            B.pack([ref], *P(*ANCHORS[a]), side='B')
     nv, miss = plane_vias(B)
     print(f'plane vias: {nv}; pads left to the router: {len(miss)}')
     # ---- planes
@@ -530,7 +584,9 @@ def route(bdir, passes=None):
     import subprocess
     board = os.path.join(os.path.abspath(bdir), 'handheld.kicad_pcb')
     gr = os.path.join(HERE, 'gridroute.sh')
-    common = ['--layers', 'F.Cu,B.Cu', '--via', str(VIA_D), '--drill', str(VIA_DRILL), '--edge', '0.3']
+    # In2 (the 3.3 V plane) is also a routing layer: the plane keeps its connection through the stitching vias, and
+    # the BGA's inner balls need a third layer to get out
+    common = ['--layers', os.environ.get('HH_ROUTE_LAYERS', 'F.Cu,In2.Cu,B.Cu'), '--via', str(VIA_D), '--drill', str(VIA_DRILL), '--edge', '0.3']
     first = ','.join(['FLASH_SCK', 'FLASH_CS', 'FLASH_D0', 'FLASH_D1', 'FLASH_D2', 'FLASH_D3', 'PSRAM_SCK', 'PSRAM_CS0', 'PSRAM_CS1',
                       'PSRAM_D0', 'PSRAM_D1', 'PSRAM_D2', 'PSRAM_D3', 'XTAL24_I', 'XTAL24_O', 'XTAL32_I', 'XTAL32_O', 'USB_DP', 'USB_DM'])
     for extra in passes or (['--width', '0.12', '--clearance', '0.15', '--power-width', '0.3', '--first', first],
