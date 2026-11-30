@@ -76,7 +76,7 @@ Full-size stills (1920 x 1080) are kept outside the repository in `~/Videos/hack
 |---|---|
 | Schematic (`hardware/handheld/*.kicad_sch`, generated) | Every net drawn; ERC clean (0 violations) |
 | Pin table ([pins.md](pins.md)) | Every pad function checked against `hardware/handheld/data/pinmux.csv` (NXP SDK header cross-checked with the reference manual's IOMUXC registers: all 124 pads agree) |
-| Board (`hardware/handheld/handheld.kicad_pcb`) | Outline from the body, placement, BGA fan-out, power/ground stitching, hand-laid USB pair. Routing by the repo's grid router is in progress; the committed board is unrouted apart from the scripted nets |
+| Board (`hardware/handheld/handheld.kicad_pcb`) | Outline from the body, placement, BGA fan-out, power/ground stitching, hand-laid USB pair. **Routing paused (David is choosing between this landscape layout and a portrait concept):** the grid router's first pass and one repair round are in; 164 of 479 connections made, **315 still open**, DRC 0 errors. Hand-laid: USB pair, BGA fan-out, plane stitching. FlexSPI and crystal nets are router-made and not yet matched (`handheld_lengths.py`: NOR spread 39 mm, PSRAM 44 mm): they need hand routing in the next pass. Schematic parity reports 53 name-only conflicts on unused BGA pads (kigen names unconnected pins without the unit letter); fixed when the board is regenerated |
 | Body (`mechanical/src/handheld.py`) | Shells, key sheet and caps, panel, cell, speaker, board with its parts; collision check clean (78 pairs). [Stack](stack.md): **10.10 mm** |
 | Renders | Six stills, above |
 | BOM ([bom/handheld](../../bom/handheld/README.md)) | From the schematic, stock read 2026-11-29: all parts in stock |
