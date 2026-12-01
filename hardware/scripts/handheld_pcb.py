@@ -24,7 +24,7 @@ VARIANT = os.environ.get('HH_VARIANT', 'portrait')       # the layout the build 
 HL = HL_PORTRAIT if VARIANT == 'portrait' else HL_LANDSCAPE
 MM = pcbnew.ToMM            # internal units -> mm (pcbgen's MM goes the other way)
 HERE = os.path.dirname(os.path.abspath(__file__))
-VIA_D, VIA_DRILL = 0.45, 0.25
+VIA_D, VIA_DRILL = (0.45, 0.25) if os.environ.get('HH_VARIANT', 'portrait') == 'landscape' else (0.40, 0.20)
 RULES = {'min_clearance': 0.1, 'min_track_width': 0.1, 'min_via_diameter': VIA_D, 'min_through_hole_diameter': VIA_DRILL,
          'min_copper_edge_clearance': 0.25, 'min_hole_clearance': 0.2, 'min_hole_to_hole': 0.25, 'min_via_annular_width': 0.1}
 CLASSES = [{'name': 'Default', 'clearance': 0.1, 'track_width': 0.1, 'via_diameter': VIA_D, 'via_drill': VIA_DRILL},
@@ -114,13 +114,13 @@ else:
         'U7': (HL.USB_X, 11.6, 0, 'B'), 'D4': (28.0, 12.6, 90, 'B'),
         'U5': (44.6, 47.0, 0, 'B'),
         'U12': (44.5, 51.0, 0, 'B'), 'L3': (48.5, 47.6, 0, 'B'), 'D5': (48.6, 51.3, 0, 'B'),
-        'U13': (17.6, 14.8, 0, 'B'), 'U14': (19.6, 19.6, 0, 'B'), 'U15': (25.0, 19.6, 90, 'B'),
+        'U13': (30.5, 20.5, 0, 'B'), 'U14': (30.5, 27.0, 0, 'B'), 'U15': (36.0, 27.0, 90, 'B'),   # audio: centre, under the keys
         'U17': (45.0, 21.0, 90, 'B'),
         'U19': (20.2, 27.6, 90, 'B'), 'U20': (16.6, 24.0, 90, 'B'), 'U21': (16.6, 27.6, 90, 'B'),
     }
     ANCHORS = {'U1': BGA, 'U2': (24.0, 54.7), 'U3': (19.2, 44.0), 'U4': (19.2, 39.2), 'Y1': (40.8, 50.9), 'Y2': (40.0, 46.8),
                'J1': (HL.USB_X, 12.0), 'U8': (53.0, 41.0), 'U10': (47.0, 41.0), 'U11': (57.5, 40.5), 'U9': (53.0, 45.0),
-               'U5': (44.6, 47.0), 'U12': (44.5, 51.0), 'U13': (17.6, 14.8), 'U14': (19.6, 19.6), 'U15': (25.0, 19.6),
+               'U5': (44.6, 47.0), 'U12': (44.5, 51.0), 'U13': (30.5, 20.5), 'U14': (30.5, 27.0), 'U15': (36.0, 27.0),
                'U16': (44.0, 14.0), 'U17': (45.0, 21.0), 'U19': (20.2, 27.6), 'J7': (16.0, 24.0), 'J4': (41.5, 51.0),
                'J5': (16.0, 10.0), 'D2': (29.8, 12.5), 'MK1': (31.5, 6.5)}
     HEIGHT = {'U1': 1.52, 'U2': 0.8, 'U3': 0.55, 'U4': 0.55, 'J1': 1.76, 'J5': 2.15, 'J7': 1.42, 'U16': 2.4, 'J4': 1.0, 'J2': 2.2,
