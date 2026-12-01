@@ -134,7 +134,8 @@ class Maps:
                     self.stamp(self.occ[l], m, -1)
                     if m is not None:
                         self.keep[l][m[0]:m[1], m[2]:m[3]] |= m[4]
-            self.stamp(self.vocc, self.mask_poly(k['poly'], self.via_d / 2), -1)
+            if k.get('novia', True):                 # a no-tracks-only area (e.g. a plane kept whole) lets vias through
+                self.stamp(self.vocc, self.mask_poly(k['poly'], self.via_d / 2), -1)
         # outside the board, and the edge margin
         inside = Image.new('1', (self.W, self.H), 0)
         dr = ImageDraw.Draw(inside)

@@ -91,38 +91,38 @@ if VARIANT == 'landscape':
         'U5': 1.45, 'U17': 1.45, 'U19': 1.45, 'U12': 1.1, 'U13': 0.8, 'U14': 0.9, 'MK1': 0.98, 'D4': 1.1, 'D5': 1.1}
     ESP_KEEPOUT = None                          # the footprint's own keep-out (21.6 mm each side) applies
 else:
-    BGA = (31.0, 45.0)                              # room to escape on all four sides
+    BGA = (31.0, 47.5)                              # room to escape on all four sides
     PLACE = {
         'U1': (*BGA, 0, 'B'),
         'J1': (HL.USB_X, 1.7 + 6.43, 180, 'B'),         # USB-C at the bottom edge, on key column 3
         'J5': (HL.JACK_X, HL.JACK_Y, 270, 'B'),         # jack in a notch at the left edge
         'J7': (8.0, 22.0, 90, 'B'),                     # microSD at the left edge, beside the keys
         'U16': (52.8, 13.6, 0, 'B'),                    # ESP32-C6: antenna at the bottom edge, bottom-right corner
-        'J4': (41.5, 54.3, 0, 'B'),                     # panel FPC at the top edge (the tail wraps round it: provisional)
-        'J2': (57.6, 54.3, 0, 'B'),                     # cell plug at the top edge, under the cell's lower end
+        'J4': (41.5, HL.BOARD['y1'] - 3.2, 0, 'B'),                     # panel FPC at the top edge (the tail wraps round it: provisional)
+        'J2': (57.6, HL.BOARD['y1'] - 3.2, 0, 'B'),                     # cell plug at the top edge, under the cell's lower end
         'J6': (31.0, 13.7, 0, 'F'),                     # speaker wire pads, top side, just above the speaker
-        'SW60': (59.0, 45.5, 270, 'B'),                 # power key on the right edge
-        'SW61': (48.0, 41.5, 0, 'B'), 'SW62': (53.5, 41.5, 0, 'B'),
+        'SW60': (59.0, 40.5, 270, 'B'),                 # power key on the right edge
+        'SW61': (6.5, 50.0, 0, 'B'), 'SW62': (6.5, 56.0, 0, 'B'),
         'J3': (5.0, 39.6, 90, 'B'),                     # Tag-Connect, below the panel's lower end
         'MK1': (31.5, 3.8, 0, 'B'),
         'D2': (28.2, 10.8, 0, 'F'), 'D3': (31.4, 10.8, 0, 'F'),
-        'U2': (24.0, 54.7, 0, 'B'), 'U3': (19.2, 44.0, 90, 'B'), 'U4': (19.2, 39.2, 90, 'B'),
-        'Y1': (40.8, 50.9, 90, 'B'), 'Y2': (40.0, 46.8, 90, 'B'),
+        'U2': (24.0, 61.2, 0, 'B'), 'U3': (19.2, 48.5, 90, 'B'), 'U4': (19.2, 43.7, 90, 'B'),
+        'Y1': (41.6, 53.6, 90, 'B'), 'Y2': (41.0, 49.3, 90, 'B'),
         'L1': (BGA[0] - 9.0, BGA[1] + 4.6, 270, 'B'),
         # power section under the right-hand keys (beside the radio), clear of the BGA's escape area
-        'U8': (53.5, 25.0, 0, 'B'), 'U10': (47.0, 25.0, 0, 'B'), 'L2': (47.0, 28.4, 0, 'B'),
-        'U11': (57.6, 32.0, 90, 'B'), 'U9': (53.5, 29.6, 0, 'B'),
+        'U8': (53.5, 56.0, 0, 'B'), 'U10': (47.5, 56.0, 0, 'B'), 'L2': (47.5, 59.4, 0, 'B'),
+        'U11': (57.6, 50.0, 90, 'B'), 'U9': (53.0, 51.5, 0, 'B'),
         'U7': (HL.USB_X, 15.2, 0, 'B'), 'D4': (26.6, 15.4, 90, 'B'),        # USB ESD and VBUS TVS: key zone above J1
-        'U5': (44.6, 47.0, 0, 'B'),
-        'U12': (40.8, 31.0, 0, 'B'), 'L3': (44.5, 32.8, 0, 'B'), 'D5': (40.8, 34.0, 0, 'B'),
+        'U5': (45.0, 47.0, 0, 'B'),
+        'U12': (46.5, 42.5, 0, 'B'), 'L3': (51.0, 43.5, 0, 'B'), 'D5': (46.5, 39.6, 0, 'B'),
         'U13': (30.5, 20.5, 0, 'B'), 'U14': (30.5, 27.0, 0, 'B'), 'U15': (36.0, 27.0, 90, 'B'),   # audio: centre, under the keys
         'U17': (45.0, 21.0, 90, 'B'),
         'U19': (20.2, 27.6, 90, 'B'), 'U20': (16.6, 24.0, 90, 'B'), 'U21': (16.6, 27.6, 90, 'B'),
     }
-    ANCHORS = {'U1': BGA, 'U2': (24.0, 54.7), 'U3': (19.2, 44.0), 'U4': (19.2, 39.2), 'Y1': (40.8, 50.9), 'Y2': (40.0, 46.8),
-               'J1': (HL.USB_X, 15.2), 'U8': (53.5, 25.0), 'U10': (47.0, 25.0), 'U11': (57.6, 32.0), 'U9': (53.5, 29.6),
-               'U5': (44.6, 47.0), 'U12': (40.8, 31.0), 'U13': (30.5, 20.5), 'U14': (30.5, 27.0), 'U15': (36.0, 27.0),
-               'U16': (44.0, 14.0), 'U17': (45.0, 21.0), 'U19': (20.2, 27.6), 'J7': (16.0, 24.0), 'J4': (41.5, 51.0),
+    ANCHORS = {'U1': BGA, 'U2': (24.0, 61.2), 'U3': (19.2, 48.5), 'U4': (19.2, 43.7), 'Y1': (41.6, 53.6), 'Y2': (41.0, 49.3),
+               'J1': (HL.USB_X, 15.2), 'U8': (53.5, 56.0), 'U10': (47.5, 56.0), 'U11': (57.6, 50.0), 'U9': (53.0, 51.5),
+               'U5': (45.0, 47.0), 'U12': (46.5, 42.5), 'U13': (30.5, 20.5), 'U14': (30.5, 27.0), 'U15': (36.0, 27.0),
+               'U16': (44.0, 14.0), 'U17': (45.0, 21.0), 'U19': (20.2, 27.6), 'J7': (16.0, 24.0), 'J4': (41.5, 58.0),
                'J5': (16.0, 10.0), 'D2': (29.8, 12.5), 'MK1': (31.5, 6.5)}
     HEIGHT = {'U1': 1.52, 'U2': 0.8, 'U3': 0.55, 'U4': 0.55, 'J1': 1.76, 'J5': 2.15, 'J7': 1.42, 'U16': 2.4, 'J4': 1.0, 'J2': 2.2,
               'SW60': 1.35, 'L1': 1.2, 'L2': 1.2, 'L3': 1.5, 'Y1': 0.8, 'Y2': 0.9, 'U8': 1.0, 'U10': 1.0, 'U11': 1.45, 'U15': 1.45,
@@ -544,6 +544,17 @@ def build(bdir, do_route=False):
     keep = [(*P(40.8, 9.0)[:1], 0, 0, 0)]
     if ESP_KEEPOUT:
         antenna_keepout(B)
+    if VARIANT == 'portrait':
+        z = pcbnew.ZONE(B.b)
+        z.SetIsRuleArea(True)
+        z.SetLayer(pcbnew.In2_Cu)
+        ol = z.Outline(); ol.NewOutline()
+        for (x, y) in ((HL.BOARD['x0'], HL.KEY_Y1 + 0.3), (HL.BOARD['x1'], HL.KEY_Y1 + 0.3), (HL.BOARD['x1'], HL.BOARD['y1']), (HL.BOARD['x0'], HL.BOARD['y1'])):
+            ol.Append(pcbnew.FromMM(P(x, y)[0]), pcbnew.FromMM(P(x, y)[1]))
+        z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(False); z.SetDoNotAllowCopperPour(False)
+        z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False)
+        z.SetZoneName('in2_plane_kept_whole')
+        B.b.Add(z)
     # ---- BGA fan-out before the passives, so they keep clear of its vias
     stubs, nvia, failed = bga_fanout(B)
     usb_pair(B)

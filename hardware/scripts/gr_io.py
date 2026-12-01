@@ -73,7 +73,8 @@ def export(board_path, drc_path, out_path):
     for z in b.Zones():
         if z.GetIsRuleArea() and (z.GetDoNotAllowTracks() or z.GetDoNotAllowVias()):
             for p in polys(z.Outline()):
-                keepouts.append({'layers': [names[l] for l in cu if z.IsOnLayer(l)], 'poly': p})
+                keepouts.append({'layers': [names[l] for l in cu if z.IsOnLayer(l)], 'poly': p,
+                                 'novia': bool(z.GetDoNotAllowVias())})
         elif not z.GetIsRuleArea() and z.GetAssignedPriority() > 0:
             # a copper area that outranks the ground pours (power areas): real copper of its net
             for l in cu:

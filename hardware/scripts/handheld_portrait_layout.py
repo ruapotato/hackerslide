@@ -9,7 +9,8 @@ free there): parts under it at most 2.4 mm (ESP32-C6 module), and the keys reach
 """
 import handheld_layout as LS     # shared part data (panel outline, cell, switch, thickness parts)
 
-BODY_W, BODY_H, CORNER_R, WALL = 63.0, 127.0, 6.0, 1.5
+BODY_W, BODY_H, CORNER_R, WALL = 63.0, 135.0, 6.0, 1.5
+EXTRA = 8.0                        # David, 2026-12-01: "Body 8 mm taller" - all of it between the keys and the panel (board room)
 BACK, PCB_T, SWITCH_H, DECK = LS.BACK, LS.PCB_T, LS.SWITCH_H, LS.DECK
 CELL_T, CELL_SWELL, PANEL_GAP, PANEL_T = LS.CELL_T, LS.CELL_SWELL, LS.PANEL_GAP, LS.PANEL_T
 UNDER = 2.4 + 0.2                  # tallest part under the board (ESP32-C6-MINI-1, 2.4) plus air
@@ -38,7 +39,7 @@ CELL_Y0 = CELL_Y1 - CELL['h']
 PITCH_X, PITCH_Y = 5.9, 5.6
 CAP_W, CAP_H = 5.4, 5.0
 KEY_X0 = (BODY_W - 10 * PITCH_X) / 2
-KEY_Y1 = PANEL_Y0 - 2.0
+KEY_Y1 = PANEL_Y0 - 2.0 - EXTRA
 ROWS = [
     ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
     ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Bksp'],
