@@ -38,14 +38,16 @@ than all of them and about as tall as a Q10 plus a centimetre (the Q10's square 
 
 ```
  Q    W    E    R    T    Y    U    I    O    P
- A    S    D    F    G    H    J    K    L    Del
- Shift Z   X    C    V    B    N    M    Sym  Enter
- Fn   Alt  Ctrl [     Space      ] Esc  Tab  .
+ A    S    D    F    G    H    J    K    L    Bksp
+ Tab  Z    X    C    V    B    N    M    Sym  Enter
+ Ctrl Alt  Shift [     Space      ] Fn  Esc  .
 ```
 
-Alt layer (orange on the caps): digits 1-3 on W E R, 4-6 on S D F, 7-9 on Z X C, 0 on Space, as on a BlackBerry; the
-shell's punctuation on the other letters (`# ( ) _ - + @  * / : ; ' "  ? ! , .`), Bksp on Del, `` ` `` on Esc, `|` on Tab.
-Sym opens the rest (`~ { } [ ] < > \ $ % ^ & =`). Fn: arrows on E/S/D/F, Home/End/PgUp/PgDn, F1-F10 on the top row.
+Laid out for the command line (David, 2026-11-30): Ctrl at the far left of the bottom row and Tab at the far left of
+the row above, where a PC keyboard has them. Alt layer (orange on the caps): digits 1-0 on the top row, as on a PC
+keyboard; the shell's most used punctuation on the home and bottom rows (`| - / ~ _ : ; ' "` and `\ < > $ * & , !`),
+Del on Bksp, `` ` `` on Esc, `?` on `.`. Sym opens the rest (`( ) [ ] { } # @ + = % ^`). Fn: arrows on E/S/D/F,
+Home/End/PgUp/PgDn, F1-F10 on the top row.
 **Pitch 5.9 mm across** (the body's 59 mm between the walls, 10 columns) with 5.4 mm caps: inside the 5.5-6 mm of a
 BlackBerry Bold or Q10 key, so it stays thumb-typeable; flat caps without the BlackBerry's sculpted frets, which a
 printed cap could add.

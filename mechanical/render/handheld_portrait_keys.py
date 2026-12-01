@@ -37,7 +37,7 @@ def main(out):
             d.text((cx, cy - 1.6 * PX), k['sym'], font=sm, fill=(245, 160, 50), anchor='mm')
     d.text((0.8 * PX, H - 6.2 * PX), f'{len(keys)} keys, pitch {L.PITCH_X} x {L.PITCH_Y} mm, caps {L.CAP_W} x {L.CAP_H} mm '
            '(0.35 mm switches under a printed key sheet)', font=note, fill=(200, 200, 195))
-    d.text((0.8 * PX, H - 4.2 * PX), 'orange: Alt layer (BlackBerry-style digits). Sym: ~ { } [ ] < > \\ $ % ^ & =', font=note,
+    d.text((0.8 * PX, H - 4.2 * PX), 'orange: Alt layer (digits on the top row, command-line punctuation). Sym: ( ) [ ] { } # @ + = % ^', font=note,
            fill=(245, 160, 50))
     d.text((0.8 * PX, H - 2.2 * PX), 'Fn: arrows on E S D F, Home/End/PgUp/PgDn, F1-F10 on the top row. Proposal for David.',
            font=note, fill=(200, 200, 195))

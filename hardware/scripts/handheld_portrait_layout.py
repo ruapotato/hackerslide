@@ -41,13 +41,15 @@ KEY_X0 = (BODY_W - 10 * PITCH_X) / 2
 KEY_Y1 = PANEL_Y0 - 2.0
 ROWS = [
     ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
-    ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Del'],
-    ['Shift', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', 'Sym', 'Enter'],
-    ['Fn', 'Alt', 'Ctrl', ('Space', 4), 'Esc', 'Tab', '.'],
+    ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Bksp'],
+    ['Tab', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', 'Sym', 'Enter'],
+    ['Ctrl', 'Alt', 'Shift', ('Space', 4), 'Fn', 'Esc', '.'],
 ]
-# Alt layer, BlackBerry style: digits on W E R / S D F / Z X C, 0 on Space; the shell's punctuation on the rest
-ALT = dict(Q='#', W='1', E='2', R='3', T='(', Y=')', U='_', I='-', O='+', P='@', A='*', S='4', D='5', F='6', G='/', H=':',
-           J=';', K="'", L='"', Z='7', X='8', C='9', V='?', B='!', N=',', M='.', Space='0', Del='Bksp', Esc='`', Tab='|')
+# Alt layer, for the command line (David, 2026-11-30): digits on the top row as on a PC keyboard; the shell's most used
+# punctuation on the home and bottom rows (pipe, dash, slash, tilde, underscore, quotes, redirections, $ * &)
+ALT = dict(Q='1', W='2', E='3', R='4', T='5', Y='6', U='7', I='8', O='9', P='0',
+           A='|', S='-', D='/', F='~', G='_', H=':', J=';', K="'", L='"', Bksp='Del',
+           Tab='\\', Z='<', X='>', C='$', V='*', B='&', N=',', M='!', Esc='`', **{'.': '?'})
 # Fn layer: arrows on E/S/D/F, page and line moves, F1-F10 on the top row (not drawn on the caps)
 KEY_Y0 = KEY_Y1 - len(ROWS) * PITCH_Y
 SPEAKER = dict(w=15.0, h=11.0, t=3.2)                      # on top of the board, below the keys, firing through the front
