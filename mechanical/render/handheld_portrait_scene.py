@@ -1,11 +1,11 @@
-"""Blender scene of the PORTRAIT concept of the Hamnix handheld (an unbuilt design), for stills.
+"""Blender scene of the Hamnix handheld, PORTRAIT layout (an unbuilt design), for stills.
 
   HH_MODEL=mechanical/handheld_portrait HH_ASSETS=/var/tmp/hackerslide-agent/render/handheld_portrait \\
   blender -b --factory-startup -P handheld_portrait_scene.py -- SHOT OUT_DIR [--size W H] [--samples N]
-  SHOT: portrait_hero portrait_explode portrait_side portrait_desk
+  SHOT: portrait_hero portrait_explode portrait_side portrait_desk portrait_board_top portrait_board_bottom
 
-Body STLs from mechanical/src/handheld_portrait.py (no board layout yet: the board and the blocks under it are concept
-geometry), the screen from handheld_portrait_screen.py (53 x 36 console, composited).  portrait_desk lays it beside the
+Body STLs from mechanical/src/handheld_portrait.py, the board as KiCad's GLB of hardware/handheld/handheld.kicad_pcb with its
+textures (handheld_portrait_assets.sh), the screen from handheld_portrait_screen.py (53 x 36 console, composited).  portrait_desk lays it beside the
 landscape design (its STLs from mechanical/handheld/) and the Librem 5 stand-in of handheld_desk_scene.py, ruler included.
 """
 import json
@@ -29,15 +29,12 @@ HS.EXPLODE.update({'parts_bottom': 18, 'board': 18, 'switches': 18, 'speaker': 1
 
 
 class Portrait(HS.Handheld):
-    def __init__(self):
+    def __init__(self, board_only=False):
+        if board_only:
+            super().__init__(parts=('board',))
+            return
         super().__init__(parts=('back_shell', 'front_plate', 'keycaps', 'membrane', 'cell', 'speaker', 'panel', 'lens',
-                                'power_button', 'screen', 'legends'))
-        green = S.mat('pt_board', (0.03, 0.22, 0.10), 0.4, coat=0.1)
-        dark = S.mat('pt_parts', (0.06, 0.06, 0.07), 0.45)
-        sw = S.mat('pt_sw', (0.80, 0.66, 0.22), 0.35, metal=0.7)
-        for n, m in (('board', green), ('parts_bottom', dark), ('switches', sw)):
-            self.o[n] = HS.load(n, m, self.root)
-        self.base = {n: o.location.copy() for n, o in self.o.items()}
+                                'power_button', 'screen', 'legends', 'board'))
 
 
 def landscape(x0):
@@ -99,6 +96,19 @@ def main():
         mid = (DS.L5_X + DS.L5_W) / 2
         S.aim(cam, (mid, 70, 0), 0, 90, 900, 70)
         cam.rotation_euler = (0, 0, 0)
+    elif shot in ('portrait_board_top', 'portrait_board_bottom'):
+        dev = Portrait(board_only=True)
+        cam = S.stage('cycles', samples, size)
+        floor = bpy.data.objects.get('floor')
+        bcy = 29.6
+        b = dev.o['board']
+        if shot == 'portrait_board_top':
+            b.location.z = -HS.Z['pcb'] + 2.0
+        else:
+            dev.root.rotation_euler = (math.pi, 0, 0)
+            dev.root.location = (0, 2 * bcy, HS.Z['pcb'] + 0.8 + 2.0)
+        floor.location = (BW / 2, bcy, -0.05)
+        S.aim(cam, (BW / 2, bcy, 2), 0, 62, 200, 70)
     else:
         dev = Portrait()
         cam = S.stage('cycles', samples, size)
