@@ -102,25 +102,26 @@ else:
         'J2': (57.6, 54.3, 0, 'B'),                     # cell plug at the top edge, under the cell's lower end
         'J6': (31.0, 13.7, 0, 'F'),                     # speaker wire pads, top side, just above the speaker
         'SW60': (59.0, 45.5, 270, 'B'),                 # power key on the right edge
-        'SW61': (44.0, 34.6, 0, 'B'), 'SW62': (49.5, 34.6, 0, 'B'),
+        'SW61': (48.0, 41.5, 0, 'B'), 'SW62': (53.5, 41.5, 0, 'B'),
         'J3': (5.0, 39.6, 90, 'B'),                     # Tag-Connect, below the panel's lower end
         'MK1': (31.5, 3.8, 0, 'B'),
         'D2': (28.2, 10.8, 0, 'F'), 'D3': (31.4, 10.8, 0, 'F'),
         'U2': (24.0, 54.7, 0, 'B'), 'U3': (19.2, 44.0, 90, 'B'), 'U4': (19.2, 39.2, 90, 'B'),
         'Y1': (40.8, 50.9, 90, 'B'), 'Y2': (40.0, 46.8, 90, 'B'),
         'L1': (BGA[0] - 9.0, BGA[1] + 4.6, 270, 'B'),
-        'U8': (53.0, 41.0, 0, 'B'), 'U10': (47.0, 41.0, 0, 'B'), 'L2': (47.0, 44.0, 0, 'B'),
-        'U11': (57.5, 40.5, 90, 'B'), 'U9': (53.0, 45.0, 0, 'B'),
-        'U7': (HL.USB_X, 11.6, 0, 'B'), 'D4': (28.0, 12.6, 90, 'B'),
+        # power section under the right-hand keys (beside the radio), clear of the BGA's escape area
+        'U8': (53.5, 25.0, 0, 'B'), 'U10': (47.0, 25.0, 0, 'B'), 'L2': (47.0, 28.4, 0, 'B'),
+        'U11': (57.6, 32.0, 90, 'B'), 'U9': (53.5, 29.6, 0, 'B'),
+        'U7': (HL.USB_X, 15.2, 0, 'B'), 'D4': (26.6, 15.4, 90, 'B'),        # USB ESD and VBUS TVS: key zone above J1
         'U5': (44.6, 47.0, 0, 'B'),
-        'U12': (44.5, 51.0, 0, 'B'), 'L3': (48.5, 47.6, 0, 'B'), 'D5': (48.6, 51.3, 0, 'B'),
+        'U12': (40.8, 31.0, 0, 'B'), 'L3': (44.5, 32.8, 0, 'B'), 'D5': (40.8, 34.0, 0, 'B'),
         'U13': (30.5, 20.5, 0, 'B'), 'U14': (30.5, 27.0, 0, 'B'), 'U15': (36.0, 27.0, 90, 'B'),   # audio: centre, under the keys
         'U17': (45.0, 21.0, 90, 'B'),
         'U19': (20.2, 27.6, 90, 'B'), 'U20': (16.6, 24.0, 90, 'B'), 'U21': (16.6, 27.6, 90, 'B'),
     }
     ANCHORS = {'U1': BGA, 'U2': (24.0, 54.7), 'U3': (19.2, 44.0), 'U4': (19.2, 39.2), 'Y1': (40.8, 50.9), 'Y2': (40.0, 46.8),
-               'J1': (HL.USB_X, 12.0), 'U8': (53.0, 41.0), 'U10': (47.0, 41.0), 'U11': (57.5, 40.5), 'U9': (53.0, 45.0),
-               'U5': (44.6, 47.0), 'U12': (44.5, 51.0), 'U13': (30.5, 20.5), 'U14': (30.5, 27.0), 'U15': (36.0, 27.0),
+               'J1': (HL.USB_X, 15.2), 'U8': (53.5, 25.0), 'U10': (47.0, 25.0), 'U11': (57.6, 32.0), 'U9': (53.5, 29.6),
+               'U5': (44.6, 47.0), 'U12': (40.8, 31.0), 'U13': (30.5, 20.5), 'U14': (30.5, 27.0), 'U15': (36.0, 27.0),
                'U16': (44.0, 14.0), 'U17': (45.0, 21.0), 'U19': (20.2, 27.6), 'J7': (16.0, 24.0), 'J4': (41.5, 51.0),
                'J5': (16.0, 10.0), 'D2': (29.8, 12.5), 'MK1': (31.5, 6.5)}
     HEIGHT = {'U1': 1.52, 'U2': 0.8, 'U3': 0.55, 'U4': 0.55, 'J1': 1.76, 'J5': 2.15, 'J7': 1.42, 'U16': 2.4, 'J4': 1.0, 'J2': 2.2,
@@ -506,12 +507,18 @@ def build(bdir, do_route=False):
     rest = [r for r in unplaced if r not in diodes]
     # decoupling of the BGA first (closest), then the rest
     rest.sort(key=lambda r: (owner(r) != 'U1', r))
+    # nothing is packed inside the BGA's escape ring (package edge + 2.8 mm): its decoupling goes to the far side of the
+    # ring of ball vias and escape stubs (portrait; the core-capacitor column is placed explicitly)
+    ring = []
+    if VARIANT == 'portrait':
+        (ex0, ey0), (ex1, ey1) = P(BGA[0] - 8.8, BGA[1] + 8.8), P(BGA[0] + 8.8, BGA[1] - 8.8)
+        ring = [(min(ex0, ex1), min(ey0, ey1), max(ex0, ex1), max(ey0, ey1))]
     for ref in rest:
         a = owner(ref)
         ax, ay = ANCHORS.get(a, BGA)
         if ref.startswith('TP'):
             continue
-        B.pack([ref], *P(ax, ay), side='B')
+        B.pack([ref], *P(ax, ay), side='B', keepout=ring)
     for ref in diodes:
         node = [v for v in comp[ref]['pads'].values() if v.startswith('K') and '_' in v][0]
         sws = [s for s in sw_xy if node in nets_of[s]]
