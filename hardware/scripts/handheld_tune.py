@@ -2,9 +2,8 @@
 
   python3 handheld_tune.py BOARD.kicad_pcb [--check]      (system python: pcbnew; kicad-cli for the design-rule check)
 
-Length of a net = the longest of its routed paths from the RT1062 ball to each memory pad (shortest path through the
-net's tracks and vias; a via counts 0.8 mm, the board thickness).  Buses: the NOR flash (6 nets) and the PSRAM pair
-(7 nets, two chips on one bus: the path to the farther chip counts).  Each net shorter than its bus's longest by more than
+Length of a net = its routed copper: all its segments, a via counted as 0.8 mm (the board thickness).  Buses: the NOR
+flash (6 nets) and the PSRAM pair (7 nets, two chips on one bus: both branches count, for every net alike).  Each net shorter than its bus's longest by more than
 the tolerance gets trombones on its longest straight run that has room; every insertion is checked with KiCad's DRC and
 taken back if the check objects, and the next run is tried.  --check only reports.
 """
@@ -61,8 +60,10 @@ def pad_nodes(b, g, ref, net):
         if p.GetNetname() != net:
             continue
         l = 'B' if fp.IsFlipped() else 'F'
+        bb = p.GetBoundingBox()
+        x0, y0, x1, y1 = MM(bb.GetLeft()) - 0.02, MM(bb.GetTop()) - 0.02, MM(bb.GetRight()) + 0.02, MM(bb.GetBottom()) + 0.02
         for n in g:
-            if n[1] == l and p.HitTest(pcbnew.VECTOR2I(IU(n[0][0]), IU(n[0][1]))):
+            if n[1] == l and x0 <= n[0][0] <= x1 and y0 <= n[0][1] <= y1:
                 out.append(n)
     return out
 
@@ -82,6 +83,16 @@ def dijkstra(g, src):
 
 
 def length(b, net, targets):
+    """routed copper of the net: every segment, 0.8 mm per via (the router joins tracks mid-segment, so a path search
+    over end points would miss connections; total copper is the measure handheld_lengths.py uses too)"""
+    L = 0.0
+    for t in b.GetTracks():
+        if t.GetNetname() == net:
+            L += 0.8 if t.Type() == pcbnew.PCB_VIA_T else MM(t.GetLength())
+    return L or None
+
+
+def path_length(b, net, targets):
     g = graph(b, net)
     src = pad_nodes(b, g, 'U1', net)
     if not src:
