@@ -480,7 +480,7 @@
 				)
 			)
 		)
-		(property "Value" "Shift"
+		(property "Value" "Tab"
 			(at 0 2.6 0)
 			(layer "F.Fab")
 			(uuid "c22f4eed-1842-4e53-8b9c-313ea7b006f7")
@@ -978,7 +978,7 @@
 				)
 			)
 		)
-		(property "Value" "Del"
+		(property "Value" "Bksp"
 			(at 0 2.6 0)
 			(layer "F.Fab")
 			(uuid "347394e3-5788-4763-83f6-0e859dd15b20")
@@ -4731,7 +4731,7 @@
 				)
 			)
 		)
-		(property "Value" "Esc"
+		(property "Value" "Fn"
 			(at 0 2.6 0)
 			(layer "F.Fab")
 			(uuid "3d124736-4e62-43cd-971b-31532d17bf34")
@@ -6328,7 +6328,7 @@
 				)
 			)
 		)
-		(property "Value" "Fn"
+		(property "Value" "Ctrl"
 			(at 0 2.6 0)
 			(layer "F.Fab")
 			(uuid "3088704d-eaf8-4f31-af57-ddad0d957a4e")
@@ -8320,7 +8320,7 @@
 				)
 			)
 		)
-		(property "Value" "Tab"
+		(property "Value" "Esc"
 			(at 0 2.6 0)
 			(layer "F.Fab")
 			(uuid "6bb410fe-0567-473d-80d6-65bba3f8d6ab")
@@ -9668,7 +9668,7 @@
 				)
 			)
 		)
-		(property "Value" "Ctrl"
+		(property "Value" "Shift"
 			(at 0 2.6 0)
 			(layer "F.Fab")
 			(uuid "58a77142-4902-40a7-8cfa-d25b0b78c9bf")

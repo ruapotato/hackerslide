@@ -5584,7 +5584,7 @@
   },
   {
    "ref": "SW20",
-   "value": "Del",
+   "value": "Bksp",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
@@ -5595,7 +5595,7 @@
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"Del\", matrix 1,9"
+    "Description": "key \"Bksp\", matrix 1,9"
    },
    "pads": {
     "1": "KC9",
@@ -5628,7 +5628,7 @@
   },
   {
    "ref": "SW21",
-   "value": "Shift",
+   "value": "Tab",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
@@ -5639,7 +5639,7 @@
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"Shift\", matrix 2,0"
+    "Description": "key \"Tab\", matrix 2,0"
    },
    "pads": {
     "1": "KC0",
@@ -6068,7 +6068,7 @@
   },
   {
    "ref": "SW31",
-   "value": "Fn",
+   "value": "Ctrl",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
@@ -6079,7 +6079,7 @@
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"Fn\", matrix 3,0"
+    "Description": "key \"Ctrl\", matrix 3,0"
    },
    "pads": {
     "1": "KC0",
@@ -6156,7 +6156,7 @@
   },
   {
    "ref": "SW33",
-   "value": "Ctrl",
+   "value": "Shift",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
@@ -6167,7 +6167,7 @@
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"Ctrl\", matrix 3,2"
+    "Description": "key \"Shift\", matrix 3,2"
    },
    "pads": {
     "1": "KC2",
@@ -6266,7 +6266,7 @@
   },
   {
    "ref": "SW36",
-   "value": "Esc",
+   "value": "Fn",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
@@ -6277,7 +6277,7 @@
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"Esc\", matrix 3,7"
+    "Description": "key \"Fn\", matrix 3,7"
    },
    "pads": {
     "1": "KC7",
@@ -6310,7 +6310,7 @@
   },
   {
    "ref": "SW37",
-   "value": "Tab",
+   "value": "Esc",
    "footprint": "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm",
    "dnp": false,
    "sheet": "keyboard",
@@ -6321,7 +6321,7 @@
     "LCSC": "C778137",
     "MPN": "GT-TC066A-H0035-L1",
     "Manufacturer": "G-Switch",
-    "Description": "key \"Tab\", matrix 3,8"
+    "Description": "key \"Esc\", matrix 3,8"
    },
    "pads": {
     "1": "KC8",
