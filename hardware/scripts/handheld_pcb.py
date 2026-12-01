@@ -347,6 +347,72 @@ def plane_vias(B, nets=('GND', '+3V3', 'VDD_SOC')):
     return n, miss
 
 
+def plane_vias_wide(B, miss):
+    """Second, wider search for the plane pads plane_vias() could not serve: spots out to 2.4 mm in 16 directions,
+    checked against the real copper (pads of other nets, every via and track already on the board) instead of the
+    parts' courtyards; an existing via of the same net within 2 mm is shared when the stub to it is clear."""
+    W = 0.2
+    def segs():
+        out = []
+        for t in B.b.GetTracks():
+            a, e = t.GetStart(), t.GetEnd()
+            out.append((MM(a.x), MM(a.y), MM(e.x), MM(e.y), t.GetNetname(), t.Type() == pcbnew.PCB_VIA_T,
+                        MM(t.GetWidth()) if t.Type() != pcbnew.PCB_VIA_T else VIA_D, t.GetLayer()))
+        return out
+    def sd(px, py, x0, y0, x1, y1):
+        L2 = (x1 - x0) ** 2 + (y1 - y0) ** 2
+        t = max(0, min(1, ((px - x0) * (x1 - x0) + (py - y0) * (y1 - y0)) / L2)) if L2 else 0
+        return math.hypot(px - x0 - t * (x1 - x0), py - y0 - t * (y1 - y0))
+    def seg_seg(a, b_, c, d_):
+        return min(sd(*a, *c, *d_), sd(*b_, *c, *d_), sd(*c, *a, *b_), sd(*d_, *a, *b_))
+    n, left = 0, []
+    for (ref, num, net) in miss:
+        fp = B.fps[ref]
+        pad = [q for q in fp.Pads() if q.GetNumber() == num and q.GetNetname() == net][0]
+        x, y = MM(pad.GetPosition().x), MM(pad.GetPosition().y)
+        layer = pcbnew.B_Cu if fp.IsFlipped() else pcbnew.F_Cu
+        side = 'B' if fp.IsFlipped() else 'F'
+        S = segs()
+        vias = [(t[0], t[1], t[4]) for t in S if t[5]]
+        def ok_stub(v):
+            for (x0, y0, x1, y1, tn, isv, w, ly) in S:
+                if tn == net:
+                    continue
+                if isv:
+                    if sd(x0, y0, x, y, *v) < w / 2 + W / 2 + 0.11:
+                        return False
+                elif ly == layer and seg_seg((x, y), v, (x0, y0), (x1, y1)) < w / 2 + W / 2 + 0.11:
+                    return False
+            return path_clear(B, (x, y), v, net, side) or False
+        done = False
+        for (vx, vy, vn) in sorted(vias, key=lambda t: math.hypot(t[0] - x, t[1] - y)):
+            if vn == net and math.hypot(vx - x, vy - y) < 2.0 and ok_stub((vx, vy)) and not forbidden((x + vx) / 2, (y + vy) / 2):
+                B.track(net, [(x, y), (vx, vy)], W, layer)
+                done = True
+                break
+        if not done:
+            for dist in [0.6 + 0.3 * i for i in range(7)]:
+                for k in range(16):
+                    a_ = 2 * math.pi * k / 16
+                    v = (x + dist * math.cos(a_), y + dist * math.sin(a_))
+                    if forbidden(*v):
+                        continue
+                    clear = all(math.hypot(v[0] - (x0 + x1) / 2, v[1] - (y0 + y1) / 2) >= 0 and
+                                (sd(*v, x0, y0, x1, y1) >= (VIA_D / 2 + w / 2 + 0.11) or tn == net)
+                                for (x0, y0, x1, y1, tn, isv, w, ly) in S)
+                    if clear and ok_stub(v):
+                        B.track(net, [(x, y), v], W, layer)
+                        B.via(net, *v, VIA_D, VIA_DRILL)
+                        done = True
+                        n += 1
+                        break
+                if done:
+                    break
+        if not done:
+            left.append((ref, num, net))
+    return n, left
+
+
 _PADS = None
 
 
@@ -369,7 +435,7 @@ def path_clear(B, a, v, net, side):
         if d_box(*v, b) < VIA_D / 2 + 0.12 or (b[7] and d_box(*v, b) < VIA_D / 2 + 0.35):
             return False
         if (side == 'F' and b[5]) or (side == 'B' and b[6]):
-            for t in (0.25, 0.5, 0.75):
+            for t in [i / 12 for i in range(1, 12)]:
                 if d_box(a[0] + t * (v[0] - a[0]), a[1] + t * (v[1] - a[1]), b) < 0.1 + 0.13:
                     return False
     return True
@@ -537,7 +603,8 @@ def build(bdir, do_route=False):
         else:
             B.pack([ref], *P(*ANCHORS[a]), side='B')
     nv, miss = plane_vias(B)
-    print(f'plane vias: {nv}; pads left to the router: {len(miss)}')
+    n2, miss = plane_vias_wide(B, miss)
+    print(f'plane vias: {nv} + {n2} in the wide search; pads left to the router: {len(miss)}')
     # ---- planes
     poly = [P(*q) for q in pts]
     # planes at 0.1 mm clearance and 0.12 mm minimum width, so they stay joined between the 0.8 mm BGA via grid
