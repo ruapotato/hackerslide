@@ -60,6 +60,9 @@ From [parts-survey](../handheld/parts-survey.md) and [feasibility](../handheld/f
   seeing both: the screen upright over a 4-row BlackBerry-style thumb keyboard,
   63 x 127 x 10.1 mm ([portrait-concept](../handheld/portrait-concept.md)). The
   landscape layout (92 x 102.5 mm) is kept in the history as an alternative.
+- **Body 63 x 135 x 10.1 mm** (David, 2026-12-01: "Body 8 mm taller", when asked how to free board room after the
+  first routing attempts left the area round the processor too crowded): body and main board 8 mm taller than the
+  portrait concept's 127 mm; width and thickness unchanged; In1 stays a solid ground plane.
 
 ## Open
 
