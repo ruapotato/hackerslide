@@ -286,7 +286,7 @@ def plane_vias(B, nets=('GND', '+3V3', 'VDD_SOC')):
     everything placed so far on either side, joined to the pad by a short track.  Leaves the router only the signals."""
     global _PADS
     _PADS = None                     # every part is placed now: read the pads again
-    n, miss = 0, []
+    n, miss, placed, shared = 0, [], [], 0
     for ref, fp in B.fps.items():
         if ref == 'U1':
             continue
@@ -305,7 +305,15 @@ def plane_vias(B, nets=('GND', '+3V3', 'VDD_SOC')):
             cx, cy = MM(fp.GetPosition().x), MM(fp.GetPosition().y)
             out = math.atan2(y - cy, x - cx) if (abs(x - cx) + abs(y - cy)) > 0.05 else 0.0
             ok = False
-            for dist in (0.7, 1.0, 1.4):
+            # share a plane via already placed within reach (fewer vias leave the router its channels)
+            for (vn, vx, vy) in sorted(placed, key=lambda t: math.hypot(t[1] - x, t[2] - y)):
+                if vn == net and 0.3 < math.hypot(vx - x, vy - y) < 1.3 and path_clear(B, (x, y), (vx, vy), net, side) \
+                        and not forbidden((x + vx) / 2, (y + vy) / 2):
+                    B.track(net, [(x, y), (vx, vy)], 0.2, layer)
+                    ok = True
+                    shared += 1
+                    break
+            for dist in (() if ok else (0.7, 1.0, 1.4)):
                 for k in (0, 1, -1, 2, -2, 3, -3, 4):
                     a_ = out + k * math.pi / 4
                     vx, vy = x + dist * math.cos(a_), y + dist * math.sin(a_)
@@ -325,6 +333,7 @@ def plane_vias(B, nets=('GND', '+3V3', 'VDD_SOC')):
                         continue
                     B.track(net, [(x, y), (vx, vy)], 0.2, layer)
                     B.via(net, vx, vy, VIA_D, VIA_DRILL)
+                    placed.append((net, vx, vy))
                     n += 1
                     ok = True
                     break
@@ -332,6 +341,7 @@ def plane_vias(B, nets=('GND', '+3V3', 'VDD_SOC')):
                     break
             if not ok:
                 miss.append((ref, pad.GetNumber(), net))
+    print(f'plane vias shared by {shared} pads')
     return n, miss
 
 
