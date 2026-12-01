@@ -544,7 +544,7 @@ def build(bdir, do_route=False):
     keep = [(*P(40.8, 9.0)[:1], 0, 0, 0)]
     if ESP_KEEPOUT:
         antenna_keepout(B)
-    if VARIANT == 'portrait':
+    if VARIANT == 'portrait' and os.environ.get('HH_IN2_KEEP', '0') == '1':      # tried 2026-12-01: costs too many routes
         z = pcbnew.ZONE(B.b)
         z.SetIsRuleArea(True)
         z.SetLayer(pcbnew.In2_Cu)
