@@ -30,9 +30,9 @@ def main(path):
             L[n] += pcbnew.ToMM(t.GetLength())
     out = []
     for bus, nets in BUSES.items():
-        ls = [L[n] for n in nets]
+        ls = [L[n] for n in nets if '_CS' not in n]          # chip selects are not matched
         out.append(f'{bus}: ' + ', '.join(f'{n} {L[n]:.1f} mm ({vias[n]} vias)' for n in nets) +
-                   f'; spread {max(ls) - min(ls):.1f} mm')
+                   f'; spread {max(ls) - min(ls):.1f} mm (without CS)')
     print('\n'.join(out))
     return out
 

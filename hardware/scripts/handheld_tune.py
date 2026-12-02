@@ -19,8 +19,9 @@ import heapq
 import pcbnew
 
 MM, IU = pcbnew.ToMM, pcbnew.FromMM
-BUSES = {'NOR': ['FLASH_SCK', 'FLASH_CS', 'FLASH_D0', 'FLASH_D1', 'FLASH_D2', 'FLASH_D3'],
-         'PSRAM': ['PSRAM_SCK', 'PSRAM_CS0', 'PSRAM_CS1', 'PSRAM_D0', 'PSRAM_D1', 'PSRAM_D2', 'PSRAM_D3']}
+# chip selects are not matched (excluded by the routing brief of 2026-12-01)
+BUSES = {'NOR': ['FLASH_SCK', 'FLASH_D0', 'FLASH_D1', 'FLASH_D2', 'FLASH_D3'],
+         'PSRAM': ['PSRAM_SCK', 'PSRAM_D0', 'PSRAM_D1', 'PSRAM_D2', 'PSRAM_D3']}
 TARGETS = {'NOR': ('U2',), 'PSRAM': ('U3', 'U4')}
 TOL = 1.0          # mm: allowed spread within a bus (133 MHz, about 7 ps/mm: 1 mm is far inside the timing budget)
 PITCH, HMAX = 0.5, 1.0
