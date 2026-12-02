@@ -160,6 +160,7 @@ class Maps:
         for l in self.layers:
             self.occ[l][:] = self.base[0][l]; self.own[l][:] = self.base[1][l]; self.owner[l][:] = 0
         self.vocc[:] = self.base[2]; self.vowner[:] = 0
+        self._dirty = (0, self.H, 0, self.W)
 
     def stamp_owned(self, occ, owner, m, n, rid):
         if m is None:
@@ -170,18 +171,39 @@ class Maps:
             o[mask] = rid
         self.stamp(occ, m, n)
 
-    def erode_own(self):
+    def erode_own(self, box=None):
         """core[l] = own copper shrunk by (width/2 - grid/2): cells where a new track of this width, centred there,
-        stays inside copper of its own net (to within half a grid step).  Such cells are always passable."""
+        stays inside copper of its own net (to within half a grid step).  Such cells are always passable.
+        box (y0, y1, x0, x1): recompute only there (after a route was added inside it)."""
         from scipy.ndimage import maximum_filter, minimum_filter
         k = 2 * max(0, int((self.width / 2 - self.g / 2) / self.g)) + 1        # floor: narrow 0.5 mm-pitch pads keep a core
-        self.core = {}
+        if box is None:
+            self.core = {}
+            y0, y1, x0, x1 = 0, self.H, 0, self.W
+        else:
+            m = k + 1
+            y0, y1, x0, x1 = max(0, box[0] - m), min(self.H, box[1] + m), max(0, box[2] - m), min(self.W, box[3] + m)
         for l in self.layers:
-            o = self.own[l]
-            self.core[l] = np.where((minimum_filter(o, size=k) == o) & (maximum_filter(o, size=k) == o), o, 0)
+            o = self.own[l][y0:y1, x0:x1]
+            c = np.where((minimum_filter(o, size=k) == o) & (maximum_filter(o, size=k) == o), o, 0)
             # a pad is always enterable, even by a track wider than itself (KiCad's DRC judges the result)
-            p = self.padown[l]
-            self.core[l] = np.where(p > 0, p, self.core[l])
+            p = self.padown[l][y0:y1, x0:x1]
+            c = np.where(p > 0, p, c)
+            if box is None:
+                self.core[l] = c
+            else:
+                kk = k // 2 + 1                      # the rim of the box is not trusted (the filters saw a cut edge)
+                iy0 = 0 if y0 == 0 else kk; ix0 = 0 if x0 == 0 else kk
+                iy1 = c.shape[0] if y1 == self.H else c.shape[0] - kk; ix1 = c.shape[1] if x1 == self.W else c.shape[1] - kk
+                self.core[l][y0 + iy0:y0 + iy1, x0 + ix0:x0 + ix1] = c[iy0:iy1, ix0:ix1]
+        self._dirty = None
+
+    def _touch(self, m):
+        if m is None:
+            return
+        d = getattr(self, '_dirty', None)
+        b = (m[0], m[1], m[2], m[3])
+        self._dirty = b if d is None else (min(d[0], b[0]), max(d[1], b[1]), min(d[2], b[2]), max(d[3], b[3]))
 
     def add_track(self, net, layer, pts, width, rid=0):
         n = self.nid(net)
@@ -191,19 +213,29 @@ class Maps:
             nx, ny = -dy / L * 1e-3, dx / L * 1e-3
             quad = [(a[0] + nx, a[1] + ny), (b[0] + nx, b[1] + ny), (b[0] - nx, b[1] - ny), (a[0] - nx, a[1] - ny)]
             self.stamp_owned(self.occ[layer], self.owner[layer], self.mask_poly(quad, self.clr + width / 2 + self.width / 2), n, rid)
-            self.stamp(self.own[layer], self.mask_poly(quad, width / 2), n)
+            mo = self.mask_poly(quad, width / 2)
+            self.stamp(self.own[layer], mo, n)
+            self._touch(mo)
             self.stamp_owned(self.vocc, self.vowner, self.mask_poly(quad, self.clr + width / 2 + self.via_d / 2), n, rid)
 
     def refresh(self):
-        self.erode_own()
+        d = getattr(self, '_dirty', None)
+        if d is None:
+            return
+        if (d[1] - d[0]) * (d[3] - d[2]) < self.H * self.W // 4:
+            self.erode_own(d)
+        else:
+            self.erode_own()
 
     def add_via(self, net, x, y, rid=0):
         n = self.nid(net)
         circ = [(x + self.via_d / 2 * math.cos(a), y + self.via_d / 2 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 16, endpoint=False)]
         for l in self.layers:
             self.stamp_owned(self.occ[l], self.owner[l], self.mask_poly(circ, self.clr + self.width / 2), n, rid)
-            self.stamp(self.own[l], self.mask_poly(circ, 0), n)
-            self.stamp(self.padown[l], self.mask_poly(circ, 0), n) if not rid else None
+            mo = self.mask_poly(circ, 0)
+            self.stamp(self.own[l], mo, n)
+            self._touch(mo)
+            self.stamp(self.padown[l], mo, n) if not rid else None
         m = self.mask_poly(circ, self.clr + self.via_d / 2)
         if m is not None:
             by0, by1, bx0, bx1, mask = m
@@ -213,35 +245,55 @@ class Maps:
 
 
 RIP_COST = 60.0
+INNER_COST = 1.0     # per cell on inner layers (--inner-cost): above 1 keeps tracks off the In2 plane where it can
 
 
-def route_one(M, c, relaxed=False):
+def route_one(M, c, relaxed=False, margins=(3.0, 10.0, 0)):
     """Least-cost path from ANY copper already connected to end a, to ANY copper already connected to end b.
-    Returns [] if they are already joined, None if no path exists."""
-    from scipy.ndimage import label
+    Returns [] if they are already joined, None if no path exists.  The search runs in a window round the two ends
+    (each margin in turn, 0 = the whole board): most connections are short, and a whole-board search costs ~1 s."""
+    for mg in margins:
+        r = _route_win(M, c, relaxed, mg)
+        if r is not None:
+            return r
+    return None
+
+
+def _route_win(M, c, relaxed, margin):
+    from scipy.ndimage import label, binary_erosion
     n = M.nid(c['net'])
     L = M.layers
-    core = np.stack([M.core[l] == n for l in L])                 # (layers, H, W): where net n may always run
+    to_pour = c['b'].get('zone') and c['net'] == M.pour_net
+    if margin:
+        ends = [c['a']] if to_pour else [c['a'], c['b']]
+        xs = [e['x'] for e in ends]; ys = [e['y'] for e in ends]
+        x0 = max(0, int((min(xs) - margin - M.x0) / M.g)); y0 = max(0, int((min(ys) - margin - M.y0) / M.g))
+        x1 = min(M.W, int((max(xs) + margin - M.x0) / M.g) + 1); y1 = min(M.H, int((max(ys) + margin - M.y0) / M.g) + 1)
+    else:
+        y0, y1, x0, x1 = 0, M.H, 0, M.W
+    sl = (slice(y0, y1), slice(x0, x1))
+    core = np.stack([M.core[l][sl] == n for l in L])             # (layers, h, w): where net n may always run
     st = np.zeros((3, 3, 3), bool); st[1] = True; st[:, 1, 1] = True      # 8-connected in a layer, straight up/down
     lab, _ = label(core, structure=st)
 
     def cluster(end):
         y, x = M.cell(end['x'], end['y'])
+        y, x = y - y0, x - x0
         r = int(1.0 / M.g)
         ids = set()
         seeds = []
         for l in end['layers']:
             if l not in L:
                 continue
-            w = lab[L.index(l), max(0, y - r):y + r + 1, max(0, x - r):x + r + 1]
+            ya, xa = max(0, y - r), max(0, x - r)
+            w = lab[L.index(l), ya:max(0, y + r + 1), xa:max(0, x + r + 1)]
             ys, xs = np.nonzero(w)
             if len(ys):                                          # nearest own copper to the reported anchor
-                j = np.argmin((ys - min(r, y)) ** 2 + (xs - min(r, x)) ** 2)
+                j = np.argmin((ys + ya - y) ** 2 + (xs + xa - x) ** 2)
                 ids.add(int(w[ys[j], xs[j]]))
-                seeds.append((2 * L.index(l), int(ys[j]) + max(0, y - r), int(xs[j]) + max(0, x - r)))
+                seeds.append((2 * L.index(l), int(ys[j]) + ya, int(xs[j]) + xa))
         return ids, seeds
     ia, sa = cluster(c['a'])
-    to_pour = c['b'].get('zone') and c['net'] == M.pour_net
     ib, sb = (set(), []) if to_pour else cluster(c['b'])
     if not ia or (not ib and not to_pour):
         return None
@@ -249,55 +301,64 @@ def route_one(M, c, relaxed=False):
     ma = np.isin(lab, list(ia))
     mb = None if to_pour else np.isin(lab, list(ib))
     nz = 2 * len(L) - 1
-    cost = np.full((nz, M.H, M.W), -1.0, np.float32)
+    cost = np.full((nz, y1 - y0, x1 - x0), -1.0, np.float32)
+    vocc = M.vocc[sl]
     for i, l in enumerate(L):
-        o = M.occ[l]
+        o = M.occ[l][sl]
         ok = (o == 0) | (o == n) | core[i]                       # free, own clearance zone, or inside own copper
         if relaxed:                                              # cells blocked only by this run's routes: dear, not closed
-            o0 = M.base[0][l]
+            o0 = M.base[0][l][sl]
             cost[2 * i][(o0 == 0) | (o0 == n) | core[i]] = RIP_COST
-        cost[2 * i][ok] = 1.0
-        cost[2 * i][M.keep[l]] = -1.0
+        cost[2 * i][ok] = INNER_COST if l not in ('F.Cu', 'B.Cu') else 1.0
+        cost[2 * i][ok & core[i]] = 1.0
+        cost[2 * i][M.keep[l][sl]] = -1.0
         if i:
             if relaxed:
-                cost[2 * i - 1][(M.base[2] == 0) | (M.base[2] == n)] = VIA_COST + RIP_COST
-            cost[2 * i - 1][(M.vocc == 0) | (M.vocc == n)] = VIA_COST
+                b2 = M.base[2][sl]
+                cost[2 * i - 1][(b2 == 0) | (b2 == n)] = VIA_COST + RIP_COST
+            cost[2 * i - 1][(vocc == 0) | (vocc == n)] = VIA_COST
             if c['net'] != M.pour_net:
-                cost[2 * i - 1][(M.vz != 0) & (M.vz != n)] = -1.0
-    # start on the outline of cluster a only (fewer seeds, same result)
-    from scipy.ndimage import binary_erosion
-    edge = ma & ~binary_erosion(ma, structure=st)
-    starts = [(2 * int(z), int(y), int(x)) for z, y, x in np.argwhere(edge)]
+                vz = M.vz[sl]
+                cost[2 * i - 1][(vz != 0) & (vz != n)] = -1.0
+    offs = [(0, dy, dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dy or dx] + [(1, 0, 0), (-1, 0, 0)]
+    back = lambda p: [(int(z), int(y) + y0, int(x) + x0) for z, y, x in p]
     if joined:
         # The raster says the two ends already touch, the design-rule check says they do not: copper of this net
         # that lies within a grid cell of each other without overlapping.  Lay a track from one anchor to the other
         # (through the net's own copper wherever it can), which closes the gap.
-        mcp = MCP_Geometric(cost, offsets=[(0, dy, dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dy or dx] + [(1, 0, 0), (-1, 0, 0)])
+        mcp = MCP_Geometric(cost, offsets=offs)
         costs, _ = mcp.find_costs(sa[:1], sb[:1])
         if not np.isfinite(costs[sb[0]]):
             return None
-        return [tuple(int(v) for v in p) for p in mcp.traceback(sb[0])]
-    mcp = MCP_Geometric(cost, offsets=[(0, dy, dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dy or dx] + [(1, 0, 0), (-1, 0, 0)])
-    costs, _ = mcp.find_costs(starts)
+        return back(mcp.traceback(sb[0]))
+    # start on the outline of cluster a only (fewer seeds, same result)
+    edge = ma & ~binary_erosion(ma, structure=st)
+    starts = [(2 * int(z), int(y), int(x)) for z, y, x in np.argwhere(edge)]
+    if not starts:
+        return None
+    mcp = MCP_Geometric(cost, offsets=offs)
     if to_pour:
         # the pour (or ground plane) is everywhere copper is allowed: end in the nearest legal via site
         if nz < 3:
             return None
+        costs, _ = mcp.find_costs(starts)
         cb = costs[1::2]
         # ... or on a plated hole that is already in the plane (an existing ground via or through-hole pin)
-        ch = np.where(M.pour_holes()[None], costs[0::2], np.inf)
+        ch = np.where(M.pour_holes()[sl][None], costs[0::2], np.inf)
         if not np.isfinite(cb.min()) and not np.isfinite(ch.min()):
             return None
         if ch.min() <= cb.min() + VIA_COST:
             z, y, x = np.unravel_index(np.argmin(ch), ch.shape)
-            return [tuple(int(v) for v in p) for p in mcp.traceback((2 * int(z), int(y), int(x)))]
+            return back(mcp.traceback((2 * int(z), int(y), int(x))))
         z, y, x = np.unravel_index(np.argmin(cb), cb.shape)
-        return [tuple(int(v) for v in p) for p in mcp.traceback((2 * int(z) + 1, int(y), int(x)))]
+        return back(mcp.traceback((2 * int(z) + 1, int(y), int(x))))
+    ends = [(2 * int(z), int(y), int(x)) for z, y, x in np.argwhere(mb)]
+    costs, _ = mcp.find_costs(starts, ends, find_all_ends=False)
     cb = np.where(mb, costs[0::2], np.inf)
     if not np.isfinite(cb.min()):
         return None
     z, y, x = np.unravel_index(np.argmin(cb), cb.shape)
-    return [tuple(int(v) for v in p) for p in mcp.traceback((2 * int(z), int(y), int(x)))]
+    return back(mcp.traceback((2 * int(z), int(y), int(x))))
 
 
 def to_segments(M, path, net, width):
@@ -344,7 +405,14 @@ def main():
     ap.add_argument('--stitch', action='store_true', help='give every separate piece of the pour a via')
     ap.add_argument('--power-width', type=float, default=0.4)
     ap.add_argument('--power-last', action='store_true', help='route the Power class after the signals (small boards)')
+    ap.add_argument('--deadline', type=float, default=0, help='seconds: then stop routing, check and write what is done')
+    ap.add_argument('--inner-cost', type=float, default=1.0, help='cost per cell on inner layers (a plane layer: > 1)')
     a = ap.parse_args()
+    global INNER_COST
+    INNER_COST = a.inner_cost
+    import time
+    global T_START
+    T_START = time.time()
     d = json.load(open(a.inp))
     pre = [it for it in d['items'] if it.get('rip')] if a.reroute else []
     if a.reroute:
@@ -454,8 +522,18 @@ def main():
                 queue = collections.deque(class_failed)
                 class_failed = []
                 ripped.clear()
+            import time
+            t_last = time.time()
             while queue:
+                if time.time() - t_last > 60:
+                    t_last = time.time()
+                    print(f'  ... {len(routes)} routed, {len(queue)} queued, {len(class_failed)} failed, '
+                          f'{sum(ripped.values())} rip-ups', flush=True)
                 c = queue.popleft()
+                if a.deadline and time.time() - T_START > a.deadline:
+                    class_failed.append(c)
+                    print('DEADLINE', c['net'], c['a']['what'], '->', c['b']['what'], flush=True)
+                    continue
                 path = route_one(M, c)
                 if path == []:
                     continue                                 # already joined by an earlier route

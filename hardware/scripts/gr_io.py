@@ -205,6 +205,15 @@ def save_scripted(board_path):
               open(os.path.join(os.path.dirname(os.path.abspath(board_path)), 'scripted.json'), 'w'))
 
 
+def unroute(board_path, *patterns):
+    """Take up everything the router made (track segments and vias, never scripted copper) on the nets matching any of
+    the fnmatch patterns ('*' for all): those connections are open again for the next pass."""
+    b = pcbnew.LoadBoard(board_path)
+    sc = Scripted(board_path, b)
+    gone = [t for t in b.GetTracks() if sc.routed(t) and any(fnmatch.fnmatchcase(t.GetNetname(), p) for p in patterns)]
+    _finish(b, board_path, gone, 'unroute ' + ' '.join(patterns))
+
+
 def _finish(b, board_path, gone, what):
     seen = set()
     for t in gone:
@@ -419,7 +428,7 @@ def tidy(board_path, drc_path, skip=''):
 
 if __name__ == '__main__':
     cmd = sys.argv[1]
-    if cmd in ('tidy', 'ripdrc', 'ripnear', 'rip', 'save_scripted', 'anchor', 'unanchor'):
+    if cmd in ('unroute', 'tidy', 'ripdrc', 'ripnear', 'rip', 'save_scripted', 'anchor', 'unanchor'):
         globals()[cmd](*sys.argv[2:])
     elif cmd == 'export':
         export(*sys.argv[2:5])
