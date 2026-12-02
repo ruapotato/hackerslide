@@ -96,6 +96,7 @@
   "MAH_PER_CC": 105.0
  },
  "layout": {
+  "CELL_T": 4.5,
   "BODY_W": 59.6,
   "BODY_H": 102.1,
   "SCR_X0": 2.05,

@@ -514,7 +514,7 @@ def main(argv=None):
     num = numbers()
     num['print_checks'] = checks
     num['collisions'] = bad
-    json.dump(dict(params=dict(P) if not a.set else {k: g[k] for k in P}, layout={k: v for k, v in g.items() if k not in P}, numbers=num),
+    json.dump(dict(params=dict(P) if not a.set else {k: g[k] for k in P}, layout={k: v for k, v in g.items() if k not in P or v != P[k]}, numbers=num),
               open(os.path.join(a.out, 'stack.json'), 'w'), indent=1, default=list)
     print(json.dumps({k: v for k, v in num.items() if k not in ('thickness_table',)}, indent=1, default=list))
     for r in num['thickness_table']:
