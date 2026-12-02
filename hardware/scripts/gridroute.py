@@ -162,6 +162,14 @@ class Maps:
         self.vocc[:] = self.base[2]; self.vowner[:] = 0
         self._dirty = (0, self.H, 0, self.W)
 
+    def reset_box(self, b):
+        """back to the board as exported inside cell box b (y0, y1, x0, x1)"""
+        sl = (slice(b[0], b[1]), slice(b[2], b[3]))
+        for l in self.layers:
+            self.occ[l][sl] = self.base[0][l][sl]; self.own[l][sl] = self.base[1][l][sl]; self.owner[l][sl] = 0
+        self.vocc[sl] = self.base[2][sl]; self.vowner[sl] = 0
+        self._touch((b[0], b[1], b[2], b[3]))
+
     def stamp_owned(self, occ, owner, m, n, rid):
         if m is None:
             return
@@ -478,13 +486,37 @@ def main():
         routes = {}                                       # rid -> (connection, tracks, vias) made at this width
         next_rid = [1]
 
-        def restamp():
-            M.reset()
+        def gbox(tr, vs):
+            """cell box (y0, y1, x0, x1) holding everything tracks tr and vias vs stamp (halo included)"""
+            xs = [p[0] for t in tr for p in t['pts']] + [v['x'] for v in vs]
+            ys = [p[1] for t in tr for p in t['pts']] + [v['y'] for v in vs]
+            if not xs:
+                return None
+            m = M.clr + max(M.width, M.via_d) + max([t['w'] for t in tr] + [M.via_d]) + 2 * M.g
+            y0, x0 = M.cell(min(xs) - m, min(ys) - m)
+            y1, x1 = M.cell(max(xs) + m, max(ys) + m)
+            return (max(0, y0), min(M.H, y1 + 1), max(0, x0), min(M.W, x1 + 1))
+
+        def meets(b, tr, vs):
+            g = gbox(tr, vs)
+            return g is not None and g[0] < b[1] and b[0] < g[1] and g[2] < b[3] and b[2] < g[3]
+
+        def restamp(box=None):
+            """rebuild the maps from the board and the routes still standing; with box, only there (where the
+            routes just taken up were): everything that reaches into the box is laid again"""
+            if box is None:
+                M.reset()
+            else:
+                M.reset_box(box)
             for t in done_tracks:
-                M.add_track(t['net'], t['layer'], t['pts'], t['w'])
+                if box is None or meets(box, [t], []):
+                    M.add_track(t['net'], t['layer'], t['pts'], t['w'])
             for v in done_vias:
-                M.add_via(v['net'], v['x'], v['y'])
+                if box is None or meets(box, [], [v]):
+                    M.add_via(v['net'], v['x'], v['y'])
             for rid, (_c, tr, vs, _p) in routes.items():
+                if box is not None and not meets(box, tr, vs):
+                    continue
                 for t in tr:
                     M.add_track(t['net'], t['layer'], t['pts'], t['w'], rid)
                 for v in vs:
@@ -577,10 +609,15 @@ def main():
                             victims.discard(0)
                             victims = {v for v in victims if v in routes}
                             if victims:
+                                vb = None
                                 for v in victims:
-                                    queue.append(routes.pop(v)[0])
+                                    vc, vtr, vvs, _vp = routes.pop(v)
+                                    queue.append(vc)
+                                    g = gbox(vtr, vvs)
+                                    if g is not None:
+                                        vb = g if vb is None else (min(vb[0], g[0]), max(vb[1], g[1]), min(vb[2], g[2]), max(vb[3], g[3]))
                                 ripped[id(c)] += 1
-                                restamp()
+                                restamp(vb)
                                 queue.appendleft(c)
                                 continue
                     class_failed.append(c)
