@@ -413,6 +413,7 @@ def main():
     ap.add_argument('--stitch', action='store_true', help='give every separate piece of the pour a via')
     ap.add_argument('--power-width', type=float, default=0.4)
     ap.add_argument('--power-last', action='store_true', help='route the Power class after the signals (small boards)')
+    ap.add_argument('--local-restamp', action='store_true', help='rip-up: rebuild the maps only round the routes taken up (faster, see restamp)')
     ap.add_argument('--deadline', type=float, default=0, help='seconds: then stop routing, check and write what is done')
     ap.add_argument('--inner-cost', type=float, default=1.0, help='cost per cell on inner layers (a plane layer: > 1)')
     a = ap.parse_args()
@@ -617,7 +618,9 @@ def main():
                                     if g is not None:
                                         vb = g if vb is None else (min(vb[0], g[0]), max(vb[1], g[1]), min(vb[2], g[2]), max(vb[3], g[3]))
                                 ripped[id(c)] += 1
-                                restamp(vb)
+                                # restamp(vb) (only round the victims) is ~10x faster but let a few routes through
+                                # that the final check then dropped; the full rebuild is kept until that is understood
+                                restamp(vb if a.local_restamp else None)
                                 queue.appendleft(c)
                                 continue
                     class_failed.append(c)

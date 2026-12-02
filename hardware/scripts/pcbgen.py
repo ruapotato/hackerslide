@@ -441,7 +441,7 @@ def finish_routing(board, route_args, clearances, rounds=16):
         if not n:
             break
         shutil.copy(board, board + '.pretidy')
-        subprocess.run(['python3', gr_io, 'tidy', board, drc, ','.join(sorted(skip))], check=True)
+        subprocess.run(['python3', gr_io, 'tidy', board, drc, ','.join(sorted(skip)), '1'], check=True)
         _, d2, state2 = check()
         if state2[1] > state[1] or state2[0] > state[0]:
             opened = set(nets(d2))

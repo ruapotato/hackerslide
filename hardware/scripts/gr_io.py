@@ -42,6 +42,8 @@ def export(board_path, drc_path, out_path):
 
     for fp in b.GetFootprints():
         fine = fp.GetPadCount() >= 6          # ICs and FPC connectors: their pads get a no-via fan-out zone
+        if 'BGA' in fp.GetFPIDAsString() and os.environ.get('GR_BGA_VIAS') == '1':
+            fine = False                      # a BGA's diagonal points take vias (dog-bones): the router may use them
         for pad in fp.Pads():
             ls = [l for l in cu if pad.IsOnLayer(l)]
             if ls:
@@ -402,11 +404,14 @@ def unanchor(board_path, drc_path):
     os._exit(0)
 
 
-def tidy(board_path, drc_path, skip=''):
+def tidy(board_path, drc_path, skip='', final='0'):
     """Remove what the check calls dangling, if the router made it: vias used on one layer only and segments that end
-    in nothing.  Scripted escape vias that turned out unused are removed too; scripted tracks stay."""
+    in nothing.  Scripted tracks stay.  Scripted escape vias that turned out unused are removed only with final='1'
+    (the last step): before that they are the only way out for the BGA's inner balls, since the router may not put a
+    via inside the package, and taking them up leaves those balls with no escape at all."""
     b = pcbnew.LoadBoard(board_path)
     sc = Scripted(board_path, b)
+    svias = {(round(x, 2), round(y, 2)) for x, y in json.load(open(os.path.join(os.path.dirname(os.path.abspath(board_path)), 'scripted.json'))).get('vias', [])}
     gone = []
     for v in json.load(open(drc_path))['violations']:
         it = v['items'][0]
@@ -417,6 +422,8 @@ def tidy(board_path, drc_path, skip=''):
             for t in b.GetTracks():
                 if (t.Type() == pcbnew.PCB_VIA_T and t.GetNetname() == m.group(1)
                         and abs(MM(t.GetPosition().x) - it['pos']['x']) < 1e-3 and abs(MM(t.GetPosition().y) - it['pos']['y']) < 1e-3):
+                    if final != '1' and (round(MM(t.GetPosition().x), 2), round(MM(t.GetPosition().y), 2)) in svias:
+                        break
                     gone.append(t)
                     break
         else:
