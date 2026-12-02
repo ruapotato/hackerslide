@@ -1,0 +1,524 @@
+{
+ "params": {
+  "WALL": 1.8,
+  "FLOOR": 1.6,
+  "SKIN": 1.2,
+  "CLR": 0.25,
+  "AIR": 0.2,
+  "CORNER_R": 5.0,
+  "INNER_R": 0.8,
+  "CHAMFER": 0.8,
+  "LIP": 1.0,
+  "LIP_CLR": 0.15,
+  "POCKET": 1.0,
+  "BOSS_D": 5.5,
+  "INSERT_D": 3.2,
+  "INSERT_L": 3.0,
+  "SCREW_D": 2.4,
+  "HEAD_D": 4.2,
+  "SCREW_LENGTHS": [
+   4,
+   5,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16
+  ],
+  "LOWHEAD_D": 3.8,
+  "LOWHEAD_H": 1.6,
+  "HOOK": [
+   0.4,
+   0.5,
+   40.0,
+   92.0
+  ],
+  "SCR_W": 55.5,
+  "SCR_H": 98.0,
+  "SCR_PCB_T": 1.6,
+  "SCR_FRONT": 4.3,
+  "SCR_BACK_PARTS": 1.9,
+  "SD_REMOVED": false,
+  "SCR_BACK_PARTS_NOSD": 1.1,
+  "SCR_GLASS_FROM_FAR": 6.54,
+  "SCR_GLASS_L": 84.96,
+  "SCR_AA_FROM_FAR": 9.65,
+  "SCR_AA_W": 48.96,
+  "SCR_AA_H": 73.44,
+  "SCR_VA_W": 49.56,
+  "SCR_VA_H": 74.04,
+  "SCR_HOLES": [
+   49.5,
+   92.0
+  ],
+  "SCR_HOLE_D": 3.2,
+  "SCR_HEADER_FROM_END": 2.0,
+  "SCR_PINS": 14,
+  "SCR_PITCH": 2.54,
+  "WINDOW_MARGIN": 0.15,
+  "PSRAM": true,
+  "PSRAM_H": 1.75,
+  "USB_INSET": 0.5,
+  "PROG_HOLE_D": 1.8,
+  "CHG_W": 15.0,
+  "CHG_L": 17.0,
+  "CHG_T": 2.0,
+  "SWITCH_SLOT": [
+   8.5,
+   3.6
+  ],
+  "SWITCH_BODY": [
+   8.6,
+   3.5,
+   3.6
+  ],
+  "JACK_W": 6.0,
+  "JACK_H": 5.0,
+  "JACK_L": 12.0,
+  "JACK_NOSE_D": 5.0,
+  "JACK_NOSE_L": 2.5,
+  "JACK_CZ": 2.5,
+  "GROVE_PORT": "socket",
+  "GROVE_W": 10.1,
+  "GROVE_D": 11.8,
+  "GROVE_H": 6.5,
+  "GROVE_MOUTH": [
+   9.0,
+   5.0
+  ],
+  "CELL_T": null,
+  "CELL_SWELL": 0.4,
+  "CELL_TOP_AIR": 0.2,
+  "CELL_STEP": 0.5,
+  "CELL_EDGE": 0.3,
+  "PCM_L": 4.0,
+  "MAH_PER_CC": 105.0
+ },
+ "layout": {
+  "BODY_W": 59.6,
+  "BODY_H": 102.1,
+  "SCR_X0": 2.05,
+  "SCR_Y0": 2.05,
+  "SCR_Y1": 100.05,
+  "SCR_CX": 29.8,
+  "SCR_CY": 51.05,
+  "GLASS": [
+   2.05,
+   8.59,
+   57.55,
+   93.55
+  ],
+  "AA": [
+   5.32,
+   11.700000000000003,
+   54.28,
+   85.14
+  ],
+  "WINDOW": [
+   4.869999999999999,
+   11.249999999999998,
+   54.73,
+   85.59
+  ],
+  "SCR_HOLE_XY": [
+   [
+    5.050000000000001,
+    5.049999999999997
+   ],
+   [
+    5.050000000000001,
+    97.05
+   ],
+   [
+    54.55,
+    5.049999999999997
+   ],
+   [
+    54.55,
+    97.05
+   ]
+  ],
+  "HOLE_TR": 3,
+  "SCR_PADS": [
+   [
+    13.29,
+    98.05
+   ],
+   [
+    15.83,
+    98.05
+   ],
+   [
+    18.37,
+    98.05
+   ],
+   [
+    20.91,
+    98.05
+   ],
+   [
+    23.450000000000003,
+    98.05
+   ],
+   [
+    25.990000000000002,
+    98.05
+   ],
+   [
+    28.53,
+    98.05
+   ],
+   [
+    31.07,
+    98.05
+   ],
+   [
+    33.61,
+    98.05
+   ],
+   [
+    36.15,
+    98.05
+   ],
+   [
+    38.69,
+    98.05
+   ],
+   [
+    41.230000000000004,
+    98.05
+   ],
+   [
+    43.77,
+    98.05
+   ],
+   [
+    46.31,
+    98.05
+   ]
+  ],
+  "STRIP_W": 19.25,
+  "STRIP_X0": 38.550000000000004,
+  "T41_CX": 48.660000000000004,
+  "T41_CY": 70.52,
+  "T41_Y0": 39.62,
+  "Z_T41_LO": 3.67,
+  "Z_T41_HI": 5.24,
+  "Z_T41_TOP": 6.99,
+  "Z_USB": [
+   0.6000000000000001,
+   3.67
+  ],
+  "JACK": [
+   38.800000000000004,
+   2.7,
+   44.800000000000004,
+   14.7
+  ],
+  "Z_JACK": 0.6000000000000001,
+  "GROVE": [
+   46.0,
+   8.099999999999998,
+   57.800000000000004,
+   18.199999999999996
+  ],
+  "Z_GROVE": 0.6000000000000001,
+  "CHG": [
+   38.800000000000004,
+   18.449999999999996,
+   53.800000000000004,
+   35.449999999999996
+  ],
+  "Z_CHG": 1.6,
+  "SWITCH": [
+   54.300000000000004,
+   22.649999999999995,
+   57.800000000000004,
+   31.249999999999996
+  ],
+  "Z_SWITCH": [
+   1.6,
+   5.2
+  ],
+  "LAYER": 5.39,
+  "LAYER_SET_BY": "Teensy",
+  "LAYER_PARTS": {
+   "Teensy": 5.39,
+   "jack": 4.0,
+   "charger": 2.0,
+   "switch": 3.6,
+   "cell": 5.1
+  },
+  "SCR_BACK": 1.9,
+  "T_SET_BY": "layer (Teensy)",
+  "Z_SCR_PCB_BACK": 9.09,
+  "Z_SCR_BACK": 7.1899999999999995,
+  "Z_SCR_PCB_FRONT": 10.69,
+  "Z_SKIN": 14.989999999999998,
+  "T": 16.19,
+  "CELL_WD": 36,
+  "CELL_L": 85,
+  "CELL": [
+   2.1,
+   8.549999999999997,
+   38.1,
+   93.55
+  ],
+  "CELL_CC": 13.12,
+  "CELL_MAH": 1380,
+  "Z_SPLIT": 2.13,
+  "TOP_HEAD": [
+   7.49,
+   9.09
+  ],
+  "SCREW_L": 10,
+  "HEAD_DEPTH": 3.09,
+  "SCREW_TIP": 13.09
+ },
+ "numbers": {
+  "body": [
+   59.6,
+   102.1,
+   16.19
+  ],
+  "t_set_by": "layer (Teensy)",
+  "stack": [
+   [
+    "floor",
+    1.6
+   ],
+   [
+    "layer (set by Teensy)",
+    5.39
+   ],
+   [
+    "air",
+    0.2
+   ],
+   [
+    "screen back parts (microSD socket, EST)",
+    1.9
+   ],
+   [
+    "screen PCB",
+    1.6
+   ],
+   [
+    "glass stack",
+    4.3
+   ],
+   [
+    "skin",
+    1.2
+   ]
+  ],
+  "layer_parts": {
+   "Teensy": 5.39,
+   "jack": 4.0,
+   "charger": 2.0,
+   "switch": 3.6,
+   "cell": 5.1
+  },
+  "cell": {
+   "t": 4.5,
+   "w": 36,
+   "l": 85,
+   "cc": 13.12,
+   "mAh": 1380,
+   "mAh_range": [
+    980,
+    1510
+   ],
+   "at": [
+    2.1,
+    8.55,
+    38.1,
+    93.55
+   ]
+  },
+  "strip": {
+   "x0": 38.55,
+   "w": 19.25
+  },
+  "teensy": {
+   "cx": 48.66,
+   "cy": 70.52,
+   "y0": 39.62,
+   "z_lo": 3.67,
+   "z_top": 6.99,
+   "flipped": true,
+   "usb": "top wall"
+  },
+  "charger": [
+   38.8,
+   18.45,
+   53.8,
+   35.45
+  ],
+  "jack": [
+   38.8,
+   2.7,
+   44.8,
+   14.7
+  ],
+  "grove": [
+   46.0,
+   8.1,
+   57.8,
+   18.2
+  ],
+  "z_split": 2.13,
+  "screws": {
+   "back": "3 x M2 x 10 from the back (counterbore 3.09 deep) into heat-set inserts",
+   "inside": "1 x M2 x 4 low-head (DIN 7984) from inside, top-right hole",
+   "tip_z": 13.09,
+   "insert": [
+    10.69,
+    13.99
+   ]
+  },
+  "thickness_table": [
+   {
+    "psram": true,
+    "screen_sd_removed": false,
+    "grove": "socket",
+    "T": 16.19,
+    "layer": 5.39,
+    "set_by": "layer (Teensy)",
+    "cell": "4.5 x 36 x 85",
+    "mAh": 1380
+   },
+   {
+    "psram": true,
+    "screen_sd_removed": false,
+    "grove": "none",
+    "T": 16.19,
+    "layer": 5.39,
+    "set_by": "layer (Teensy)",
+    "cell": "4.5 x 36 x 85",
+    "mAh": 1380
+   },
+   {
+    "psram": true,
+    "screen_sd_removed": true,
+    "grove": "socket",
+    "T": 15.39,
+    "layer": 5.39,
+    "set_by": "layer (Teensy)",
+    "cell": "4.5 x 36 x 85",
+    "mAh": 1380
+   },
+   {
+    "psram": true,
+    "screen_sd_removed": true,
+    "grove": "none",
+    "T": 15.39,
+    "layer": 5.39,
+    "set_by": "layer (Teensy)",
+    "cell": "4.5 x 36 x 85",
+    "mAh": 1380
+   },
+   {
+    "psram": false,
+    "screen_sd_removed": false,
+    "grove": "socket",
+    "T": 14.8,
+    "layer": 4.0,
+    "set_by": "layer (jack)",
+    "cell": "3 x 36 x 85",
+    "mAh": 920
+   },
+   {
+    "psram": false,
+    "screen_sd_removed": false,
+    "grove": "none",
+    "T": 14.8,
+    "layer": 4.0,
+    "set_by": "layer (jack)",
+    "cell": "3 x 36 x 85",
+    "mAh": 920
+   },
+   {
+    "psram": false,
+    "screen_sd_removed": true,
+    "grove": "socket",
+    "T": 14.4,
+    "layer": 4.0,
+    "set_by": "Grove socket",
+    "cell": "3 x 36 x 85",
+    "mAh": 920
+   },
+   {
+    "psram": false,
+    "screen_sd_removed": true,
+    "grove": "none",
+    "T": 14.0,
+    "layer": 4.0,
+    "set_by": "layer (jack)",
+    "cell": "3 x 36 x 85",
+    "mAh": 920
+   }
+  ],
+  "shave": {
+   "skin_0.8": {
+    "T": 15.79,
+    "note": "0.8 mm face (4 layers) over the glass border"
+   },
+   "floor_1.2": {
+    "T": 16.19,
+    "note": "1.2 mm back: no gain while the pocketed USB socket sets the Teensy's height (pockets 0.6 deep, 0.6 left)"
+   },
+   "open_pockets": {
+    "T": 15.92,
+    "note": "windows in the back instead of pockets under the Teensy's sockets, the jack and the Grove socket (their undersides show)"
+   },
+   "no_air": {
+    "T": 15.99,
+    "note": "screen back parts touching the layer (foam pad instead of air)"
+   },
+   "screen_back_parts_measured": {
+    "note": "if the screen's back parts sit over the cell's PSRAM-free area or beside the Teensy, they nest in the layer: up to 2.1 mm off"
+   },
+   "cell_3": {
+    "T": 16.19,
+    "mAh": 920,
+    "note": "a thinner cell than the layer allows (layer then set by Teensy)"
+   },
+   "cell_3.5": {
+    "T": 16.19,
+    "mAh": 1070,
+    "note": "a thinner cell than the layer allows (layer then set by Teensy)"
+   },
+   "cell_4": {
+    "T": 16.19,
+    "mAh": 1220,
+    "note": "a thinner cell than the layer allows (layer then set by Teensy)"
+   },
+   "audio_uda1334a_3678": {
+    "T": 17.9,
+    "board": "40.0 x 25.0 x 7.1",
+    "note": "does not fit the 19.2 mm strip: it would take 26 mm of cell length as well"
+   }
+  },
+  "print_checks": {
+   "front_shell": {
+    "triangles": 4942,
+    "open_or_bad_edges": 0,
+    "watertight": true,
+    "solid_valid": true,
+    "solids": 1,
+    "bytes": 247184
+   },
+   "back_shell": {
+    "triangles": 5578,
+    "open_or_bad_edges": 0,
+    "watertight": true,
+    "solid_valid": true,
+    "solids": 1,
+    "bytes": 278984
+   }
+  },
+  "collisions": []
+ }
+}

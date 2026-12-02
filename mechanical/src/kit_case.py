@@ -3,6 +3,7 @@ modules, no custom board.  Portrait 3.5" screen at the top left, M5Stack CardKB 
 charger in the column right of the screen, a flat LiPo cell UNDER the CardKB.
 
   VENV/bin/python kit_case.py [--out DIR] [--stl DIR]
+  VENV/bin/python kit_case.py --variant tablet [...]   the keyboardless hack tablet (hack_tablet.py, its own options)
 
     DIR (default mechanical/kit_case/): stack.json (every number the renders use) and scene/*.stl (the modules as
         boxes, for the collision check and the renders)
@@ -451,6 +452,13 @@ def export_print(shape, path, flip):
 
 
 def main():
+    pre = argparse.ArgumentParser(add_help=False)
+    pre.add_argument('--variant', choices=('kb', 'tablet'), default='kb')    # tablet: the keyboardless hack tablet
+    v, rest = pre.parse_known_args()
+    if v.variant == 'tablet':
+        import hack_tablet
+        return hack_tablet.main(rest)
+    sys.argv[1:] = rest
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default=os.path.join(HERE, '..', 'kit_case'))
     ap.add_argument('--stl', default='/var/tmp/hackerslide-agent/render/kit-case/stl')
