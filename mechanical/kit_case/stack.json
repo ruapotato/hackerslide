@@ -1,0 +1,342 @@
+{
+ "params": {
+  "WALL": 1.8,
+  "FLOOR": 1.6,
+  "SKIN": 1.2,
+  "CLR": 0.25,
+  "AIR": 0.2,
+  "CORNER_R": 5.0,
+  "INNER_R": 1.0,
+  "CHAMFER": 0.8,
+  "LIP": 1.0,
+  "LIP_CLR": 0.15,
+  "WEB": 2.5,
+  "CHIN": 5.5,
+  "BOSS_D": 5.5,
+  "INSERT_D": 3.2,
+  "INSERT_L": 3.0,
+  "SCREW_D": 2.4,
+  "HEAD_D": 4.2,
+  "HEAD_DEPTH": 2.0,
+  "SCREW_L": 6.0,
+  "SCR_W": 55.5,
+  "SCR_H": 98.0,
+  "SCR_PCB_T": 1.6,
+  "SCR_FRONT": 4.3,
+  "SCR_BACK_PARTS": 1.9,
+  "SCR_GLASS_FROM_FAR": 6.54,
+  "SCR_GLASS_L": 84.96,
+  "SCR_AA_FROM_FAR": 9.65,
+  "SCR_AA_W": 48.96,
+  "SCR_AA_H": 73.44,
+  "SCR_VA_W": 49.56,
+  "SCR_VA_H": 74.04,
+  "SCR_HOLES": [
+   49.5,
+   92.0
+  ],
+  "SCR_HOLE_D": 3.2,
+  "SCR_HEADER_FROM_END": 2.0,
+  "SCR_PINS": 14,
+  "SCR_PITCH": 2.54,
+  "SCR_HEADER_END": "top",
+  "WINDOW_MARGIN": 0.15,
+  "CKB_W": 88.0,
+  "CKB_H": 54.0,
+  "CKB_T": 5.0,
+  "CKB_R": 4.0,
+  "CKB_PCB_T": 1.2,
+  "CKB_KEYS": 2.4,
+  "CKB_FACE_GAP": 0.6,
+  "CKB_BEZEL": 1.0,
+  "CKB_PAD": [
+   2.0,
+   6.0
+  ],
+  "GROVE": "wired",
+  "GROVE_Y": 7.5,
+  "GROVE_PLUG_OUT": 7.0,
+  "PSRAM_H": 1.75,
+  "T41_GAP": 2.0,
+  "USB_INSET": 0.5,
+  "CHG_L": 36.0,
+  "CHG_W": 23.0,
+  "CHG_T": 6.0,
+  "SWITCH_SLOT": [
+   8.5,
+   3.6
+  ],
+  "PROG_HOLE_D": 1.8,
+  "CELL_SWELL": 0.4,
+  "CELL_TOP_AIR": 0.2,
+  "CELL_STEP": 0.5,
+  "CELL_MARGIN": 2.5,
+  "CELL_WIRE_STRIP": 3.0,
+  "PCM_L": 4.0,
+  "MAH_PER_CC": 105.0
+ },
+ "layout": {
+  "BODY_W": 92.1,
+  "SCR_DEPTH": 7.800000000000001,
+  "T": 10.8,
+  "Z_SKIN": 9.600000000000001,
+  "Z_SCR_PCB_FRONT": 5.300000000000002,
+  "Z_SCR_PCB_BACK": 3.7000000000000015,
+  "Z_SCR_BACK": 1.8000000000000016,
+  "Z_CKB_FACE": 9.000000000000002,
+  "Z_CKB_BACK": 6.400000000000002,
+  "KEYS_PROUD": 0.6,
+  "CKB_X0": 2.05,
+  "CKB_Y0": 7.55,
+  "CKB_Y1": 61.55,
+  "SCR_X0": 2.05,
+  "SCR_Y0": 64.55,
+  "SCR_Y1": 162.55,
+  "BODY_H": 164.6,
+  "COL_X0": 57.8,
+  "COL_X1": 90.3,
+  "COL_W": 32.5,
+  "SCR_CX": 29.8,
+  "SCR_CY": 113.55000000000001,
+  "GLASS": [
+   2.05,
+   71.09,
+   57.55,
+   156.05
+  ],
+  "AA": [
+   5.32,
+   74.19999999999999,
+   54.28,
+   147.64
+  ],
+  "WINDOW": [
+   4.869999999999999,
+   73.74999999999997,
+   54.73,
+   148.09
+  ],
+  "SCR_HOLE_XY": [
+   [
+    5.050000000000001,
+    67.55000000000001
+   ],
+   [
+    5.050000000000001,
+    159.55
+   ],
+   [
+    54.55,
+    67.55000000000001
+   ],
+   [
+    54.55,
+    159.55
+   ]
+  ],
+  "SCR_PADS": [
+   [
+    13.29,
+    160.55
+   ],
+   [
+    15.83,
+    160.55
+   ],
+   [
+    18.37,
+    160.55
+   ],
+   [
+    20.91,
+    160.55
+   ],
+   [
+    23.450000000000003,
+    160.55
+   ],
+   [
+    25.990000000000002,
+    160.55
+   ],
+   [
+    28.53,
+    160.55
+   ],
+   [
+    31.07,
+    160.55
+   ],
+   [
+    33.61,
+    160.55
+   ],
+   [
+    36.15,
+    160.55
+   ],
+   [
+    38.69,
+    160.55
+   ],
+   [
+    41.230000000000004,
+    160.55
+   ],
+   [
+    43.77,
+    160.55
+   ],
+   [
+    46.31,
+    160.55
+   ]
+  ],
+  "T41_CX": 68.69,
+  "T41_CY": 133.01999999999998,
+  "T41_Y0": 102.11999999999998,
+  "Z_T41": 3.35,
+  "Z_T41_TOP": 4.92,
+  "Z_USB_TOP": 7.99,
+  "CHG": [
+   58.05,
+   64.55,
+   81.05,
+   100.55
+  ],
+  "Z_CHG": 1.6,
+  "Z_SPLIT": 5.92,
+  "CELL_T": 4.0,
+  "CELL_L": 80,
+  "CELL_WD": 49,
+  "CELL": [
+   7.55,
+   10.05,
+   87.55,
+   59.05
+  ],
+  "CELL_MAH": 1560,
+  "WALL_BOSSES": [
+   [
+    87.25,
+    159.74999999999997
+   ],
+   [
+    87.25,
+    68.55
+   ],
+   [
+    5.75,
+    4.75
+   ],
+   [
+    86.35,
+    4.75
+   ]
+  ],
+  "SCREW_TIP": 8.0
+ },
+ "numbers": {
+  "body": [
+   92.1,
+   164.6,
+   10.8
+  ],
+  "width": "CardKB 88.0 + 2 x 0.25 clearance + 2 x 1.8 wall",
+  "height": "wall + chin 5.5 + CardKB 54.0 + web 2.5 + screen 98.0 + clearances + wall",
+  "thickness": "skin 1.2 + screen 7.8 (front 4.3 + PCB 1.6 + back parts 1.9 EST) + air 0.2 + floor 1.6",
+  "stacks": {
+   "screen (sets T)": 10.8,
+   "Teensy (PSRAM on floor, USB top)": 9.49,
+   "charger": 9.1,
+   "CardKB + cell": 10.6
+  },
+  "column_w": 32.5,
+  "cell": {
+   "t": 4.0,
+   "w": 49,
+   "l": 80,
+   "mAh": 1560,
+   "at": [
+    7.55,
+    10.05,
+    87.55,
+    59.05
+   ]
+  },
+  "teensy": {
+   "cx": 68.69,
+   "cy": 133.02,
+   "z": 3.35,
+   "y0": 102.12,
+   "gap_to_charger": 1.57
+  },
+  "charger": [
+   58.05,
+   64.55,
+   81.05,
+   100.55
+  ],
+  "z_split": 5.92,
+  "keys_proud": 0.6,
+  "screws": {
+   "count": 8,
+   "size": "M2 x 6 + M2 heat-set inserts (3.2 hole, 3 long)",
+   "tip_z": 8.0,
+   "screen_insert": [
+    5.3,
+    8.6
+   ],
+   "wall_insert": [
+    5.92,
+    9.42
+   ]
+  },
+  "alternatives": {
+   "cell_behind_screen": {
+    "T": 14.4,
+    "cell": "3.0 x 50 x 85",
+    "note": "thicker: the cell adds to the screen stack, nothing gained"
+   },
+   "cell_beside_teensy": {
+    "T": 10.8,
+    "cell": "7.4 x 12 x 50",
+    "mAh": 430,
+    "note": "no thinner (the screen sets T), much smaller cell"
+   },
+   "screen_back_parts_0.9": {
+    "T": 9.8,
+    "cell": "3.0 x 49 x 80",
+    "mAh": 1170,
+    "note": "1 mm thinner if the screen's back socket is <= 0.9 mm (or comes off, or sits in a floor pocket); cell loses 1 mm"
+   },
+   "skin_0.8": {
+    "T": 10.4,
+    "note": "0.8 mm face (4 layers): weaker lip over the glass"
+   },
+   "grove_plug_kept": {
+    "W": 99.1,
+    "note": "keeping the Grove plug on the CardKB's left edge widens the body; the charger could then lie across with its USB on the right wall"
+   }
+  },
+  "print_checks": {
+   "front_shell": {
+    "triangles": 7996,
+    "open_or_bad_edges": 0,
+    "watertight": true,
+    "solid_valid": true,
+    "solids": 1,
+    "bytes": 399884
+   },
+   "back_shell": {
+    "triangles": 12064,
+    "open_or_bad_edges": 0,
+    "watertight": true,
+    "solid_valid": true,
+    "solids": 1,
+    "bytes": 603284
+   }
+  },
+  "collisions": []
+ }
+}
