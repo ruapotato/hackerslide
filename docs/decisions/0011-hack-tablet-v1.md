@@ -35,6 +35,18 @@ two, I really like the custom keyboard version."
   work stays on `main` (`hardware/handheld/`) and continues when it is
   taken up again.
 
+## Version 2: board direction (David, 2026-12-02)
+
+- **"If we have to do six layers so be it."** Version 2's board may have 6 layers; this replaces "simple, 2 or 4
+  layers" of 0010 for version 2.
+- **Architecture:** the keyboard on one side of the board, the computer parts on the other; that single board sits
+  next to (below) the screen and the cell goes behind the screen. Drawn as: key switches (and the two LEDs and the
+  speaker's pads, which must face the front) on the front side, everything else on the back side; the board keeps
+  its 20 mm under the panel's lower end (the trade-off against a keys-only footprint is in
+  [docs/handheld/README.md](../handheld/README.md#board-footprint-keys-only-or-20-mm-under-the-panel)).
+- Still David's: the body thickness (a 6-layer board thicker than 0.8 mm changes it unless the parts under the
+  panel are lowered; options in [docs/handheld/stack.md](../handheld/stack.md)).
+
 ## Facts as drawn (updated 2026-12-02)
 
 - **Power:** Adafruit #6092 (29.21 x 19.05 from Adafruit's PCB file; about
