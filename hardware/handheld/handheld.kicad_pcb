@@ -564,6 +564,17 @@
 			(uuid "7a88d4f8-02b3-46a7-9e80-240ab19f3275")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -763,6 +774,17 @@
 			(uuid "834dd0ab-5c63-444f-a601-9e558ec06bfe")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -962,6 +984,17 @@
 			(uuid "777f7236-0589-44cf-8a6f-d3d702669606")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -1161,6 +1194,17 @@
 			(uuid "c82d3443-6347-429e-af91-485aae67f687")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -1360,6 +1404,17 @@
 			(uuid "79d6a347-0849-4f0a-a7e9-f42e3f90e0a6")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -1559,6 +1614,17 @@
 			(uuid "82143fc8-2d6a-4331-a498-6226ac2f0fdc")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -1758,6 +1824,17 @@
 			(uuid "e9eba7a0-367b-4fc8-9ccc-9c56a5a10c19")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -1957,6 +2034,17 @@
 			(uuid "1f145e8d-837e-4dd6-9746-45031fe1b2d9")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -2156,6 +2244,17 @@
 			(uuid "615166ef-2400-431f-a182-b6bcc41ef90e")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -2355,6 +2454,17 @@
 			(uuid "62a41ed4-da76-45cd-822e-6da38de94f79")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -2554,6 +2664,17 @@
 			(uuid "ffd9aa57-f391-40f2-b912-f64026d0a5c5")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -2753,6 +2874,17 @@
 			(uuid "e034676d-a0a7-49f2-a5d8-c33dc0ef0e55")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -2952,6 +3084,17 @@
 			(uuid "14c2d1d2-7a00-488a-890b-eec6f404816e")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -3151,6 +3294,17 @@
 			(uuid "f751ab4e-2007-4a32-8c6b-ae6c5eb19e17")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -3350,6 +3504,17 @@
 			(uuid "90579fa6-a287-455e-8cee-92466d5534c0")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -3549,6 +3714,17 @@
 			(uuid "adb488a0-b7f2-4b31-8c72-f1dd4214539b")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -3748,6 +3924,17 @@
 			(uuid "4a8f30f0-dee0-472a-95dd-6e14f3593cf7")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -3947,6 +4134,17 @@
 			(uuid "984dff2e-c30e-42d7-a5c4-8ef90eb82e54")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -4146,6 +4344,17 @@
 			(uuid "bf741fa0-dc44-4db6-9307-a5d40375f7ac")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -4345,6 +4554,17 @@
 			(uuid "0aaa4212-ecf7-419a-a07a-e26227065da8")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -4544,6 +4764,17 @@
 			(uuid "f1253e80-c62f-473b-b674-c0a304ef6f04")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -4743,6 +4974,17 @@
 			(uuid "5e9c54b3-a002-4c63-ba7f-c0bd665f8342")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -4942,6 +5184,17 @@
 			(uuid "678fda94-eb4a-4ec4-bac2-a4c20ca8291c")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -5141,6 +5394,17 @@
 			(uuid "bdf3f678-279f-47de-b5b3-782ac457dfff")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -5340,6 +5604,17 @@
 			(uuid "d4ba9914-e512-4fa2-8645-c8ba274ec0cb")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -5539,6 +5814,17 @@
 			(uuid "29ac6fe1-737f-4b1e-8754-e07e657933cd")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -5738,6 +6024,17 @@
 			(uuid "37ad8ba6-ae02-4e4d-b6dc-76b9ef1ae7d7")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:WirePads_1x02_P2.5mm"
 		(layer "F.Cu")
@@ -5851,6 +6148,17 @@
 			(uuid "2d2bdcb2-3aa2-4137-b75d-ed5d83b61700")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/WirePads_1x02_P2.5mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "F.Cu")
@@ -6302,6 +6610,17 @@
 			(uuid "3cb62896-95af-4a24-b1c7-b3f82b8883aa")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "F.Cu")
@@ -6753,6 +7072,17 @@
 			(uuid "459dbd11-bb9f-40da-a37d-7cd10e3bb535")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -6952,6 +7282,17 @@
 			(uuid "16add45b-8cff-4a5b-a1a2-6f9d0804513d")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -7151,6 +7492,17 @@
 			(uuid "18b7b0f9-2ee4-4163-8b64-986381e5ef38")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -7350,6 +7702,17 @@
 			(uuid "109ad463-8fc0-49c5-a208-c5a468af599f")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -7549,6 +7912,17 @@
 			(uuid "daf03239-6358-4cb6-8acf-3c522a661699")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -7748,6 +8122,17 @@
 			(uuid "5cf30859-4098-421d-ac6b-6beb9d57928f")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -7947,6 +8332,17 @@
 			(uuid "079b679a-eeeb-4bed-bb27-32cb7233f8e7")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -8146,6 +8542,17 @@
 			(uuid "e7e6c58b-85d4-4fbd-8912-7293ebddb66b")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -8345,6 +8752,17 @@
 			(uuid "22ab64fb-885a-49d9-bed1-45129db64e4c")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "F.Cu")
@@ -8544,6 +8962,17 @@
 			(uuid "54d7b016-83fc-4793-b74d-6d117b1a96a6")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Package_DFN_QFN:VQFN-32-1EP_4x4mm_P0.4mm_EP2.8x2.8mm"
 		(layer "B.Cu")
@@ -9244,7 +9673,7 @@
 			(uuid "de27645c-e032-441f-9b00-dd29b4e20854")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/VQFN-32-1EP_4x4mm_P0.4mm_EP2.8x2.8mm.step"
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/VQFN-32-1EP_4x4mm_P0.4mm_EP2.8x2.8mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -13647,6 +14076,17 @@
 			(uuid "242674e5-b74f-4446-b75e-4931f133704a")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/Hirose_FH34SRJ-40S-0.5SH_1x40-1MP_P0.50mm_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
@@ -17349,7 +17789,7 @@
 			(uuid "14e0e369-a6c0-47b8-a2f5-a9aa14118755")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm.step"
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -34172,6 +34612,17 @@
 			(uuid "41549787-7ada-4b52-9128-7dc94fb4b529")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/Jack_3.5mm_XKB_PJ-3528S_EdgeNotch.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
@@ -36532,6 +36983,17 @@
 			(uuid "1ddef717-ac5a-427f-afd7-4b4326216a60")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/Texas_DLA0010A_VSON-HR-10_3x2mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "hackerslide:SW_GSwitch_GT-TC066A_3.7x3.7mm"
 		(layer "B.Cu")
@@ -36738,6 +37200,17 @@
 			(uuid "0967467d-6023-46d1-918c-cb7517fe5851")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
@@ -39160,7 +39633,7 @@
 			(uuid "b64a2bae-ac41-4ea9-844d-8ef514786fc4")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Connector_Card.3dshapes/microSD_HC_Molex_104031-0811.step"
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/microSD_HC_Molex_104031-0811.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -44002,6 +44475,17 @@
 			(uuid "591df3bc-9936-4098-a7fb-ffd81e78d189")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_GSwitch_GT-TC066A_3.7x3.7mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
@@ -46230,6 +46714,17 @@
 			(uuid "2dabfc90-f046-4ed9-ac88-a889eec37023")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/USB_C_Receptacle_HRO_TYPE-C-31-M-14_MidMount.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
@@ -46848,7 +47343,7 @@
 			(uuid "9b02553c-d71d-445f-8259-9e8a250514e0")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/TDFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.2mm.step"
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/TDFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.2mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -49222,6 +49717,17 @@
 			)
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23-5"
 		(layer "B.Cu")
@@ -62082,7 +62588,7 @@
 			(uuid "631373f7-7cde-4dee-b3dd-0b8741cd32a6")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPST_EVQP7C.step"
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/SW_SPST_EVQP7C.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -62427,7 +62933,7 @@
 			(uuid "5850e9af-56a7-492c-af3f-9e2c8b99edb3")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Murata_DFE201610P.step"
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/L_Murata_DFE201610P.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -63698,7 +64204,7 @@
 			(uuid "2cf31f67-7864-42de-a6ba-ba495ada820a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/RF_Module.3dshapes/ESP32-C6-MINI-1.step"
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/ESP32-C6-MINI-1.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -65312,6 +65818,17 @@
 			(uuid "102f0d2c-c01c-4c88-8eda-d0331f1d3692")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/NXP_MAPBGA-196_12x12mm_Layout14x14_P0.8mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
@@ -67435,7 +67952,7 @@
 			(uuid "e7308eb5-4b1d-472c-953e-328c30976ca1")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Murata_DFE201610P.step"
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/L_Murata_DFE201610P.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -69768,7 +70285,7 @@
 			(uuid "36c44b7c-224d-4f3b-96f8-dfd3531ddfec")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm.step"
+		(model "${KIPRJMOD}/../lib/hackerslide.3dshapes/TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
