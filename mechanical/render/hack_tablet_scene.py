@@ -2,7 +2,7 @@
 (turned over) beside a flat cell in one layer behind it - for stills.
 
   blender -b --factory-startup -P hack_tablet_scene.py -- SHOT OUT_DIR [--size W H] [--samples N]
-  SHOT: ht_hero ht_front ht_side ht_explode ht_xray ht_compare
+  SHOT: ht_hero ht_front ht_side ht_explode ht_xray ht_open ht_compare
 
 The shells: the STLs and stack.json of mechanical/src/hack_tablet.py (mechanical/kit_case_tablet/).  The modules are
 drawn from the same numbers: the Teensy and the panel as in kit_case_scene.py, plain placeholders (no maker's marks)
@@ -28,7 +28,7 @@ import devkit_parts as D  # noqa: E402
 import kit_case_scene as K  # noqa: E402
 
 MODEL = os.path.join(HERE, '..', 'kit_case_tablet')
-LAYER = ('teensy', 'cell', 'charger', 'jack', 'grove', 'switch', 'wires', 'sdx', 'pololu')
+LAYER = ('teensy', 'cell', 'charger', 'jack', 'grove', 'switch', 'wires', 'sdx', 'pololu', 'card', 'pads')
 EXPLODE = dict(back_shell=0, **{n: 30 for n in LAYER}, screen=62, front_shell=96)
 
 
@@ -106,6 +106,8 @@ def pololu(m, parent, g):
 def sdx(m, parent, g):
     """the microSD extender: socket board (right wall), push-push socket, a latched card, the flex, the plug"""
     root = S.empty('sdx', parent)
+    if not g.get('SDX'):
+        return root
     orange = S.mat('ht_fpc', (0.75, 0.33, 0.04), 0.35, coat=0.4)
     x0, y0, x1, y1 = g['SDX']
     z0 = g['Z_SDX']
@@ -134,6 +136,33 @@ def sdx(m, parent, g):
             S.cube('sdx_bend', px0 + 0.1, yb - 0.2, z, px1 - 0.1, yb + 0.2, zz[i + 1] + g['SDX_FLEX_T'], orange, root, 0.15)
     p = g['PLUG']
     S.cube('sdx_plug', p[0], p[1], g['Z_PLUG'][0], p[2], p[3] - 0.05, g['Z_PLUG'][1], orange, root, 0.2)
+    return root
+
+
+def card(m, parent, g):
+    """the microSD card in the Teensy's socket: the end that shows, and (hidden in the socket) the rest"""
+    root = S.empty('card', parent)
+    if g.get('SDX'):
+        return root
+    x0, y0, x1, y1 = g['PLUG']
+    z0, z1 = g['Z_PLUG']
+    S.cube('card_body', x0, y0, z0 + 0.05, x1, y0 + g['TF_CARD'][0], z1 - 0.05, S.mat('ht_card', (0.05, 0.12, 0.35), 0.4), root, 0.4)
+    S.cube('card_label', x0 + 1.0, y0 + 0.8, z0 + 0.03, x1 - 1.0, y0 + 9.0, z0 + 0.06, m.accent, root, 0.2)
+    return root
+
+
+def pads(m, parent, g):
+    root = S.empty('pads', parent)
+    if not g.get('FOAM'):
+        return root
+    foam = S.mat('ht_foam', (0.30, 0.31, 0.33), 0.9)
+    ps = D.TEENSY['psram'][0]
+    cx, cy = pin(g, ps['x'], ps['y'])
+    z0 = g['Z_T41_TOP'] if g['PSRAM'] else g['Z_T41_HI']
+    S.cube('pad_teensy', cx - 2.3, cy - 2.3, z0, cx + 2.3, cy + 2.3, g['Z_SCR_PCB_BACK'] - 0.02, foam, root, 0.3)
+    q = g['CHG']
+    cx, cy = (q[0] + q[2]) / 2 + 2, (q[1] + q[3]) / 2
+    S.cube('pad_chg', cx - 4, cy - 5, g['Z_CHG'] + g['CHG_T'] + 0.05, cx + 4, cy + 5, g['Z_SCR_PCB_BACK'] - 0.02, foam, root, 0.3)
     return root
 
 
@@ -275,7 +304,8 @@ class Tablet:
                       front_shell=K.stl(os.path.join(sc, 'front_shell.stl'), 'front_shell', m.pla, self.root),
                       screen=K.screen(m, self.root, g), teensy=teensy(m, self.root, g), charger=charger(m, self.root, g),
                       jack=jack(m, self.root, g), grove=grove(m, self.root, g), switch=switch(m, self.root, g),
-                      cell=cell(m, self.root, g), sdx=sdx(m, self.root, g), pololu=pololu(m, self.root, g), wires=wires(m, self.root, g))
+                      cell=cell(m, self.root, g), sdx=sdx(m, self.root, g), pololu=pololu(m, self.root, g), card=card(m, self.root, g),
+                      pads=pads(m, self.root, g), wires=wires(m, self.root, g))
         self.base = {n: o.location.copy() for n, o in self.o.items()}
 
     def set(self, explode=0.0):
@@ -335,10 +365,11 @@ def main():
         facing(S.text('side_note', f'floor + layer ({g["LAYER_SET_BY"]}) + air + screen back parts + PCB + glass + lip = {st}',
                       x, H / 2, T + 9, 2.6, m.label))
         facing(S.text('side_cap', cap, x, H / 2, T + 16, 3.6, m.accent))
-        c = g['SDX_CARD']
-        sy = (c[1] + c[3]) / 2
-        S.cube('sd_tick', x - 0.12, sy - 0.12, T + 0.5, x + 0.12, sy + 0.12, T + 3.5, m.accent)
-        facing(S.text('sd_txt', 'microSD slot (push-push, card out without opening)', x, sy + 2, T + 5, 2.6, m.accent))
+        c = g['SDX_CARD'] if g.get('SDX') else None
+        sy = (c[1] + c[3]) / 2 if c else 0
+        if c:
+            S.cube('sd_tick', x - 0.12, sy - 0.12, T + 0.5, x + 0.12, sy + 0.12, T + 3.5, m.accent)
+            facing(S.text('sd_txt', 'microSD slot (push-push, card out without opening)', x, sy + 2, T + 5, 2.6, m.accent))
         S.aim(cam, (W, H / 2 + 8, T / 2 + 6), 90, 3, 300, 70)
     elif shot == 'ht_explode':
         ht.set(1.0)
@@ -347,7 +378,7 @@ def main():
         cl = f"cell {g['CELL_T']:g} x {g['CELL_WD']} x {g['CELL_L']}  ~{g['CELL_MAH']:,} mAh"
         for n, z, label in (('back_shell', 3, 'back shell'),
                             ('teensy', EXPLODE['teensy'] + 4, 'layer: Teensy 4.1 (turned over) + ' + cl),
-                            ('jack', EXPLODE['jack'] - 2, '  + #6092 charger over the microSD extender, jack, Grove, switch'),
+                            ('jack', EXPLODE['jack'] - 2, '  + #6092 charger (raised over the card), jack, Grove, switch'),
                             ('screen', EXPLODE['screen'] + 8, '3.5" panel'), ('front_shell', EXPLODE['front_shell'] + T, 'front shell')):
             t = S.text('ex_' + n, label, W + 22, H / 2, z, 4.4, m.label, align='LEFT')
             t.rotation_euler = (math.radians(90), 0, math.radians(32))
@@ -368,15 +399,20 @@ def main():
         K.leader(bx, by, R, 'program button: pin hole in the back', m.accent, 'LEFT', z, 3.2)
         q = g['CHG']
         pw = 'Adafruit #6092 charger, buck off (EN low)' if g.get('POL') else 'Adafruit #6092: bq25185 charger + 3.3 V buck'
-        K.leader((q[0] + q[2]) / 2 + 3, 34.5 + g['CHIN'] - 6.7, R, pw, m.accent, 'LEFT', z, 3.2)
-        S.text('chg_sub', '(over the microSD socket board)', R + 1.5, 30.5 + g['CHIN'] - 6.7, z + 0.1, 2.8, m.label, align='LEFT')
-        c = g['SDX_CARD']
-        K.leader(W - 0.3, (c[1] + c[3]) / 2, R, 'microSD slot: push-push socket on the extender', m.accent, 'LEFT', z, 3.2)
-        fp = g['FLEX_PACK']
-        K.leader((fp[0] + fp[2]) / 2, (fp[1] + fp[3]) / 2 + 2, R, "extender flex (folded), plug in the Teensy's socket", m.accent, 'LEFT', z, 3.0)
+        K.leader((q[0] + q[2]) / 2 + 3, (q[1] + q[3]) / 2 - 3, R, pw, m.accent, 'LEFT', z, 3.2)
+        if g.get('SDX'):
+            S.text('chg_sub', '(over the microSD socket board)', R + 1.5, (q[1] + q[3]) / 2 - 7, z + 0.1, 2.8, m.label, align='LEFT')
+            c = g['SDX_CARD']
+            K.leader(W - 0.3, (c[1] + c[3]) / 2, R, 'microSD slot: push-push socket on the extender', m.accent, 'LEFT', z, 3.2)
+            fp = g['FLEX_PACK']
+            K.leader((fp[0] + fp[2]) / 2, (fp[1] + fp[3]) / 2 + 2, R, "extender flex (folded), plug in the Teensy's socket", m.accent, 'LEFT', z, 3.0)
+        else:
+            S.text('chg_sub', '(raised: the microSD card slides out under it)', R + 1.5, (q[1] + q[3]) / 2 - 7, z + 0.1, 2.8, m.label, align='LEFT')
+            pc = g['PLUG']
+            K.leader((pc[0] + pc[2]) / 2, pc[3] - 0.5, R, "microSD card in the Teensy's socket (faces the back)", m.accent, 'LEFT', z, 3.0)
         K.leader((g['SWITCH'][0] + g['SWITCH'][2]) / 2, H - 1.0, L, 'power switch: #6092 EN to GND', m.label, 'RIGHT', z, 3.2)
         if g['GROVE']:
-            K.leader((g['GROVE'][0] + g['GROVE'][2]) / 2, 4.0, L, 'Grove socket (CardKB, optional)', m.label, 'RIGHT', z - 0.5, 3.2)
+            K.leader((g['GROVE'][0] + g['GROVE'][2]) / 2, 11.0, L, 'Grove socket (CardKB, optional)', m.label, 'RIGHT', z - 0.5, 3.2)
         K.leader((g['JACK'][0] + g['JACK'][2]) / 2, 1.0, R, '3.5 mm jack (Teensy MQS + RC filter)', m.accent, 'LEFT', z - 0.5, 3.2)
         if g.get('POL'):
             K.leader((g['POL'][0] + g['POL'][2]) / 2, 8.0, L, 'Pololu #5719, 3.7 V -> Teensy VIN', m.label, 'RIGHT', z, 3.2)
@@ -390,10 +426,39 @@ def main():
         px, py = g['SCR_PADS'][0]
         K.leader(px, py, L, 'panel pads -> Teensy (wires)', m.label, 'RIGHT', z, 3.2)
         hx, hy = g['SCR_HOLE_XY'][0]
-        K.leader(hx, hy, L, 'M2 screws on the panel\'s holes', m.label, 'RIGHT', z, 3.2)
+        K.leader(hx, hy, L, '3 x M2 from the back (none top right: hook ridge)', m.label, 'RIGHT', z, 3.2)
         K.leader(c[0] + 4, c[3] - 4, L, '3.5" panel above (see-through)', m.label, 'RIGHT', z, 3.2)
         S.aim(cam, (W / 2 + 3, H / 2 - 8, 0), 0, 90, 540, 70)
         cam.rotation_euler = (0, 0, 0)
+    elif shot == 'ht_open':
+        # screen down, back shell off and set beside it (outside up), the card popped out of the Teensy's socket
+        ht.root.rotation_euler = (0, math.pi, 0)
+        ht.root.location = (W, 0, T)
+        bs = ht.o['back_shell']
+        zb = g['Z_SPLIT'] + g['LIP']
+        bs.location = Vector((-(W + 16), 0, T - zb))
+        ht.hide(['pads'], False)
+        cd = ht.o['card']
+        cd.location = cd.location + Vector((0, -(g['TF_EJECT'] + 3.0), 0))
+        pc = g['PLUG']
+        ax = W - (pc[0] + pc[2]) / 2                                  # world x after the flip
+        za = T - g['Z_PLUG'][0] + 0.6
+        ya = pc[1] - g['TF_EJECT'] - 4
+        S.cube('arrow', ax - 0.4, ya - 9, za, ax + 0.4, ya, za + 0.25, m.accent)
+        for k in (-1, 1):
+            S.cube('arrow_h', ax - 0.4 + k * 1.2, ya - 9.3, za, ax + 0.4 + k * 1.2, ya - 7.2, za + 0.25, m.accent)
+        for i, (x, y) in enumerate([xy for j, xy in enumerate(g['SCR_HOLE_XY']) if j != g['HOLE_TR']]):
+            sx = W + 16 + 4 + i * 6                                   # the three screws, lying by the back shell
+            bpy.ops.mesh.primitive_cylinder_add(radius=1.0, depth=g['SCREW_L'], vertices=24, location=(sx, -8, 1.0), rotation=(math.pi / 2, 0, 0))
+            bpy.context.active_object.data.materials.append(m.steel)
+            bpy.ops.mesh.primitive_cylinder_add(radius=1.9, depth=2.0, vertices=24, location=(sx, -8 + g['SCREW_L'] / 2 + 1.0, 1.9), rotation=(math.pi / 2, 0, 0))
+            bpy.context.active_object.data.materials.append(m.steel)
+        S.text('cap', f'opened: 3 x M2 screws out, back shell off  ({W:g} x {H:g} x {T:g} mm)', W / 2 + 22, -24, 0.1, 3.8, m.accent)
+        S.text('cap2', "microSD card faces you in the Teensy's socket: push to release, it slides out under the charger",
+               W / 2 + 22, -31, 0.1, 3.0, m.label)
+        S.text('cap3', 'Teensy and charger stay put (foam pads to the screen); nothing is unplugged', W / 2 + 22, -36.5, 0.1, 3.0, m.label)
+        floor.location = (W / 2 + 20, H / 2, -0.05)
+        S.aim(cam, (W / 2 + 8, H / 2 - 18, 2), -18, 52, 520, 70)
     elif shot == 'ht_compare':
         gap = 26.0
         kc = K.Case(m, W + gap)
