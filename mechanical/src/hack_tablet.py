@@ -1,23 +1,34 @@
-"""HACK TABLET (a concept for David, branch kit-case): the kit case cut down to a phone-like slab.  The 3.5" screen fills
-the front; one layer behind it holds the Teensy 4.1 (turned over, along the long axis, micro-USB out the top wall) and,
-beside it, a flat LiPo pouch; the charger, the headphone jack and an optional Grove socket share the Teensy's strip
-below its far end.  Nothing sits beside the screen, so the body is the screen outline plus walls.
+"""HACK TABLET (version 1 of the handheld, decision 0011): the kit case cut down to a phone-like slab.  The 3.5" screen
+fills the front; one layer behind it holds the Teensy 4.1 (turned over, along the long axis, micro-USB out the top wall)
+and, beside it, a flat LiPo pouch.  Below the Teensy, in its strip: the Adafruit #6092 charger lying over the microSD
+extender's socket board (card slot in the right wall), the extender's flex folded under the charger into the Teensy's own
+socket.  A chin below the screen holds the bottom row (headphone jack, optional Grove socket, the Pololu in the 'pololu'
+power option); the power switch is in the top wall beside the USB.  So the body is the screen outline plus walls plus
+the chin.
 
-  VENV/bin/python hack_tablet.py [--out DIR] [--stl DIR]       (also: kit_case.py --variant tablet ...)
+  VENV/bin/python hack_tablet.py [--out DIR] [--stl DIR] [--set NAME=VALUE ...]   (also: kit_case.py --variant tablet ...)
 
-    DIR (default mechanical/kit_case_tablet/): stack.json (every number the renders use, plus the thickness table)
-        and scene/*.stl (the modules as boxes, for the collision check and the renders)
+    DIR (default mechanical/kit_case_tablet/): stack.json (every number the renders use, plus the thickness table and
+        the power-option table) and scene/*.stl (the modules as boxes, for the collision check and the renders)
     --stl DIR (default /var/tmp/hackerslide-agent/render/hack-tablet/stl): the two shells ORIENTED FOR PRINTING (front
         shell face down, back shell back down), each checked watertight; copied to DIR/stl as well
+    --set POWER="'pololu'" (or GROVE_PORT=None, PSRAM=False, SD_REMOVED=True, CHIN=..., ...): another variant
 
 Frame as kit_case.py: x across (0 = left wall's outer face), y up the device (0 = bottom), z thickness (0 = back,
 T = front face).  Module sizes are named parameters from published drawings or estimates (EST); correct them after
-measuring and run again: the body, the layer, the cell and every opening follow.
+measuring and run again: the body, the chin, the layer, the cell and every opening follow.
 
-Thickness, from the back: FLOOR + the LAYER (the deepest of: the Teensy as it lies, the jack, the charger, the cell +
-swell) + AIR + the screen's back parts (its microSD socket, or what is left once it is taken off) + screen PCB + glass
-stack + SKIN.  The Grove socket stands taller than the layer but sits in a floor pocket under the screen's bare corner;
-if even that is not enough it lifts the screen (stack.json says what sets T for each case).
+Thickness, from the back: FLOOR + the LAYER (the deepest of: the Teensy as it lies, the jack, the charger stack (socket
+board in a floor pocket, socket, flex, charger), the cell + swell) + AIR + the screen's back parts (its microSD socket,
+or what is left once it is taken off) + screen PCB + glass stack + SKIN.  The Grove socket stands taller than the layer
+but sits in a floor pocket under the screen's bare bottom edge.
+
+Power ('6092'): Teensy VUSB pad -> #6092 VU; #6092 3V -> Teensy 3.3V pin (VIN-VUSB pads cut, VIN open); #6092 EN ->
+slide switch -> GND is the power switch; cell -> BAT; 1M/1M divider BAT -> A0.  ('pololu'): #6092 buck held off, its
+load output -> Pololu #5719 set to 3.7 V -> Teensy VIN (VIN-VUSB cut); the switch then on the Pololu's EN.
+
+microSD: the Teensy's socket is at its inner end; a one-piece FPC extender (card-shaped plug, ~6.5 mm flex, push-push
+socket on a 21.5 x 18.1 board, 100 mm overall) brings the card to the right wall, with a finger scoop round the slot.
 
 Audio: the Teensy's MQS output (pins 10 and 12) through an RC filter to a Same Sky SJ-3523-SMT jack (published drawing:
 6.0 x 5.0 x 14.5 with its nose, nose 5.0 dia).  It is the thinnest orderable route: the UDA1334A breakout (#3678,
@@ -68,16 +79,40 @@ P = dict(
     PSRAM_H=1.75,
     USB_INSET=0.5,
     PROG_HOLE_D=1.8,
-    # --- charger: Adafruit LiIon/LiPoly Backpack #2124 (15 x 17 x 2, 7 with its JST: JST off, cell leads soldered);
-    #     takes 5 V from the Teensy's VUSB pad, cell out to VIN through the switch
-    CHG_W=15.0, CHG_L=17.0, CHG_T=2.0,
-    SWITCH_SLOT=(8.5, 3.6),           # right-wall slot for a sub-miniature slide switch in the cell lead
+    # --- power: Adafruit #6092 (bq25185 charger + TPS62569 3.3 V buck).  Board 29.21 x 19.05 from Adafruit's PCB file
+    #     (github adafruit/Adafruit-bq25185-with-3.3V-Buck-PCB, CC BY-SA 3.0; the shop's 30.2 includes the USB-C
+    #     overhang).  USB-C, terminal blocks and JST taken off.  Wired: Teensy VUSB pad -> VU; 3V -> Teensy 3.3V (VIN-VUSB
+    #     pads cut, VIN open); EN -> slide switch -> GND (the power switch); cell -> BAT; 1M/1M divider BAT -> A0.
+    POWER='6092',                     # '6092' (its buck feeds 3.3V) or 'pololu' (#6092 buck off, Pololu #5719 at 3.7 V -> VIN)
+    CHG_W=19.05, CHG_L=29.21,
+    CHG_PCB=1.6,                      # EST: Adafruit's usual 1.6 mm (the .brd does not say)
+    CHG_PARTS=1.45,                   # tallest left on top: TLV62569 SOT-23-5 (DBV, 1.45 max); 0805 22 uF ~1.25; L1 252012 1.2
+    CHG_UNDER=0.2,                    # EST: solder left where the through-hole USB-C / terminal-block legs came out
+    CHG_CLR=0.15,
+    POLOLU=(16.5, 10.9, 4.0),         # Pololu #5719 (buck-boost, set 3.7 V): as given, 'pololu' option only
+    SWITCH_SLOT=(8.5, 3.6),           # top-wall slot for a sub-miniature slide switch (EN to GND)
     SWITCH_BODY=(8.6, 3.5, 3.6),      # EST: along the wall, inward, high
+    # --- microSD extender: one-piece FPC, card-shaped plug in the Teensy's socket, flex, push-push socket on a small board
+    #     (the 10 cm FPC type, e.g. Amazon B0D7YZ5PG3: listing drawing 100 overall, socket board 21.5 x 18.1, 2 mm holes).
+    #     Socket board on the right wall (card in and out there), under the charger; flex folded under the charger.
+    SDX_LEN=100.0,                    # overall, plug tip to board edge (listing)
+    SDX_BOARD=(18.1, 21.5),           # along the card, across (listing)
+    SDX_BOARD_T=0.6,                  # EST (FPC + stiffener)
+    SDX_SOCKET=(15.0, 14.5, 1.85),    # EST: push-push microSD socket along the card, across, high
+    SDX_MOUTH_IN=0.3,                 # EST: socket mouth in from the board edge
+    SDX_CARD_OUT=2.0,                 # EST: a latched card's end beyond the socket mouth
+    SDX_PLUG=(15.0, 11.0, 0.8),       # card-shaped plug (microSD outline 15 x 11)
+    SDX_PLUG_OUT=2.5,                 # EST: plug beyond the Teensy's socket end when latched
+    SDX_CARD_Z=(0.45, 1.25),          # EST: card faces from the PCB face inside a 1.85 socket
+    SDX_FLEX_W=6.5, SDX_FLEX_T=0.15,  # EST: scaled from the listing photo / typical single-layer FPC
+    SDX_NOTCH=(1.0, 20.0),            # finger scoop round the slot: depth, radius
     # --- jack: Same Sky SJ-3523-SMT (drawing 04/15/2025): body 6 wide x 5 high x 12 long + nose 5.0 dia x 2.5
     JACK_W=6.0, JACK_H=5.0, JACK_L=12.0, JACK_NOSE_D=5.0, JACK_NOSE_L=2.5, JACK_CZ=2.5,
     # --- optional Grove socket for a CardKB (M5Stack's HY2.0-4P right-angle socket: 10.1 x 11.8 x 6.5, EST reading)
-    GROVE_PORT='socket',              # 'socket' (right wall, above the bottom-right post) or None
+    GROVE_PORT='socket',              # 'socket' (bottom wall) or None
     GROVE_W=10.1, GROVE_D=11.8, GROVE_H=6.5, GROVE_MOUTH=(9.0, 5.0),   # mouth: EST, the plug's outline + clearance
+    # --- chin: extra length below the screen for the bottom row (jack, Grove, Pololu); None = the least that fits
+    CHIN=None,
     # --- cell: flat LiPo pouch beside the Teensy
     CELL_T=None,                      # None: the thickest CELL_STEP that fits the layer the other parts set
     CELL_SWELL=0.4, CELL_TOP_AIR=0.2, CELL_STEP=0.5, CELL_EDGE=0.3, PCM_L=4.0,
@@ -86,16 +121,20 @@ P = dict(
 STD_POCKET_PARTS = ('usb', 'sd', 'jack', 'grove')
 
 
-def layout(p):
+def layout(p, chin=None):
     g = dict(p)
     W, CLR, F = p['WALL'], p['CLR'], p['FLOOR']
+    if chin is None:
+        chin = p['CHIN'] if p['CHIN'] is not None else _least_chin(p)
+    g['CHIN'] = E = round(chin, 2)
     g['BODY_W'] = BW = round(2 * W + 2 * CLR + p['SCR_W'], 2)
-    g['BODY_H'] = BH = round(2 * W + 2 * CLR + p['SCR_H'], 2)
-    g['SCR_X0'] = g['SCR_Y0'] = W + CLR
+    g['BODY_H'] = BH = round(2 * W + 2 * CLR + p['SCR_H'] + E, 2)
+    g['SCR_X0'] = W + CLR
+    g['SCR_Y0'] = W + CLR + E                               # the chin is below the screen
     g['SCR_Y1'] = g['SCR_Y0'] + p['SCR_H']
     g['SCR_CX'] = g['SCR_X0'] + p['SCR_W'] / 2
     g['SCR_CY'] = (g['SCR_Y0'] + g['SCR_Y1']) / 2
-    far = g['SCR_Y0']                                       # header end (wire pads) at the top, like the kit case
+    far = g['SCR_Y0']
     g['GLASS'] = [g['SCR_X0'], far + p['SCR_GLASS_FROM_FAR'], g['SCR_X0'] + p['SCR_W'], far + p['SCR_GLASS_FROM_FAR'] + p['SCR_GLASS_L']]
     aa_c = far + p['SCR_AA_FROM_FAR'] + p['SCR_AA_H'] / 2
     g['AA'] = [g['SCR_CX'] - p['SCR_AA_W'] / 2, aa_c - p['SCR_AA_H'] / 2, g['SCR_CX'] + p['SCR_AA_W'] / 2, aa_c + p['SCR_AA_H'] / 2]
@@ -105,41 +144,80 @@ def layout(p):
     g['SCR_HOLE_XY'] = [(g['SCR_CX'] + i * hx / 2, g['SCR_CY'] + j * hy / 2) for i in (-1, 1) for j in (-1, 1)]
     g['HOLE_TR'] = 3                                        # index of the top-right hole (over the Teensy's USB end)
     g['SCR_PADS'] = [(g['SCR_CX'] + (i - (p['SCR_PINS'] - 1) / 2) * p['SCR_PITCH'], g['SCR_Y1'] - p['SCR_HEADER_FROM_END']) for i in range(p['SCR_PINS'])]
-    # ---- the strip right of the cell: Teensy above, charger / jack / Grove below it
-    sw_d = p['SWITCH_BODY'][1]
-    g['STRIP_W'] = max(T41['W'] + 2 * CLR, p['CHG_W'] + sw_d + 3 * CLR, p['JACK_W'] + 0.5 + p['GROVE_D'] + 2 * CLR)
+    g['HOOK_Y'] = [p['HOOK'][2] + E, p['HOOK'][3] + E]
+    r = p['BOSS_D'] / 2
+    bl, tl, br = g['SCR_HOLE_XY'][0], g['SCR_HOLE_XY'][1], g['SCR_HOLE_XY'][2]
+    # ---- the strip right of the cell: Teensy above; the charger over the microSD socket board below it
+    sdd, sdw = p['SDX_BOARD']
+    g['STRIP_W'] = max(T41['W'] + 2 * CLR, p['CHG_W'] + 2 * p['CHG_CLR'], sdd + CLR)
     g['STRIP_X0'] = BW - W - g['STRIP_W']
-    # Teensy, turned over: body x = CX - ty, body y = CY - tx; component side down
-    g['T41_CX'] = BW - W - CLR - T41['W'] / 2
+    g['T41_CX'] = BW - W - CLR - T41['W'] / 2               # Teensy, turned over: body x = CX - ty, body y = CY - tx
     g['T41_CY'] = BH - p['USB_INSET'] + USB_FACE
-    g['T41_Y0'] = g['T41_CY'] - SD_END
+    g['T41_Y0'] = g['T41_CY'] - SD_END                      # its microSD socket's end (the extender plug goes in here)
     pk = p['POCKET']
     below = max(T41['usb']['h'] - pk, T41['sd']['h'] - pk, T41['button']['h'], T41['mcu']['h'], max(c['h'] for c in T41['chips']), T41['crystal']['h'])
-    g['Z_T41_LO'] = F + below                               # component face (down)
-    g['Z_T41_HI'] = g['Z_T41_LO'] + T41['T']                # PSRAM face (up)
+    g['Z_T41_LO'] = F + below
+    g['Z_T41_HI'] = g['Z_T41_LO'] + T41['T']
     g['Z_T41_TOP'] = g['Z_T41_HI'] + (p['PSRAM_H'] if p['PSRAM'] else 0.0)
     g['Z_USB'] = [g['Z_T41_LO'] - T41['usb']['h'], g['Z_T41_LO']]
-    # jack at the bottom wall, left of the strip; Grove socket on the right wall above the bottom-right post
-    jx0 = g['STRIP_X0'] + CLR
-    g['JACK'] = [jx0, 0.2 + p['JACK_NOSE_L'], jx0 + p['JACK_W'], 0.2 + p['JACK_NOSE_L'] + p['JACK_L']]
+    # extender plug: the part of the card-shaped plug outside the Teensy's socket
+    pl, pw, pt = p['SDX_PLUG']
+    c0, c1 = p['SDX_CARD_Z']
+    g['PLUG'] = [g['T41_CX'] - pw / 2, g['T41_Y0'] - p['SDX_PLUG_OUT'], g['T41_CX'] + pw / 2, g['T41_Y0']]
+    g['Z_PLUG'] = [g['Z_T41_LO'] - c1, g['Z_T41_LO'] - c0]
+    # socket board: on the right wall above the bottom-right post, in a floor pocket; slot in the right wall
+    y0 = br[1] + r + 0.3
+    g['SDX'] = [BW - W - sdd, y0, BW - W, y0 + sdw]
+    g['Z_SDX'] = F - pk
+    zs = g['Z_SDX'] + p['SDX_BOARD_T']
+    sl_, sw_, sh_ = p['SDX_SOCKET']
+    mouth = BW - W - p['SDX_MOUTH_IN']
+    yc = y0 + sdw / 2
+    g['SDX_SOCK'] = [mouth - sl_, yc - sw_ / 2, mouth, yc + sw_ / 2]
+    g['Z_SDX_SOCK'] = [zs, zs + sh_]
+    g['SDX_CARD'] = [mouth + p['SDX_CARD_OUT'] - pl, yc - pw / 2, mouth + p['SDX_CARD_OUT'], yc + pw / 2]   # a latched card
+    g['Z_SDX_CARD'] = [zs + c0, zs + c0 + 0.7]
+    g['SDX_CARD_END_IN'] = round(BW - g['SDX_CARD'][2], 2)   # how far a latched card's end sits inside the outer face
+    # flex: off the board's inner edge, folded up and back over the socket, turned (45-degree crease) up the device,
+    # the rest of its length laid in a zigzag pack under the charger, into the plug's end
+    fw, ft = p['SDX_FLEX_W'], p['SDX_FLEX_T']
+    zf0 = g['Z_SDX_SOCK'][1] + 0.05
+    zf1 = zf0 + 2 * ft + 0.05
+    fx = g['T41_CX']
+    g['FLEX_FOLD'] = [g['SDX'][0] - 1.1, yc - fw / 2, g['SDX'][0], yc + fw / 2, g['Z_SDX'], zf1]
+    g['FLEX_RUN_X'] = [g['SDX'][0], yc - fw / 2, fx + fw / 2, yc + fw / 2, zf0, zf1]
+    g['FLEX_RUN_Y'] = [fx - fw / 2, yc - fw / 2, fx + fw / 2, g['SDX'][3] + 0.2, zf0, zf1]
+    g['FLEX_PACK'] = [fx - fw / 2 - 0.1, g['SDX'][3] + 0.2, fx + fw / 2 + 0.1, g['PLUG'][1] - 0.05, F - pk + 0.05, zf1]   # in a floor pocket
+    route = 1.1 + 3.2 + (fx - g['SDX'][0]) + (g['SDX'][3] + 0.2 - yc)
+    free = p['SDX_LEN'] - pl - sdd
+    pack_l = g['FLEX_PACK'][3] - g['FLEX_PACK'][1]
+    g['FLEX_FREE'] = round(free, 1)
+    g['FLEX_ROUTE'] = round(route, 1)
+    g['FLEX_PACK_LAYERS'] = max(1, math.ceil((free - route) / max(pack_l - 1.0, 1.0)))
+    g['FLEX_PACK_H'] = round(g['FLEX_PACK_LAYERS'] * (ft + 0.12), 2)
+    # charger over the socket board (and the flex, and the plug)
+    g['CHG_T'] = round(p['CHG_PCB'] + p['CHG_PARTS'] + p['CHG_UNDER'], 2)
+    cx1 = BW - W - p['CHG_CLR']
+    g['CHG'] = [cx1 - p['CHG_W'], y0, cx1, y0 + p['CHG_L']]
+    g['Z_CHG'] = round(max(zf1 + 0.1, g['Z_PLUG'][1] + 0.15), 2)
+    # ---- the bottom row (below the cell and the socket board): jack, Grove socket, Pololu
+    g['ROW'] = row = _bottom_row(p, g)
+    g['JACK'] = row['jack']
     g['Z_JACK'] = F - pk
-    r = p['BOSS_D'] / 2
-    br = g['SCR_HOLE_XY'][2]
-    if p['GROVE_PORT']:
-        gy0 = br[1] + r + 0.3
-        g['GROVE'] = [BW - W - p['GROVE_D'], gy0, BW - W, gy0 + p['GROVE_W']]
-        g['Z_GROVE'] = F - pk
-        top_low = g['GROVE'][3]
-    else:
-        g['GROVE'] = None
-        top_low = 0.0
-    cy0 = max(g['JACK'][3], top_low) + CLR
-    g['CHG'] = [g['STRIP_X0'] + CLR, cy0, g['STRIP_X0'] + CLR + p['CHG_W'], cy0 + p['CHG_L']]
-    g['Z_CHG'] = F
-    g['SWITCH'] = [BW - W - sw_d, (cy0 + g['CHG'][3]) / 2 - p['SWITCH_BODY'][0] / 2, BW - W, (cy0 + g['CHG'][3]) / 2 + p['SWITCH_BODY'][0] / 2]
-    g['Z_SWITCH'] = [F, F + p['SWITCH_BODY'][2]]
+    g['GROVE'] = row.get('grove')
+    g['Z_GROVE'] = F - pk
+    g['POL'] = row.get('pololu')
+    g['Z_POL'] = F
+    # ---- switch: top wall, left of the Teensy
+    swl, swd, swh = p['SWITCH_BODY']
+    sx1 = g['STRIP_X0'] - 1.0
+    g['SWITCH'] = [sx1 - swl, BH - W - swd, sx1, BH - W]
+    g['Z_SWITCH'] = [F, F + swh]
     # ---- the layer: deepest non-cell part sets it, the cell is chosen to match (or given)
-    deep = {'Teensy': g['Z_T41_TOP'] - F, 'jack': g['Z_JACK'] + p['JACK_H'] - F, 'charger': p['CHG_T'], 'switch': p['SWITCH_BODY'][2]}
+    deep = {'Teensy': g['Z_T41_TOP'] - F, 'jack': g['Z_JACK'] + p['JACK_H'] - F, 'charger stack': g['Z_CHG'] + g['CHG_T'] - F,
+            'switch': swh}
+    if g['POL']:
+        deep['Pololu'] = p['POLOLU'][2]
     room = max(deep.values()) - p['CELL_SWELL'] - p['CELL_TOP_AIR']
     g['CELL_T'] = p['CELL_T'] if p['CELL_T'] else math.floor(room / p['CELL_STEP'] + 1e-9) * p['CELL_STEP']
     deep['cell'] = g['CELL_T'] + p['CELL_SWELL'] + p['CELL_TOP_AIR']
@@ -158,16 +236,15 @@ def layout(p):
     g['Z_SCR_BACK'] = zb - back
     g['Z_SCR_PCB_FRONT'] = zb + p['SCR_PCB_T']
     g['Z_SKIN'] = g['Z_SCR_PCB_FRONT'] + p['SCR_FRONT']
-    g['T'] = T = round(g['Z_SKIN'] + p['SKIN'], 2)
+    g['T'] = round(g['Z_SKIN'] + p['SKIN'], 2)
     # ---- cell: left of the strip, between the left posts
-    hl = g['SCR_HOLE_XY'][0]
     cx0 = W + p['CELL_EDGE']
     cx1 = g['STRIP_X0'] - p['CELL_EDGE']
-    yl0, yl1 = hl[1] + r + 0.3, g['SCR_HOLE_XY'][1][1] - r - 0.3
-    g['CELL_WD'] = math.floor(cx1 - cx0)                   # across
-    g['CELL_L'] = math.floor(yl1 - yl0)                    # along y
-    yc = (yl0 + yl1) / 2
-    g['CELL'] = [cx0, yc - g['CELL_L'] / 2, cx0 + g['CELL_WD'], yc + g['CELL_L'] / 2]
+    yl0, yl1 = bl[1] + r + 0.3, tl[1] - r - 0.3
+    g['CELL_WD'] = math.floor(cx1 - cx0 + 1e-9)
+    g['CELL_L'] = math.floor(yl1 - yl0 + 1e-9)
+    ycl = (yl0 + yl1) / 2
+    g['CELL'] = [cx0, ycl - g['CELL_L'] / 2, cx0 + g['CELL_WD'], ycl + g['CELL_L'] / 2]
     vol = g['CELL_T'] * g['CELL_WD'] * (g['CELL_L'] - p['PCM_L']) / 1000
     g['CELL_CC'] = round(vol, 2)
     g['CELL_MAH'] = int(round(vol * p['MAH_PER_CC'], -1))
@@ -185,6 +262,59 @@ def layout(p):
     g['SCREW_L'], g['HEAD_DEPTH'] = best
     g['SCREW_TIP'] = round(g['HEAD_DEPTH'] + g['SCREW_L'], 2)
     return g
+
+
+def _row_items(p):
+    """the bottom row's parts: name -> list of (width along the wall, y1 from the wall's outer face, gap behind)"""
+    W = p['WALL']
+    it = {'jack': [(p['JACK_W'], 0.2 + p['JACK_NOSE_L'] + p['JACK_L'], 0.15 + 0.3)]}
+    if p['GROVE_PORT']:
+        it['grove'] = [(p['GROVE_W'], W + p['GROVE_D'], 0.15 + 0.3)]
+    if p['POWER'] == 'pololu':
+        l, w, _ = p['POLOLU']
+        it['pololu'] = [(l, W + 0.3 + w, 0.3), (w, W + 0.3 + l, 0.3)]
+    return it
+
+
+def _bottom_row(p, g):
+    """place the row right to left from the bottom-right post along the bottom wall; returns rects + the chin each needs"""
+    import itertools
+    W, r = p['WALL'], p['BOSS_D'] / 2
+    bl, br = g['SCR_HOLE_XY'][0], g['SCR_HOLE_XY'][2]
+    xa, xb = bl[0] + r + 0.3, br[0] - r - 0.3             # between the bottom posts
+    sdx_x0 = g['SDX'][0] - 0.3
+    lim_cell = bl[1] + r + 0.3 + 0.45 - 0.1                # cell's lower edge (rounded length centred) less a hair
+    lim_sdx = g['SDX'][1]
+    items = _row_items(p)
+    best = None
+    for order in itertools.permutations(items):
+        for pick in itertools.product(*[range(len(items[n])) for n in order], *[(0, 1)] * len(order)):
+            x = xb
+            out, need = {}, 0.0
+            ok = True
+            for i, (n, k) in enumerate(zip(order, pick)):
+                w, y1, gap = items[n][k]
+                if pick[len(order) + i]:
+                    x = min(x, sdx_x0)                      # shifted left, clear of the socket board
+                x0 = x - w
+                if x0 < xa - 1e-9:
+                    ok = False
+                    break
+                lim = lim_sdx if x > sdx_x0 else lim_cell
+                need = max(need, y1 + gap - lim)
+                out[n] = [x0, (0.2 + p['JACK_NOSE_L']) if n == 'jack' else (W if n == 'grove' else W + 0.3), x, y1]
+                x = x0 - 0.4
+            if ok and (best is None or need < best[0] - 1e-9):
+                best = (need, out)
+    assert best, 'the bottom row does not fit between the posts'
+    out = best[1]
+    out['need'] = round(best[0], 3)
+    return out
+
+
+def _least_chin(p):
+    g0 = layout(p, chin=0.0)
+    return max(0.0, math.ceil(g0['ROW']['need'] * 10 - 1e-6) / 10)
 
 
 G = layout(P)
@@ -236,6 +366,38 @@ def teensy():
 def charger():
     x0, y0, x1, y1 = G['CHG']
     return box(x0, y0, G['Z_CHG'] + 0.01, x1, y1, G['Z_CHG'] + G['CHG_T'], 0.8)
+
+
+def pololu():
+    x0, y0, x1, y1 = G['POL']
+    return box(x0, y0, G['Z_POL'] + 0.01, x1, y1, G['Z_POL'] + G['POLOLU'][2], 0.3)
+
+
+def sd_board():
+    """the extender's socket board, its push-push socket and a latched card"""
+    g = G
+    x0, y0, x1, y1 = g['SDX']
+    z0 = g['Z_SDX']
+    s = box(x0, y0, z0 + 0.01, x1 - 0.01, y1, z0 + g['SDX_BOARD_T'], 0.5)
+    a = g['SDX_SOCK']
+    s = s.union(box(a[0], a[1], g['Z_SDX_SOCK'][0] - 0.01, a[2], a[3], g['Z_SDX_SOCK'][1]))
+    c = g['SDX_CARD']
+    return s.union(box(c[0], c[1], g['Z_SDX_CARD'][0], c[2], c[3], g['Z_SDX_CARD'][1], 0.4))
+
+
+def sd_plug():
+    x0, y0, x1, y1 = G['PLUG']
+    return box(x0, y0, G['Z_PLUG'][0], x1, y1 - 0.02, G['Z_PLUG'][1], 0.3)
+
+
+def flex():
+    g = G
+    s = None
+    for k in ('FLEX_FOLD', 'FLEX_RUN_X', 'FLEX_RUN_Y', 'FLEX_PACK'):
+        x0, y0, x1, y1, z0, z1 = g[k]
+        b = box(x0, y0, z0 + 0.01, x1, y1, z1)
+        s = b if s is None else s.union(b)
+    return s
 
 
 def switch():
@@ -297,23 +459,32 @@ def openings():
     s = s.union(box(ux - T41['W'] / 2 - 0.25, BH - W - 1, g['Z_T41_LO'] - 0.25, ux + T41['W'] / 2 + 0.25, ty1 + 0.25, g['Z_T41_HI'] + 0.25))  # its pocket
     s = s.union(box(ux - 6.0, BH - 0.6, max(zu0 - 1.8, 0.3), ux + 6.0, BH + 1, zu1 + 2.0, 1.5))       # plug overmould recess
     sl, sh = g['SWITCH_SLOT']
-    sy = (g['SWITCH'][1] + g['SWITCH'][3]) / 2
+    sx = (g['SWITCH'][0] + g['SWITCH'][2]) / 2
     sz = sum(g['Z_SWITCH']) / 2
-    s = s.union(box(BW - W - 1, sy - sl / 2, sz - sh / 2 + 0.6, BW + 1, sy + sl / 2, sz + sh / 2 - 0.6, 0.5))     # switch lever slot
+    s = s.union(box(sx - sl / 2, BH - W - 1, sz - sh / 2 + 0.6, sx + sl / 2, BH + 1, sz + sh / 2 - 0.6, 0.5))     # switch lever slot (top wall)
     jx = (g['JACK'][0] + g['JACK'][2]) / 2
     s = s.union(cq.Workplane('XZ').circle(g['JACK_NOSE_D'] / 2 + 0.2).extrude(W + 2).translate((jx, W + 1, g['Z_JACK'] + g['JACK_CZ'])))
     if g['GROVE']:
         mw, mh = g['GROVE_MOUTH']
-        gy = (g['GROVE'][1] + g['GROVE'][3]) / 2
+        gx = (g['GROVE'][0] + g['GROVE'][2]) / 2
         gz = g['Z_GROVE'] + g['GROVE_H'] / 2
-        s = s.union(box(BW - W - 1, gy - mw / 2, gz - mh / 2, BW + 1, gy + mw / 2, gz + mh / 2, 0.4))
+        s = s.union(box(gx - mw / 2, -1, gz - mh / 2, gx + mw / 2, W + 1, gz + mh / 2, 0.4))                # Grove mouth (bottom wall)
+    # microSD slot (right wall) and a finger scoop round it
+    c = g['SDX_CARD']
+    yc = (c[1] + c[3]) / 2
+    zc = sum(g['Z_SDX_CARD']) / 2
+    hw = (c[3] - c[1]) / 2 + 0.6
+    s = s.union(box(BW - W - 1, yc - hw, zc - 0.9, BW + 1, yc + hw, zc + 0.9, 0.4))
+    d, R = g['SDX_NOTCH']
+    s = s.union(cyl(BW + R - d, yc, max(zc - 2.4, 0.35), zc + 2.4, 2 * R))
     return s
 
 
 def hook(clr):
     """the right-wall hook ridge (clr = 0: the ridge on the back lip; > 0: the groove it hooks into)"""
     g = G
-    d, h, y0, y1 = g['HOOK']
+    d, h = g['HOOK'][:2]
+    y0, y1 = g['HOOK_Y']
     xm = g['BODY_W'] - g['WALL'] / 2                     # lip joint line
     z0 = g['Z_SPLIT'] + 0.3
     return box(xm - g['LIP_CLR'] - d - clr, y0 - clr, z0 - clr, xm + 0.01, y1 + clr, z0 + h + clr)
@@ -348,8 +519,11 @@ def back_shell():
     # cell corner ribs
     cx0, cy0, cx1, cy1 = g['CELL']
     h = F + 1.2
+    row = [v for k, v in g['ROW'].items() if k != 'need' and v]
     for (ax, ay, sx, sy) in [(cx0, cy0, 1, 1), (cx1, cy0, -1, 1), (cx0, cy1, 1, -1), (cx1, cy1, -1, -1)]:
         ex, ey = ax - sx * 0.3, ay - sy * 0.3
+        if sy == 1 and any(min(ex, ex + sx * 8) < q[2] + 0.2 and max(ex, ex + sx * 8) > q[0] - 0.2 for q in row):
+            continue                                     # a bottom-row part stands there (it stops the cell instead)
         if sx == 1:                                      # (none up its right side: the jack and the Teensy's guide are there)
             add.append(box(min(ex, ex - sx * 0.8), min(ey, ey + sy * 8), F - 0.1, max(ex, ex - sx * 0.8), max(ey, ey + sy * 8), h))
         add.append(box(min(ex - sx * 0.8, ex + sx * 8), min(ey, ey - sy * 0.8), F - 0.1, min(max(ex - sx * 0.8, ex + sx * 8), cx1), max(ey, ey - sy * 0.8), h))
@@ -357,17 +531,17 @@ def back_shell():
     # microSD end (takes the plug's push)
     tx0, ty0, tx1, ty1 = trect(0, 0, T41['L'], T41['W'])
     add.append(box(tx0 - 0.95, ty0 + 20, F - 0.1, tx0 - 0.15, ty0 + 34, g['Z_T41_HI'] - 0.3))
-    add.append(box(tx0 + 2, g['T41_Y0'] - 1.1, F - 0.1, tx1 - 2, g['T41_Y0'] - 0.15, g['Z_T41_LO'] + 0.6))
-    # charger corner guides, jack and Grove stops
+    pl = g['PLUG']                                       # (in two, either side of the extender's plug)
+    add.append(box(tx0 + 1, g['T41_Y0'] - 1.1, F - 0.1, pl[0] - 0.4, g['T41_Y0'] - 0.15, g['Z_T41_LO'] + 0.6))
+    add.append(box(pl[2] + 0.4, g['T41_Y0'] - 1.1, F - 0.1, tx1 - 1, g['T41_Y0'] - 0.15, g['Z_T41_LO'] + 0.6))
+    # charger posts (it lies over the socket board on foam tape): two at its Teensy end, one by its cell-side corner
     qx0, qy0, qx1, qy1 = g['CHG']
-    for ay, sy in ((qy0, 1), (qy1, -1)):                  # end ribs (its long sides face the cell and the switch)
-        ey = ay - sy * 0.25
-        add.append(box(qx0 + 1, min(ey, ey - sy * 0.8), F - 0.1, qx0 + 6, max(ey, ey - sy * 0.8), F + 1.5))
+    zq = g['Z_CHG'] - 0.02
+    add.append(box(qx0 + 0.15, qy1 - 3.5, F - 0.1, qx0 + 3.2, qy1 - 0.5, zq))
+    add.append(box(pl[2] + 0.35, qy1 - 3.5, F - 0.1, qx1 - 0.15, qy1 - 0.5, zq))
+    add.append(box(qx0 + 0.05, qy0 + 0.4, F - 0.1, g['SDX'][0] - 0.3, qy0 + 4.0, zq))
+    # jack and Grove: held by their floor pockets (1 mm deep, the plug's push goes into the pocket's back edge)
     jx0, jy0, jx1, jy1 = g['JACK']
-    add.append(box(jx0 + 0.5, jy1 + 0.15, F - 0.1, jx1 - 0.5, jy1 + 0.95, g['Z_JACK'] + 3.5))
-    if g['GROVE']:
-        gx0, gy0, gx1, gy1 = g['GROVE']
-        add.append(box(gx0 - 0.95, gy0 + 1.0, F - 0.1, gx0 - 0.15, gy1 - 1.0, g['Z_GROVE'] + 4.0))
     u = add[0]
     for a in add[1:]:
         u = u.union(a)
@@ -381,7 +555,14 @@ def back_shell():
         pockets.append(box(r[0], max(r[1], W), F - pk, r[2], min(r[3], BH - W + 0.01), F + 0.1))
     pockets.append(box(jx0 - 0.15, W - 0.01, F - pk, jx1 + 0.15, jy1 + 0.15, F + 0.1))
     if g['GROVE']:
-        pockets.append(box(gx0 - 0.15, gy0 - 0.15, F - pk, BW - W + 0.01, gy1 + 0.15, F + 0.1))
+        gx0, gy0, gx1, gy1 = g['GROVE']
+        pockets.append(box(gx0 - 0.15, W - 0.01, F - pk, gx1 + 0.15, gy1 + 0.15, F + 0.1))
+    sx0, sy0, sx1, sy1 = g['SDX']                      # socket board (+ the flex's fold off its inner edge) and the flex pack
+    pockets.append(box(sx0 - 0.15, sy0 - 0.15, F - pk, BW - W + 0.01, sy1 + 0.15, F + 0.1))
+    ff = g['FLEX_FOLD']
+    pockets.append(box(ff[0] - 0.15, ff[1] - 0.2, F - pk, sx0, ff[3] + 0.2, F + 0.1))
+    fp = g['FLEX_PACK']
+    pockets.append(box(fp[0] - 0.15, sy1 + 0.1, F - pk, fp[2] + 0.15, fp[3] + 0.1, F + 0.1))
     for pkt in pockets:
         s = s.cut(pkt)
     bx, by = t2b(T41['button']['x'], T41['button']['y'])
@@ -416,7 +597,7 @@ def thickness_table():
         for sd in (False, True):
             for grove in ('socket', None):
                 a = variant(PSRAM=psram, SD_REMOVED=sd, GROVE_PORT=grove)
-                rows.append(dict(psram=psram, screen_sd_removed=sd, grove=grove or 'none', T=a['T'], layer=a['LAYER'],
+                rows.append(dict(psram=psram, screen_sd_removed=sd, grove=grove or 'none', T=a['T'], H=a['BODY_H'], layer=a['LAYER'],
                                  set_by=a['T_SET_BY'], cell=f"{a['CELL_T']:g} x {a['CELL_WD']} x {a['CELL_L']}", mAh=a['CELL_MAH']))
     return rows
 
@@ -445,6 +626,17 @@ def shave_options():
     return out
 
 
+def power_options():
+    out = {}
+    for pw in ('6092', 'pololu'):
+        for grove in ('socket', None):
+            a = variant(POWER=pw, GROVE_PORT=grove)
+            out[f'{pw}/grove={grove or "none"}'] = dict(body=[a['BODY_W'], a['BODY_H'], a['T']], chin=a['CHIN'],
+                                                        cell=f"{a['CELL_T']:g} x {a['CELL_WD']} x {a['CELL_L']}", mAh=a['CELL_MAH'],
+                                                        pololu=[round(v, 2) for v in a['POL']] if a['POL'] else None)
+    return out
+
+
 def numbers():
     g = G
     stack = [('floor', g['FLOOR']), (f"layer (set by {g['LAYER_SET_BY']})", g['LAYER']), ('air', g['AIR']),
@@ -458,7 +650,18 @@ def numbers():
                 strip=dict(x0=round(g['STRIP_X0'], 2), w=round(g['STRIP_W'], 2)),
                 teensy=dict(cx=round(g['T41_CX'], 3), cy=round(g['T41_CY'], 3), y0=round(g['T41_Y0'], 2), z_lo=round(g['Z_T41_LO'], 2),
                             z_top=round(g['Z_T41_TOP'], 2), flipped=True, usb='top wall'),
-                charger=[round(v, 2) for v in g['CHG']], jack=[round(v, 2) for v in g['JACK']],
+                chin=dict(mm=g['CHIN'], set_by='the bottom row (%s) below the cell and the socket board' % ', '.join(k for k in g['ROW'] if k != 'need')),
+                charger=dict(at=[round(v, 2) for v in g['CHG']], z=[g['Z_CHG'], round(g['Z_CHG'] + g['CHG_T'], 2)], t=g['CHG_T'],
+                             t_parts=dict(pcb=(g['CHG_PCB'], 'EST'), parts=(g['CHG_PARTS'], 'SOT-23-5 max, datasheet'), under=(g['CHG_UNDER'], 'EST')),
+                             power=g['POWER']),
+                pololu=[round(v, 2) for v in g['POL']] if g['POL'] else None,
+                power_options=power_options(),
+                sd_extender=dict(board=[round(v, 2) for v in g['SDX']], z_board=g['Z_SDX'], socket_top=round(g['Z_SDX_SOCK'][1], 2),
+                                 slot='right wall, y %.1f' % ((g['SDX_CARD'][1] + g['SDX_CARD'][3]) / 2),
+                                 card_end_inside_face=g['SDX_CARD_END_IN'], plug=[round(v, 2) for v in g['PLUG']],
+                                 z_plug=[round(v, 2) for v in g['Z_PLUG']], flex_free=g['FLEX_FREE'], flex_route=g['FLEX_ROUTE'],
+                                 pack=dict(layers=g['FLEX_PACK_LAYERS'], h=g['FLEX_PACK_H'], at=[round(v, 2) for v in g['FLEX_PACK']])),
+                switch=[round(v, 2) for v in g['SWITCH']], jack=[round(v, 2) for v in g['JACK']],
                 grove=[round(v, 2) for v in g['GROVE']] if g['GROVE'] else None, z_split=g['Z_SPLIT'],
                 screws=dict(back=f"3 x M2 x {g['SCREW_L']} from the back (counterbore {g['HEAD_DEPTH']} deep) into heat-set inserts",
                             inside=f"1 x M2 x 4 low-head (DIN 7984) from inside, top-right hole", tip_z=g['SCREW_TIP'],
@@ -493,12 +696,17 @@ def main(argv=None):
     os.makedirs(os.path.join(a.out, 'stl'), exist_ok=True)
     os.makedirs(a.stl, exist_ok=True)
     parts = dict(front_shell=front_shell(), back_shell=back_shell(), screen=screen(), teensy=teensy(), charger=charger(),
-                 switch=switch(), jack=jack(), cell=cell(), top_head=top_head())
+                 switch=switch(), jack=jack(), cell=cell(), top_head=top_head(), sd_board=sd_board(), sd_plug=sd_plug(), flex=flex())
     if g['GROVE']:
         parts['grove'] = grove()
+    if g['POL']:
+        parts['pololu'] = pololu()
     assert g['T41_Y0'] >= g['CHG'][3] + 0.2, 'Teensy runs into the charger'
     assert g['CELL'][2] <= trect(0, 0, T41['L'], T41['W'])[0] - 0.2, 'cell runs into the Teensy'
     assert g['TOP_HEAD'][0] >= g['Z_T41_HI'] + 0.05, 'top-right screw head sits on the Teensy'
+    fp = g['FLEX_PACK']
+    assert g['FLEX_PACK_H'] <= fp[5] - fp[4] - 0.05, 'the flex pack is too thick for its place'
+    assert g['Z_CHG'] + g['CHG_T'] <= g['Z_SCR_BACK'] - g['AIR'] + 1e-6, 'charger stack above the layer'
     bad = [b for b in collisions(parts) if set(b[:2]) != {'top_head', 'screen'}]
     print('collisions:', bad or 'none')
     for n, s in parts.items():
