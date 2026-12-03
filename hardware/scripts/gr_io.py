@@ -262,7 +262,8 @@ def ripdrc(board_path, drc_path):
     sc = Scripted(board_path, b)
     gone = []
     for v in json.load(open(drc_path))['violations']:
-        if v['severity'] == 'error' and v['type'] in ('clearance', 'shorting_items', 'hole_clearance', 'items_not_allowed', 'tracks_crossing'):
+        if v['severity'] == 'error' and v['type'] in ('clearance', 'shorting_items', 'hole_clearance', 'items_not_allowed', 'tracks_crossing',
+                                                       'copper_edge_clearance'):
             gone += [t for t in (_find(b, sc, it) for it in v['items']) if t is not None]
     _finish(b, board_path, gone, 'ripdrc')
 
@@ -434,9 +435,33 @@ def tidy(board_path, drc_path, skip='', final='0'):
     _finish(b, board_path, gone, 'tidy')
 
 
+def nearnets(board_path, x0, y0, x1, y1, radius, limit='12'):
+    """Print the nets (comma separated, nearest first) whose router-made copper comes within `radius` mm of the
+    segment (x0, y0)-(x1, y1): the neighbours to take up with an open connection (handheld_pcb endgame)."""
+    b = pcbnew.LoadBoard(board_path)
+    sc = Scripted(board_path, b)
+    ax, ay, bx, by, r = (float(v) for v in (x0, y0, x1, y1, radius))
+
+    def d(px, py):
+        vx, vy = bx - ax, by - ay
+        L = vx * vx + vy * vy
+        k = 0 if L == 0 else max(0.0, min(1.0, ((px - ax) * vx + (py - ay) * vy) / L))
+        return math.hypot(px - ax - k * vx, py - ay - k * vy)
+    best = {}
+    for t in b.GetTracks():
+        if not sc.routed(t) or t.GetNetname() in ('GND',):
+            continue
+        s_, e_ = t.GetStart(), t.GetEnd()
+        dd = min(d(MM(s_.x), MM(s_.y)), d(MM(e_.x), MM(e_.y)), d((MM(s_.x) + MM(e_.x)) / 2, (MM(s_.y) + MM(e_.y)) / 2))
+        if dd < r:
+            best[t.GetNetname()] = min(dd, best.get(t.GetNetname(), 1e9))
+    print(','.join(sorted(best, key=best.get)[:int(limit)]), flush=True)
+    os._exit(0)
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
-    if cmd in ('unroute', 'tidy', 'ripdrc', 'ripnear', 'rip', 'save_scripted', 'anchor', 'unanchor'):
+    if cmd in ('unroute', 'tidy', 'ripdrc', 'ripnear', 'rip', 'save_scripted', 'anchor', 'unanchor', 'nearnets'):
         globals()[cmd](*sys.argv[2:])
     elif cmd == 'export':
         export(*sys.argv[2:5])

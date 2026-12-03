@@ -2,8 +2,10 @@
 
   python3 handheld_pcb.py ../handheld [--route]      (after handheld_design.py has written netlist.json)
 
-Board: 4 layers, 0.8 mm (F.Cu signal + key switches / In1.Cu GND / In2.Cu +3V3 with a VDD_SOC island / B.Cu parts and
-signal).  The board lies under the keyboard (handheld_layout.BOARD): key switches on the top (F) side, every other part on
+Board (portrait, version 2 of decision 0011): 6 layers (David, 2026-12-02: "If we have to do six layers so be it"):
+F.Cu key switches + signal / In1.Cu GND / In2.Cu signal / In3.Cu +3V3 with a VDD_SOC island, also signal / In4.Cu GND /
+B.Cu every other part + signal.  Every signal layer lies next to a ground plane.  (The landscape layout stays 4 layers:
+F.Cu signal + key switches / In1.Cu GND / In2.Cu +3V3 with a VDD_SOC island / B.Cu parts and signal.)  The board lies under the keyboard (handheld_layout.BOARD): key switches on the top (F) side, every other part on
 the bottom (B) side, facing the back shell (6.6 mm of room there).  Rules: JLCPCB standard 4-layer, 0.1 mm track/space,
 vias 0.45 mm on a 0.25 mm drill, no via in pad.
 
@@ -24,19 +26,30 @@ VARIANT = os.environ.get('HH_VARIANT', 'portrait')       # the layout the build 
 HL = HL_PORTRAIT if VARIANT == 'portrait' else HL_LANDSCAPE
 MM = pcbnew.ToMM            # internal units -> mm (pcbgen's MM goes the other way)
 HERE = os.path.dirname(os.path.abspath(__file__))
-VIA_D, VIA_DRILL = (0.45, 0.25) if os.environ.get('HH_VARIANT', 'portrait') == 'landscape' else (0.40, 0.20)
+NLAYERS = 4 if VARIANT == 'landscape' else 6
+# vias: landscape 0.45/0.25; portrait (6 layers) 0.30/0.15, JLCPCB's multilayer minimum hole with the preferred 0.15 mm
+# larger pad: between two BGA dog-bone vias (0.8 mm apart) a 0.1 mm track then keeps 0.15 mm (with 0.40 vias: 0.10 mm,
+# which shut the channels under the BGA to every pass but the last)
+VIA_D, VIA_DRILL = (0.45, 0.25) if VARIANT == 'landscape' else (0.30, 0.15)
+VR = max(VIA_D / 2 + 0.11, VIA_DRILL / 2 + 0.21)      # a via's clearance reach: its pad, or its hole + the hole rule
 RULES = {'min_clearance': 0.1, 'min_track_width': 0.1, 'min_via_diameter': VIA_D, 'min_through_hole_diameter': VIA_DRILL,
-         'min_copper_edge_clearance': 0.25, 'min_hole_clearance': 0.2, 'min_hole_to_hole': 0.25, 'min_via_annular_width': 0.1}
+         'min_copper_edge_clearance': 0.25, 'min_hole_clearance': 0.2, 'min_hole_to_hole': 0.25, 'min_via_annular_width': 0.1 if VARIANT == 'landscape' else 0.075}
 CLASSES = [{'name': 'Default', 'clearance': 0.1, 'track_width': 0.1, 'via_diameter': VIA_D, 'via_drill': VIA_DRILL},
            {'name': 'Power', 'clearance': 0.1, 'track_width': 0.4, 'via_diameter': 0.6, 'via_drill': 0.3},
            {'name': 'HV', 'clearance': 0.15, 'track_width': 0.3, 'via_diameter': 0.6, 'via_drill': 0.3},
            {'name': 'USB', 'clearance': 0.1, 'track_width': 0.13, 'via_diameter': VIA_D, 'via_drill': VIA_DRILL,
             'diff_pair_width': 0.13, 'diff_pair_gap': 0.15}]
-# USB pair 0.13 / 0.15 mm on F.Cu over the In1 ground plane: 90.9 ohm (impedance.py) for 0.0994 mm 3313 prepreg, er 4.1,
-# i.e. JLCPCB's 4-layer stack-up with 3313 prepreg ordered at 0.8 mm (confirm the stack name at order time)
+# USB pair 0.13 / 0.15 mm on F.Cu over the In1 ground plane: 90.9 ohm (impedance.py) for 0.0994 mm 3313 prepreg, er 4.1
+# between L1 and L2: JLCPCB's 3313 outer prepreg, as in its 4-layer 0.8 mm stack-up and its 6-layer JLC06161H-3313
+# (see docs/handheld/stack.md for the 6-layer thickness question; confirm the stack name at order time)
 PATTERNS = [('VBUS', 'Power'), ('VSYS', 'Power'), ('VBAT', 'Power'), ('BB_L?', 'Power'), ('DCDC_LP', 'Power'),
             ('BL_SW', 'HV'), ('LED_A', 'HV'), ('USB_D?', 'USB')]
 GND_PINS = ('GND',)
+FINE_BAND = float(os.environ.get('HH_FINE_BAND', '0.5'))   # portrait: mm kept free of passives round QFN/DFN parts
+TP_SIDE = os.environ.get('HH_TP_SIDE', 'B')     # portrait: the side of the 44 bare test pads
+# cap-only supply balls on the BGA's top edge that take a via (to their capacitors through an inner layer) instead of an
+# escape stub, which keeps the edge above the crystal balls free for the crystal tracks (portrait)
+VIA_BALLS = ('NVCC_PLL', 'VDD_HIGH_CAP') if VARIANT == 'portrait' else ()
 
 
 def P(x, y):
@@ -106,8 +119,15 @@ else:
         'J3': (5.0, 39.6, 90, 'B'),                     # Tag-Connect, below the panel's lower end
         'MK1': (31.5, 3.8, 0, 'B'),
         'D2': (28.2, 10.8, 0, 'F'), 'D3': (31.4, 10.8, 0, 'F'),
-        'U2': (24.0, 61.2, 0, 'B'), 'U3': (19.2, 48.5, 90, 'B'), 'U4': (19.2, 43.7, 90, 'B'),
-        'Y1': (41.6, 53.6, 90, 'B'), 'Y2': (41.0, 49.3, 90, 'B'),
+        # PSRAMs below the core-capacitor column (beside it they were walled off from their balls by the column and
+        # the In3 VDD_SOC island); their balls are at the BGA's bottom-left corner
+        'U2': (24.0, 61.2, 0, 'B'), 'U3': (15.8, 39.3, 90, 'B'), 'U4': (19.6, 39.3, 90, 'B'),
+        # crystals straight above their balls (XTALI/XTALO P11/N11, RTC_XTALI/O N9/P9 at the BGA's top edge), just
+        # outside the escape stubs: tracks of 2-3 mm, laid by crystals() and guarded (ground on every layer round them)
+        'Y1': (35.3, 56.75, 0, 'B'), 'Y2': (30.9, 56.2, 0, 'B'),
+        # their load capacitors (and the 24 MHz bias resistor) against the crystal pads, joined by crystals()
+        'C80': (34.2, 59.75, 90, 'B'), 'R80': (33.1, 59.75, 90, 'B'), 'C81': (38.5, 55.9, 0, 'B'),
+        'C82': (32.15, 58.5, 90, 'B'), 'C83': (29.65, 58.5, 90, 'B'),
         'L1': (BGA[0] - 9.0, BGA[1] + 4.6, 270, 'B'),
         # power section under the right-hand keys (beside the radio), clear of the BGA's escape area
         'U8': (53.5, 56.0, 0, 'B'), 'U10': (47.5, 56.0, 0, 'B'), 'L2': (47.5, 59.4, 0, 'B'),
@@ -119,7 +139,7 @@ else:
         'U17': (45.0, 21.0, 90, 'B'),
         'U19': (20.2, 27.6, 90, 'B'), 'U20': (16.6, 24.0, 90, 'B'), 'U21': (16.6, 27.6, 90, 'B'),
     }
-    ANCHORS = {'U1': BGA, 'U2': (24.0, 61.2), 'U3': (19.2, 48.5), 'U4': (19.2, 43.7), 'Y1': (41.6, 53.6), 'Y2': (41.0, 49.3),
+    ANCHORS = {'U1': BGA, 'U2': (24.0, 61.2), 'U3': (15.8, 39.3), 'U4': (19.6, 39.3), 'Y1': (35.3, 59.3), 'Y2': (30.9, 58.4),
                'J1': (HL.USB_X, 15.2), 'U8': (53.5, 56.0), 'U10': (47.5, 56.0), 'U11': (57.6, 50.0), 'U9': (53.0, 51.5),
                'U5': (45.0, 47.0), 'U12': (46.5, 42.5), 'U13': (30.5, 20.5), 'U14': (30.5, 27.0), 'U15': (36.0, 27.0),
                'U16': (44.0, 14.0), 'U17': (45.0, 21.0), 'U19': (20.2, 27.6), 'J7': (16.0, 24.0), 'J4': (41.5, 58.0),
@@ -174,7 +194,7 @@ def bga_fanout(B, ref='U1'):
                 top_pads.append((MM(bb.GetLeft()), MM(bb.GetTop()), MM(bb.GetRight()), MM(bb.GetBottom()), p.GetNetname()))
 
     def clear_of_top(x, y, net):
-        m = VIA_D / 2 + 0.12
+        m = max(VIA_D / 2 + 0.12, VIA_DRILL / 2 + 0.22)
         return all(net == pn or x + m < a or x - m > c_ or y + m < b_ or y - m > d for (a, b_, c_, d, pn) in top_pads)
     used, reserved, stubs = {}, set(), 0
     key = lambda x, y: (round(x, 2), round(y, 2))
@@ -185,7 +205,7 @@ def bga_fanout(B, ref='U1'):
         return (sgn(dx), 0) if abs(dx) >= abs(dy) else (0, sgn(dy))
     escapes = []
     for n, (x, y, net, ring) in balls.items():
-        if net in GND_PINS or ring > 2 or net in ('+3V3', 'VDD_SOC'):
+        if net in GND_PINS or ring > 2 or net in ('+3V3', 'VDD_SOC') + VIA_BALLS:
             continue
         ox, oy = outward(x, y)
         if ring == 1:
@@ -202,6 +222,7 @@ def bga_fanout(B, ref='U1'):
             escapes.append((net, [(x, y), pt, (pt[0] + ox * 2.0, pt[1] + oy * 2.0)]))
     for net, pts in escapes:
         B.track(net, pts, 0.1, pcbnew.B_Cu)
+    B.escape_end = {net: pts[-1] for net, pts in escapes}
 
     def seg_d(px, py, a, b_):
         (ax, ay), (bx2, by2) = a, b_
@@ -213,13 +234,18 @@ def bga_fanout(B, ref='U1'):
         return any(n_ != net and seg_d(x, y, a, b_) < VIA_D / 2 + 0.05 + 0.1
                    for n_, pts in escapes for a, b_ in zip(pts, pts[1:]))
     stubs = len(escapes)
-    # vias, inner balls first
+    # vias, inner balls first; the USB pair's two first, on the points usb_pair() runs to (portrait: D+ down-left,
+    # D- down-right, seen from the top, so that the pair enters from below in two neighbouring ball columns, uncrossed)
     nvia, failed = 0, []
-    for n, (x, y, net, ring) in sorted(balls.items(), key=lambda kv: -kv[1][3]):
-        if ring <= 2 and net not in GND_PINS and net not in ('+3V3', 'VDD_SOC'):
+    first = {'USB_DP': (-1, 1), 'USB_DM': (1, 1)} if VARIANT == 'portrait' else {}
+    for n, (x, y, net, ring) in sorted(balls.items(), key=lambda kv: (kv[1][2] not in first, VARIANT == 'portrait' and kv[1][2] in GND_PINS, -kv[1][3])):
+        # (portrait: signal and supply balls before ground ones, which can share a neighbour's via if no point is left)
+        if ring <= 2 and net not in GND_PINS and net not in ('+3V3', 'VDD_SOC') + VIA_BALLS:
             continue
         dx, dy = sgn(cx - x) if abs(cx - x) > 0.01 else 1, sgn(cy - y) if abs(cy - y) > 0.01 else 1
         cands = [(dx, dy), (dx, -dy), (-dx, dy), (-dx, -dy)]
+        if net in first:
+            cands = [first[net]]
         done = False
         for (ux, uy) in cands:
             vx, vy = x + 0.4 * ux, y + 0.4 * uy
@@ -278,9 +304,108 @@ def usb_pair(B):
     # pair on F.Cu, centres 0.28 apart, straight up to the bottom edge of the BGA (between the lands of key "B")
     xm = vm[0] - 0.11 * (1 if vm[0] > vp[0] else -1)
     xp = xm - 0.28 * (1 if vm[0] > vp[0] else -1)
-    yend = P(0, BGA[1] - 5.0)[1]
-    B.track('USB_DM', [vm, (xm, vm[1]), (xm, yend)], W, pcbnew.F_Cu)
-    B.track('USB_DP', [vp, (xp, vp[1] + s_ * 0.26), (xp, yend)], W, pcbnew.F_Cu)
+    if VARIANT != 'portrait':
+        yend = P(0, BGA[1] - 5.0)[1]
+        B.track('USB_DM', [vm, (xm, vm[1]), (xm, yend)], W, pcbnew.F_Cu)
+        B.track('USB_DP', [vp, (xp, vp[1] + s_ * 0.26), (xp, yend)], W, pcbnew.F_Cu)
+        return
+    # portrait: the pair continues on F.Cu all the way to the BGA's own D+/D- vias (bga_fanout put them on the
+    # inner diagonal points of L8 and M8): a 45-degree jog to the right above the keys, then up two neighbouring
+    # ball columns between the via rows (one track per channel, 0.8 mm apart for the last 8 mm), into the vias.
+    # D+ gets the trombones that match it to D- (D-'s via at the receptacle sits 2.9 mm further from the BGA).
+    assert xm > xp, 'D- must be the right-hand track of the pair'
+    lay = lambda q: (q[0] - HL.PCB_X0, HL.PCB_Y0 - q[1])
+    vdp = lay(B.via_xy('USB_DP', P(BGA[0], BGA[1] + 2.4))); vdm = lay(B.via_xy('USB_DM', P(BGA[0] + 0.8, BGA[1] + 3.2)))
+    cdp, cdm = vdp[0] - 0.4, vdm[0] - 0.4                 # the ball columns the tracks run up
+    xpl, xml = xp - HL.PCB_X0, xm - HL.PCB_X0
+    a = HL.KEY_Y1 + 2.7                                   # the jog, between the top key row and the BGA's escape area
+    ydp0 = lay((0, vp[1] + s_ * 0.26))[1]
+    dp = [(xpl, ydp0), (xpl, a), (xpl + 0.4, a + 0.4), (cdp - 0.4, a + 0.4), (cdp, a + 0.8), (cdp, vdp[1] - 0.4), vdp]
+    dm = [(xml, lay(vm)[1]), (xml, a - 0.28), (xml + 0.4, a + 0.12), (cdm - 0.4, a + 0.12), (cdm, a + 0.52),
+          (cdm, vdm[1] - 0.4), vdm]
+    plen = lambda pts: sum(math.hypot(b_[0] - a_[0], b_[1] - a_[1]) for a_, b_ in zip(pts, pts[1:]))
+    # B.Cu from the receptacle's lands to the via (mean over the two lands of each line)
+    bdp = sum(abs(yb - q[k][1]) + abs(vp[0] - q[k][0]) + abs(vp[1] - yb) for k in ('A6', 'B6')) / 2
+    bdm = sum(abs(yf - q[k][1]) + abs(vm[0] - q[k][0]) + abs(vm[1] - yf) for k in ('A7', 'B7')) / 2
+    fdp0 = math.hypot(xp - vp[0], s_ * 0.26)              # the first short F.Cu jog of D+ (vp -> (xp, ...))
+    fdm0 = abs(xm - vm[0])
+    need = (plen(dm) + fdm0 + bdm) - (plen(dp) + fdp0 + bdp)
+    # trombones on D+'s vertical run just above the keys, bulging left (away from D-)
+    y0, y1 = HL.KEY_Y1 + 0.5, a - 0.3
+    if need > 0.02:
+        step = 0.32                                       # leg to leg: 0.13 track + 0.19 gap
+        nb = max(1, math.ceil(need / (2 * 1.0)))
+        amp = need / (2 * nb)
+        assert nb * 2 * step <= y1 - y0, f'no room for {nb} trombones ({need:.2f} mm)'
+        pts = [(xpl, ydp0), (xpl, y0)]
+        y = y0
+        for _ in range(nb):
+            pts += [(xpl - amp, y), (xpl - amp, y + step), (xpl, y + step)]
+            y += 2 * step
+            pts.append((xpl, y))
+        dp = pts + dp[1:]
+    USB_REPORT.update(dp=plen(dp) + fdp0 + bdp, dm=plen(dm) + fdm0 + bdm)
+    # the ESD array (U7, under the pair on the back): each line drops through a via on its own track, straight above
+    # the array, into both of its pins (I/O in and out), so the protection sits on the line with no stub to speak of
+    for net, x0_, x_ in (('USB_DP', xpl, xpl - 0.25), ('USB_DM', xml, xml + 0.25)):     # via just outside the pair
+        pins = [p_ for p_ in B.fps['U7'].Pads() if p_.GetNetname() == net]
+        ys = sorted({round(HL.PCB_Y0 - MM(p_.GetPosition().y), 3) for p_ in pins})
+        y_ = ys[0] if net == 'USB_DP' else ys[-1]
+        B.via(net, *P(x_, y_), VIA_D, VIA_DRILL)
+        B.track(net, [P(x0_, y_), P(x_, y_)], W, pcbnew.F_Cu)
+        for p_ in pins:
+            px_, py_ = MM(p_.GetPosition().x), MM(p_.GetPosition().y)
+            B.track(net, [P(x_, y_), (px_, P(x_, y_)[1]), (px_, py_)], W, pcbnew.B_Cu)
+    B.track('USB_DM', [vm] + [P(*q) for q in dm], W, pcbnew.F_Cu)
+    B.track('USB_DP', [vp] + [P(*q) for q in dp], W, pcbnew.F_Cu)
+
+
+USB_REPORT = {}
+XTAL_BOX = (29.4, BGA[1] + 6.15, 37.6, BGA[1] + 11.0)      # layout: the crystals, their tracks and the edge balls' stubs
+
+
+def crystals(B):
+    """Both crystals' tracks, laid from the escape stubs of their balls (P11/N11, P9/N9) straight into the pads, 1-4 mm
+    each; Y1 pad 4 (ground) is passed on its left.  Guard: ground pour round them on B.Cu, the In4 ground plane under
+    them, and no other net's tracks on F.Cu, In2 or In3 over the area (XTAL_BOX, a rule area)."""
+    W = 0.12
+    lay = lambda q: (q[0] - HL.PCB_X0, HL.PCB_Y0 - q[1])
+    e = {n: lay(B.escape_end[n]) for n in ('XTAL24_I', 'XTAL24_O', 'XTAL32_I', 'XTAL32_O')}
+    pad = lambda r, n: lay(B.pad_xy(r, n))
+    p1, p3 = pad('Y1', '1'), pad('Y1', '3')
+    p4 = pad('Y1', '4')
+    q1, q2 = pad('Y2', '1'), pad('Y2', '2')
+    xi, xo = e['XTAL24_I'], e['XTAL24_O']
+    xl = p4[0] - 0.7 - 0.3                                # left of pad 4 (1.4 wide) with room
+    paths = {
+        'XTAL24_I': [xi, (xl, xi[1] + (xi[0] - xl)), (xl, p1[1]), p1],
+        'XTAL24_O': [xo, (p3[0] - (p3[1] - xo[1]), xo[1]), p3],
+        'XTAL32_I': [e['XTAL32_I'], (e['XTAL32_I'][0], q1[1] - 0.6)],
+        'XTAL32_O': [e['XTAL32_O'], (e['XTAL32_O'][0] - (q2[1] - 0.5 - e['XTAL32_O'][1]), q2[1] - 0.5), (q2[0], q2[1] - 0.5)],
+    }
+    caps = {'XTAL24_I': [[p1, pad('C80', '1')], [pad('C80', '1'), pad('R80', '1')]], 'XTAL24_O': [[p3, pad('C81', '1')]],
+            'XTAL32_I': [[q1, pad('Y2', '1'), pad('C82', '1')]], 'XTAL32_O': [[q2, pad('C83', '1')]]}
+    for net, pts in paths.items():
+        B.track(net, [P(*q) for q in pts], W, pcbnew.B_Cu)
+        XTAL_REPORT[net] = sum(math.hypot(b_[0] - a_[0], b_[1] - a_[1]) for a_, b_ in zip(pts, pts[1:]))
+        for c_ in caps[net]:                           # and on to the load capacitor, straight
+            B.track(net, [P(*q) for q in c_], W, pcbnew.B_Cu)
+            XTAL_REPORT[net] += sum(math.hypot(b_[0] - a_[0], b_[1] - a_[1]) for a_, b_ in zip(c_, c_[1:]))
+    x0, y0, x1, y1 = XTAL_BOX
+    z = pcbnew.ZONE(B.b)
+    z.SetIsRuleArea(True)
+    ls = pcbnew.LSET(); [ls.AddLayer(l) for l in (pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.In3_Cu)]
+    z.SetLayerSet(ls)
+    ol = z.Outline(); ol.NewOutline()
+    for (x, y) in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+        ol.Append(pcbnew.FromMM(P(x, y)[0]), pcbnew.FromMM(P(x, y)[1]))
+    z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(False); z.SetDoNotAllowCopperPour(False)
+    z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False)
+    z.SetZoneName('crystal_guard_no_tracks')
+    B.b.Add(z)
+
+
+XTAL_REPORT = {}
 
 
 def plane_vias(B, nets=('GND', '+3V3', 'VDD_SOC')):
@@ -379,7 +504,7 @@ def plane_vias_wide(B, miss):
                 if tn == net:
                     continue
                 if isv:
-                    if sd(x0, y0, x, y, *v) < w / 2 + W / 2 + 0.11:
+                    if sd(x0, y0, x, y, *v) < max(w / 2 + 0.11, VIA_DRILL / 2 + 0.21) + W / 2:
                         return False
                 elif ly == layer and seg_seg((x, y), v, (x0, y0), (x1, y1)) < w / 2 + W / 2 + 0.11:
                     return False
@@ -398,7 +523,7 @@ def plane_vias_wide(B, miss):
                     if forbidden(*v):
                         continue
                     clear = all(math.hypot(v[0] - (x0 + x1) / 2, v[1] - (y0 + y1) / 2) >= 0 and
-                                (sd(*v, x0, y0, x1, y1) >= (VIA_D / 2 + w / 2 + 0.11) or tn == net)
+                                (sd(*v, x0, y0, x1, y1) >= (VR + w / 2) or tn == net)
                                 for (x0, y0, x1, y1, tn, isv, w, ly) in S)
                     if clear and ok_stub(v):
                         B.track(net, [(x, y), v], W, layer)
@@ -432,12 +557,18 @@ def path_clear(B, a, v, net, side):
     for b in _PADS:
         if b[4] == net and b[4]:
             continue
-        if d_box(*v, b) < VIA_D / 2 + 0.12 or (b[7] and d_box(*v, b) < VIA_D / 2 + 0.35):
+        if d_box(*v, b) < max(VIA_D / 2 + 0.12, VIA_DRILL / 2 + 0.22) or (b[7] and d_box(*v, b) < VIA_D / 2 + 0.35):
             return False
-        if (side == 'F' and b[5]) or (side == 'B' and b[6]):
+        if (side == 'F' and b[5]) or (side == 'B' and b[6]) or b[7]:
             for t in [i / 12 for i in range(1, 12)]:
-                if d_box(a[0] + t * (v[0] - a[0]), a[1] + t * (v[1] - a[1]), b) < 0.1 + 0.13:
+                if d_box(a[0] + t * (v[0] - a[0]), a[1] + t * (v[1] - a[1]), b) < 0.1 + (0.23 if b[7] else 0.13):
                     return False
+    if side == 'F' and VARIANT == 'portrait':        # the crystal guard keeps other nets' tracks off the front there
+        x0, y0, x1, y1 = XTAL_BOX
+        for (px, py) in (a, v, ((a[0] + v[0]) / 2, (a[1] + v[1]) / 2)):
+            lx, ly = px - HL.PCB_X0, HL.PCB_Y0 - py
+            if x0 - 0.3 < lx < x1 + 0.3 and y0 - 0.3 < ly < y1 + 0.3:
+                return False
     return True
 
 
@@ -525,8 +656,8 @@ def key_matrix(B, sw_xy):
 
 
 def build(bdir, do_route=False):
-    B = Board(os.path.join(bdir, 'netlist.json'), layers=4, thickness=HL.PCB_T)
-    B.margin = 0.25                     # room between packed parts for the router's tracks
+    B = Board(os.path.join(bdir, 'netlist.json'), layers=NLAYERS, thickness=HL.PCB_T)
+    B.margin = float(os.environ.get('HH_MARGIN', '0.25'))   # room between packed parts for the router's tracks
     pts = outline(B)
     # ---- top side: key switches
     L = HL
@@ -558,13 +689,18 @@ def build(bdir, do_route=False):
     # ---- BGA fan-out before the passives, so they keep clear of its vias
     stubs, nvia, failed = bga_fanout(B)
     usb_pair(B)
+    if VARIANT == 'portrait':
+        crystals(B)
     node_via = key_matrix(B, sw_xy) if VARIANT == 'portrait' else {}
-    # key diodes first, each as close as the parts under the keys allow to its key's node via
-    comp0 = B.comp
-    for ref in [r for r in B.unplaced() if r.startswith('D') and comp0[r]['value'] == '1N4148W4']:
-        node = [v for v in comp0[ref]['pads'].values() if v.startswith('K') and '_' in v][0]
-        if node in node_via:
-            B.pack([ref], *node_via[node], side='B', rot=90)
+    def pack_key_diodes():
+        # key diodes, each as close as the parts under the keys allow to its key's node via
+        comp0 = B.comp
+        for ref in [r for r in B.unplaced() if r.startswith('D') and comp0[r]['value'] == '1N4148W4']:
+            node = [v for v in comp0[ref]['pads'].values() if v.startswith('K') and '_' in v][0]
+            if node in node_via:
+                B.pack([ref], *node_via[node], side='B', rot=90)
+    if VARIANT != 'portrait':
+        pack_key_diodes()
     # ---- passives: each packed near the part it serves (the first explicit part it shares a non-power net with,
     # else the part whose power net it decouples), keyboard diodes near their switch
     comp = B.comp
@@ -590,27 +726,85 @@ def build(bdir, do_route=False):
     if VARIANT == 'portrait':
         (ex0, ey0), (ex1, ey1) = P(BGA[0] - 8.8, BGA[1] + 8.8), P(BGA[0] + 8.8, BGA[1] - 8.8)
         ring = [(min(ex0, ex1), min(ey0, ey1), max(ex0, ex1), max(ey0, ey1))]
+    # (portrait) a part that serves the RT1062 is packed on the side of the BGA where its balls are, just outside the
+    # escape ring, instead of at the BGA's centre (which put the last-packed decoupling 15 mm from its ball)
+    bga_xy = {}
+    if VARIANT == 'portrait':
+        u1 = comp['U1']['pads']
+        bx_, by_ = P(*BGA)
+        for pad in B.fps['U1'].Pads():
+            if pad.GetNetname() and pad.GetNetname() not in ('GND',):
+                bga_xy.setdefault(pad.GetNetname(), []).append((MM(pad.GetPosition().x), MM(pad.GetPosition().y)))
+
+    def bga_anchor(ref):
+        pts = [q for n in nets_of[ref] - {'GND'} for q in bga_xy.get(n, [])]
+        if not pts or len(pts) > 6:                 # a supply of many balls: no side
+            return None
+        bx_, by_ = P(*BGA)
+        mx = sum(q[0] for q in pts) / len(pts) - bx_; my = sum(q[1] for q in pts) / len(pts) - by_
+        L_ = math.hypot(mx, my) or 1.0
+        return bx_ + mx / L_ * 9.6, by_ + my / L_ * 9.6
+    # (portrait) a free band round each fine-pitch IC (QFN/DFN, 0.4-0.5 mm pins) so its pins can get out on B.Cu
+    # before the first passive: packing right against them sealed charger and codec pins (2026-12-02)
+    fine_ring = []
+    if VARIANT == 'portrait':
+        for r_, fp_ in B.fps.items():
+            if not r_.startswith('U') or r_ in ('U1', 'U16') or not fp_.IsFlipped() or fp_.GetPadCount() < 10:
+                continue
+            ps_ = sorted((MM(q.GetPosition().x), MM(q.GetPosition().y)) for q in fp_.Pads())
+            pitch = min((math.hypot(a_[0] - b_[0], a_[1] - b_[1]) for a_, b_ in zip(ps_, ps_[1:])), default=1.0)
+            if pitch <= 0.55:
+                x0_, y0_, x1_, y1_ = B.bbox(r_, 0)
+                fine_ring.append((x0_ - FINE_BAND, y0_ - FINE_BAND, x1_ + FINE_BAND, y1_ + FINE_BAND))
+    def ic_anchor(ref, a):
+        """a passive of an IC is packed on the side of the IC where the pins it connects to are"""
+        if not a.startswith('U') or a not in B.fps:
+            return None
+        fp_ = B.fps[a]
+        pts = [(MM(q.GetPosition().x), MM(q.GetPosition().y)) for q in fp_.Pads()
+               if q.GetNetname() in nets_of[ref] - {'GND', '+3V3'}]
+        if not pts:
+            return None
+        x0_, y0_, x1_, y1_ = B.bbox(a, 0)
+        cx_, cy_ = (x0_ + x1_) / 2, (y0_ + y1_) / 2
+        mx = sum(q[0] for q in pts) / len(pts) - cx_; my = sum(q[1] for q in pts) / len(pts) - cy_
+        L_ = math.hypot(mx, my)
+        if L_ < 0.3:
+            return None
+        R_ = max(x1_ - x0_, y1_ - y0_) / 2 + FINE_BAND + 0.8
+        return cx_ + mx / L_ * R_, cy_ + my / L_ * R_
     for ref in rest:
         a = owner(ref)
         ax, ay = ANCHORS.get(a, BGA)
         if ref.startswith('TP'):
             continue
-        B.pack([ref], *P(ax, ay), side='B', keepout=ring)
+        q = bga_anchor(ref) if a == 'U1' else ic_anchor(ref, a) if VARIANT == 'portrait' else None
+        B.pack([ref], *(q or P(ax, ay)), side='B', keepout=ring + fine_ring)
+    if VARIANT == 'portrait':
+        # (portrait) after the ICs' passives: those need to sit by their pins, a key diode can sit a little off its
+        # key (its node via and row line reach it)
+        pack_key_diodes()
+        diodes = [r for r in diodes if r in B.unplaced()]
     for ref in diodes:
         node = [v for v in comp[ref]['pads'].values() if v.startswith('K') and '_' in v][0]
         sws = [s for s in sw_xy if node in nets_of[s]]
         x, y = sw_xy[sws[0]]
         B.pack([ref], *P(x, y), side='B', rot=90)
     tps = [r for r in B.unplaced() if r.startswith('TP')]
+    B.margin = min(B.margin, 0.25)      # test pads are packed tighter (one pad, entered from one side)
     for ref in tps:
         net = list(comp[ref]['pads'].values())[0]
         a = next((a for a in ANCHORS if net in nets_of[a]), 'U1')
-        if VARIANT == 'portrait':
-            # test pads on the top side under the panel (free there; reached with the panel lifted)
+        if VARIANT == 'portrait' and TP_SIDE == 'F':
+            # bare copper test pads on the front under the panel (no part there; reached with the panel lifted)
             x0, y1 = P(HL.BOARD['x0'] + 1.0, HL.KEY_Y1 + 2.2)
             x1, y0 = P(HL.BOARD['x1'] - 1.0, HL.BOARD['y1'] - 1.0)
             ax, ay = ANCHORS[a]
             B.pack([ref], *P(ax, max(ay, HL.KEY_Y1 + 3.0)), side='F', region=(x0, y0, x1, y1))
+        elif VARIANT == 'portrait':
+            # test pads on the back with every other part (keys-front / parts-back split, 2026-12-02), near the part
+            # they serve, outside the BGA's escape ring; reached with the back shell off
+            B.pack([ref], *P(*ANCHORS[a]), side='B', keepout=ring)
         else:
             B.pack([ref], *P(*ANCHORS[a]), side='B')
     nv, miss = plane_vias(B)
@@ -620,16 +814,21 @@ def build(bdir, do_route=False):
     poly = [P(*q) for q in pts]
     # planes at 0.1 mm clearance and 0.12 mm minimum width, so they stay joined between the 0.8 mm BGA via grid
     B.zone('GND', pcbnew.In1_Cu, poly, clearance=0.1, min_width=0.12)
-    B.zone('+3V3', pcbnew.In2_Cu, poly, clearance=0.1, min_width=0.12)
+    PWR = pcbnew.In3_Cu if NLAYERS == 6 else pcbnew.In2_Cu
+    if NLAYERS == 6:
+        B.zone('GND', pcbnew.In4_Cu, poly, clearance=0.1, min_width=0.12)
+    B.zone('+3V3', PWR, poly, clearance=0.1, min_width=0.12)
     bx, by = P(*BGA)
     # VDD_SOC island on In2: under the BGA's core balls, a corridor out to the left and the capacitor column with L1
     bxx, byy = BGA
     ytop, ybot = (9.4, -4.4) if VARIANT == 'landscape' else (6.0, -7.4)
     soc = [P(bxx + dx, byy + dy) for (dx, dy) in ((-10.2, ytop), (-6.6, ytop), (-6.6, 2.4), (2.2, 2.4), (2.2, -2.4),
                                                   (-6.6, -2.4), (-6.6, ybot), (-10.2, ybot))]
-    B.zone('VDD_SOC', pcbnew.In2_Cu, soc, priority=2, clearance=0.1, min_width=0.12)
-    # and the capacitor column joined on B.Cu, with L1's output
-    B.track('VDD_SOC', [B.pad_xy('C312', '1'), B.pad_xy('C305', '1'), B.pad_xy('L1', '2')], 0.4, pcbnew.B_Cu)
+    B.zone('VDD_SOC', PWR, soc, priority=2, clearance=0.1, min_width=0.12)
+    # and the capacitor column joined on B.Cu, with L1's output (landscape; on the portrait board that track was a
+    # wall between the BGA and the PSRAMs, so there each capacitor reaches the island through its own via)
+    if VARIANT != 'portrait':
+        B.track('VDD_SOC', [B.pad_xy('C312', '1'), B.pad_xy('C305', '1'), B.pad_xy('L1', '2')], 0.4, pcbnew.B_Cu)
     B.zone('GND', pcbnew.B_Cu, poly, clearance=0.15)
     B.zone('GND', pcbnew.F_Cu, poly, clearance=0.15)
     # ESP32-C6 antenna: no copper under it on any layer (the footprint's own keep-out covers the area past the edge)
@@ -643,6 +842,10 @@ def build(bdir, do_route=False):
         '  (constraint courtyard_clearance (min -50mm)))\n')
     write_placement(path, bdir)
     print(f'BGA: {stubs} escape stubs, {nvia} vias, no room for {failed}')
+    if USB_REPORT:
+        print(f"USB pair as laid: D+ {USB_REPORT['dp']:.2f} mm, D- {USB_REPORT['dm']:.2f} mm (receptacle land to via at the BGA)")
+    if XTAL_REPORT:
+        print('crystal tracks: ' + ', '.join(f'{n} {v:.1f} mm' for n, v in XTAL_REPORT.items()))
     save_scripted(path)
     return path
 
@@ -681,23 +884,138 @@ def route(bdir, passes=None):
     import subprocess
     board = os.path.join(os.path.abspath(bdir), 'handheld.kicad_pcb')
     gr = os.path.join(HERE, 'gridroute.sh')
+    if NLAYERS == 6:
+        # 6-layer board: vias may land in SMD pads (filled and capped, JLCPCB's default from 6 layers), the BGA's
+        # diagonal dog-bone points take vias, 0.7 mm no-via ring round fine-pitch pads (0.30 mm vias), RT1062 nets first
+        for k, v in (('GR_VIA_IN_PAD', '1'), ('GR_BGA_VIAS', '1'), ('GR_FANOUT', '0.7'), ('HH_FIRST_BGA', '1')):
+            os.environ.setdefault(k, v)
     # In2 (the 3.3 V plane) is also a routing layer: the plane keeps its connection through the stitching vias, and
     # the BGA's inner balls need a third layer to get out
-    common = ['--layers', os.environ.get('HH_ROUTE_LAYERS', 'F.Cu,In2.Cu,B.Cu'), '--via', str(VIA_D), '--drill', str(VIA_DRILL), '--edge', '0.3']
+    lay = 'F.Cu,In2.Cu,In3.Cu,B.Cu' if NLAYERS == 6 else 'F.Cu,In2.Cu,B.Cu'
+    common = ['--layers', os.environ.get('HH_ROUTE_LAYERS', lay), '--via', str(VIA_D), '--drill', str(VIA_DRILL), '--edge', '0.3']
     first = ','.join(['FLASH_SCK', 'FLASH_CS', 'FLASH_D0', 'FLASH_D1', 'FLASH_D2', 'FLASH_D3', 'PSRAM_SCK', 'PSRAM_CS0', 'PSRAM_CS1',
                       'PSRAM_D0', 'PSRAM_D1', 'PSRAM_D2', 'PSRAM_D3', 'XTAL24_I', 'XTAL24_O', 'XTAL32_I', 'XTAL32_O', 'USB_DP', 'USB_DM'])
-    for extra in passes or (['--width', '0.12', '--clearance', '0.15', '--power-width', '0.3', '--first', first],
+    if os.environ.get('HH_FIRST_BGA') == '1':
+        # every net of the RT1062 before the rest: its escape is the hard part, local nets have room to go round
+        nl = json.load(open(os.path.join(os.path.abspath(bdir), 'netlist.json')))
+        u1 = [c for c in nl['components'] if c['ref'] == 'U1'][0]['pads'].values()
+        first = ','.join(sorted(set(first.split(',')) | {n for n in u1 if n not in ('GND', '+3V3', 'VDD_SOC') and not n.startswith('unconnected')}))
+    # every pass has a deadline (seconds; it then checks and writes what it has), so a run can never stall for hours
+    common += ['--deadline', os.environ.get('HH_DEADLINE', '2400')]
+    fast = ','.join(n for n in first.split(',') if n.startswith(('FLASH_', 'PSRAM_')))
+    for extra in passes or (['--width', '0.12', '--clearance', '0.15', '--power-width', '0.3', '--first', first]
+                            + (['--very-first', fast] if NLAYERS == 6 else []),
                             ['--width', '0.1', '--clearance', '0.13', '--power-width', '0.25', '--stitch'],
                             ['--width', '0.1', '--clearance', '0.12', '--power-width', '0.2', '--stitch']):
         subprocess.run([gr, os.path.abspath(bdir), 'handheld'] + common + extra, check=True)
     set_project_rules(board.replace('.kicad_pcb', '.kicad_pro'), RULES, CLASSES, PATTERNS)
+    if NLAYERS == 6:
+        endgame(board, common + ['--width', '0.1', '--power-width', '0.2', '--stitch'])
+        state = finish_routing(board, common + ['--width', '0.1', '--power-width', '0.2', '--stitch'], (0.12,), rounds=1)
+        set_project_rules(board.replace('.kicad_pcb', '.kicad_pro'), RULES, CLASSES, PATTERNS)
+        return state
     state = finish_routing(board, common + ['--width', '0.1', '--power-width', '0.2', '--stitch'], (0.13, 0.12))
     set_project_rules(board.replace('.kicad_pcb', '.kicad_pro'), RULES, CLASSES, PATTERNS)
     return state
 
 
+def endgame(board, args, rounds=int(os.environ.get('HH_ENDGAME', '24'))):
+    """After the plain passes (6-layer board): a keep-the-best local search instead of pcbgen.finish_routing's repair
+    loop, whose --reroute passes took up good routes and left more open than they closed.  Each round: take up what the
+    design-rule check objects to, route what is open (nothing else is touched), close short gaps (handheld_close);
+    if the board got worse it goes back to the best one.  When a round does not help, the next ones take the open nets
+    one at a time and let each take up any earlier route in its way (gridroute --only NET --reroute, with history costs
+    and the victims laid again in the same run), each result kept only if the board as a whole got better.  Score:
+    open connections + 3 x errors."""
+    import shutil
+    import subprocess
+    import tempfile
+    gr_io = os.path.join(HERE, 'gr_io.py')
+    bdir, name = os.path.dirname(board), os.path.basename(board)[:-len('.kicad_pcb')]
+
+    def check():
+        out = os.path.join(tempfile.mkdtemp(), 'drc.json')
+        subprocess.run(['kicad-cli', 'pcb', 'drc', '--format', 'json', '-o', out, board], check=True, capture_output=True)
+        d = json.load(open(out))
+        return out, d, (sum(v['severity'] == 'error' for v in d['violations']), len(d['unconnected_items']))
+    score = lambda st: st[1] + 3 * st[0]
+    drc, d, best = check()
+    shutil.copy(board, board + '.best')
+    print('endgame start: errors, open', best, flush=True)
+    stuck, cycle = 0, 0
+    for i in range(rounds):
+        if best == (0, 0):
+            break
+        shutil.copy(board + '.best', board)
+        drc, d, st = check()
+        if st[0]:
+            if subprocess.run(['python3', gr_io, 'ripdrc', board, drc]).returncode:
+                print('endgame: ripdrc crashed (pcbnew), round skipped', flush=True)
+                stuck += 1
+                continue
+            drc, d, st = check()
+        extra = []
+        nets = sorted({m.group(1) for u in d['unconnected_items'] for it in u['items']
+                       for m in [__import__('re').search(r'\[(.*?)\]', it['description'])] if m})
+        mode = 'plain'
+        if stuck and nets and os.environ.get('HH_EG_NETRIP') == '1' and stuck % 3 == 0:
+            # an open connection and the nets routed across its way are all taken up (whole nets, not pieces), the
+            # open one is routed first, the others after it
+            u = d['unconnected_items'][cycle % len(d['unconnected_items'])]
+            cycle += 1
+            (pa, pb) = [(it['pos']['x'], it['pos']['y']) for it in u['items']]
+            net = __import__('re').search(r'\[(.*?)\]', u['items'][0]['description']).group(1)
+            near = subprocess.run(['python3', gr_io, 'nearnets', board, *map(str, (*pa, *pb)), '1.2', '10'],
+                                  capture_output=True, text=True).stdout.strip().splitlines()
+            near = [n_ for n_ in (near[-1].split(',') if near else []) if n_ and n_ != net]
+            subprocess.run(['python3', gr_io, 'unroute', board, net, *near])
+            mode = f'net rip-up {net} + {len(near)} nets'
+            extra = ['--first', net]
+        elif stuck and nets:
+            # one open net at a time, allowed to take up any earlier route in its way (those are laid again in the
+            # same run, with history costs on the cells fought over); kept only if the whole board got better
+            net = nets[cycle % len(nets)]
+            cycle += 1
+            mode = f'reroute {net}'
+            extra = ['--only', net, '--first', net, '--reroute', '--history', '3', '--rip-limit', '12']
+        clrs = os.environ.get('HH_EG_CLR', '0.12,0.13').split(',')
+        clr = clrs[i % len(clrs)]
+        if subprocess.run([os.path.join(HERE, 'gridroute.sh'), bdir, name] + args + ['--clearance', clr] + extra).returncode:
+            print('endgame: gridroute pass failed, round skipped', flush=True)
+            stuck += 1
+            continue
+        shutil.copy(board, board + '.preclose')
+        if subprocess.run(['python3', os.path.join(HERE, 'handheld_close.py'), board, '1.6']).returncode:
+            shutil.copy(board + '.preclose', board)       # pcbnew 9.0.2 sometimes crashes there: go without it
+        os.remove(board + '.preclose')
+        drc, d, st = check()
+        print(f'endgame round {i} ({mode}): errors, open {st}; best {best}', flush=True)
+        if score(st) < score(best) or (score(st) == score(best) and st[0] < best[0]):
+            best = st
+            shutil.copy(board, board + '.best')
+            stuck = 0
+        elif score(st) == score(best) and st[0] == best[0] and mode != 'plain':
+            shutil.copy(board, board + '.best')    # a sideways move (as good, other nets open): kept, to move on
+            stuck += 1
+        else:
+            stuck += 1
+    shutil.copy(board + '.best', board)
+    os.remove(board + '.best')
+    print('endgame best: errors, open', best, flush=True)
+    return best
+
+
 if __name__ == '__main__':
-    if '--route-only' in sys.argv:
+    if '--endgame-only' in sys.argv:          # more endgame rounds on a routed board (same options as route())
+        for k, v in (('GR_VIA_IN_PAD', '1'), ('GR_BGA_VIAS', '1'), ('GR_FANOUT', '0.7')):
+            os.environ.setdefault(k, v)
+        bd = os.path.join(os.path.abspath(sys.argv[1]), 'handheld.kicad_pcb')
+        args = ['--layers', 'F.Cu,In2.Cu,In3.Cu,B.Cu', '--via', str(VIA_D), '--drill', str(VIA_DRILL), '--edge', '0.3',
+                '--deadline', os.environ.get('HH_DEADLINE', '2400'), '--width', '0.1', '--power-width', '0.2', '--stitch']
+        endgame(bd, args)
+        set_project_rules(bd.replace('.kicad_pcb', '.kicad_pro'), RULES, CLASSES, PATTERNS)
+        print('errors, unconnected:', finish_routing(bd, args + ['--clearance', '0.12'], (0.12,), rounds=1))
+    elif '--route-only' in sys.argv:
         print('errors, unconnected:', route(sys.argv[1]))
     else:
         print(build(sys.argv[1]))

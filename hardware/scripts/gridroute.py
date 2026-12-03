@@ -194,8 +194,8 @@ class Maps:
             n = self.nid(it['net'])
             xs = [p[0] for p in it['poly']]; ys = [p[1] for p in it['poly']]
             cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
-            if min(max(xs) - min(xs), max(ys) - min(ys)) < 0.24:
-                continue                                    # too narrow a pad to land a via in
+            if min(max(xs) - min(xs), max(ys) - min(ys)) < 0.18:
+                continue                                    # too narrow a pad to land a via in (0.4 mm QFN pins pass)
             y, x = self.cell(cx, cy)
             if y - r < 0 or x - r < 0 or y + r + 1 > self.H or x + r + 1 > self.W or not ins[y, x] or kept[y, x]:
                 continue
@@ -481,6 +481,7 @@ def main():
     ap.add_argument('--fine', default='', help='WIDTH:CLEARANCE for a second attempt at what failed')
     ap.add_argument('--reroute', action='store_true', help='segments laid by earlier passes may be ripped up and laid again')
     ap.add_argument('--first', default='', help='nets to route before all others')
+    ap.add_argument('--very-first', default='', help='nets to route before the --first ones (short first)')
     ap.add_argument('--stitch', action='store_true', help='give every separate piece of the pour a via')
     ap.add_argument('--power-width', type=float, default=0.4)
     ap.add_argument('--power-last', action='store_true', help='route the Power class after the signals (small boards)')
@@ -504,6 +505,7 @@ def main():
         d['items'] = [it for it in d['items'] if not it.get('rip')]
     only, skip = set(filter(None, a.only.split(','))), set(filter(None, a.skip.split(',')))
     first = set(filter(None, a.first.split(',')))
+    very = set(filter(None, a.very_first.split(',')))
     conns = [c for c in d['conns'] if (not only or c['net'] in only) and c['net'] not in skip]
     out = {'tracks': [], 'vias': [], 'failed': [], 'removed': []}
     if a.pour:
@@ -556,6 +558,8 @@ def main():
             L_ = abs(c['a']['x'] - c['b']['x']) + abs(c['a']['y'] - c['b']['y'])
             if SEED:                                     # GR_SEED: another order within the same priority classes
                 L_ *= 1.0 + 0.6 * random.Random(f"{SEED}:{c['net']}:{c['a']['x']:.2f}:{c['a']['y']:.2f}").random()
+            if c['net'] in very:
+                return (-2, L_)
             if c['net'] in first:
                 return (-1, L_ if SEED else 0)
             return (0 if fast else 1 if fine else 2, L_)

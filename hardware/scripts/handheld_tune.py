@@ -133,6 +133,8 @@ def trombone(b, seg, extra, side):
     s, e = seg.GetStart(), seg.GetEnd()
     ax, ay, bx, by = MM(s.x), MM(s.y), MM(e.x), MM(e.y)
     L = math.hypot(bx - ax, by - ay)
+    if L < 1e-6:
+        return None
     ux, uy = (bx - ax) / L, (by - ay) / L
     nx, ny = -uy * side, ux * side
     k = max(1, math.ceil(extra / (2 * HMAX)))

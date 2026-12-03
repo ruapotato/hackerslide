@@ -134,6 +134,49 @@ def build():
                 power_button=box(W - WALL - 0.25, py - 1.8, L.Z_PCB - 1.5, W + 0.3, py + 1.8, L.Z_PCB - 0.2, 0.4))
 
 
+# 6-layer board (David, 2026-12-02: "If we have to do six layers so be it"), JLCPCB as the reference fab, read from its
+# public pages on 2026-12-02 (jlcpcb.com/impedance, jlcpcb.com/6-layer-pcb, jlcpcb.com/capabilities/pcb-capabilities):
+# 6-layer boards are listed at 0.8 / 1.0 / 1.2 / 1.6 / 2.0 mm finished thickness, but impedance-controlled 6-layer
+# stack-ups only at 1.2 / 1.6 / 2.0 mm; the 1.6 mm ones are published layer by layer (JLC06161H-3313: 35 um copper,
+# 3313 prepreg 0.0994, 0.55 core, 2116 prepreg 0.1088, 0.55 core, 3313 prepreg 0.0994, 35 um copper); the 1.2 mm
+# tables are only served by the site's calculator.  Via in pad is free on 6 layers.
+LAYERS6 = [('F.Cu', 'key switches, LEDs, speaker pads; signal (USB pair)'), ('In1.Cu', 'ground plane'),
+           ('In2.Cu', 'signal'), ('In3.Cu', '+3V3 plane with the VDD_SOC island; signal'), ('In4.Cu', 'ground plane'),
+           ('B.Cu', 'every other part; signal (BGA escape, crystals)')]
+
+
+def board_stackup_rows():
+    """the board's layer use and what each 6-layer thickness does to the body (the body thickness is David's call)"""
+    gap, under = L.Z_PANEL - L.Z_PCB_TOP, L.UNDER
+    plunger = L.Z_SHEET - L.Z_PCB_TOP - L.SWITCH_H
+    panel_zone = [p for p in PLACEMENT if p['side'] == 'B' and p['y1'] > L.PANEL_Y0]
+    out = ['## Board: 6 layers', '',
+           'Layer use (every signal layer lies next to a ground plane):', '', '| Layer | Use |', '|---|---|']
+    out += [f'| {n} | {u} |' for n, u in LAYERS6]
+    out += ['', 'USB pair 0.13 / 0.15 mm on F.Cu over In1: 90.9 ohm with 3313 prepreg (0.0994 mm, er 4.1) between L1 and L2, '
+            'the outer prepreg of JLCPCB\'s JLC06161H-3313 (and of its 0.8 mm 4-layer stack-up). Through vias 0.30 / 0.15 mm '
+            '(JLCPCB\'s multilayer minimum hole); vias in SMD pads are used and must be ordered filled and capped (free on '
+            '6 layers, their default there).', '',
+            '**Thickness options** (JLCPCB, public pages read 2026-12-02; the body thickness is David\'s decision, nothing '
+            f'here changes it). The model is drawn with a {L.PCB_T:.1f} mm board.', '',
+            '| Board | Impedance-controlled stack-up published | Body if nothing else changes | To stay at 10.10 mm |', '|---|---|---|---|']
+    for t, imp in ((0.8, 'no (6 layers listed at 0.8 mm, impedance stack-ups start at 1.2 mm)'),
+                   (1.2, 'yes (thinnest; layer table only in their calculator)'),
+                   (1.6, 'yes (JLC06161H-3313, layer by layer)')):
+        d = t - L.PCB_T
+        body = L.Z_TOP + d
+        room = under - d - 0.2
+        tall = [f"{p['ref']} {p['h']}" for p in sorted(panel_zone, key=lambda p: -p['h']) if p['h'] > room + 1e-6]
+        keep = 'as drawn' if d <= 0 else (f'parts under the board below the panel at most {room:.1f} mm '
+                                          f'({", ".join(tall) or "all fit"} over), key plunger {plunger - d:.1f} mm instead of {plunger:.1f}')
+        out.append(f'| {t:.1f} mm | {imp} | {body:.2f} mm | {keep} |')
+    out += ['', 'The keyboard zone absorbs a thicker board in the key plungers; the strip where the board runs under the panel '
+            f'({gap:.1f} mm gap, {under:.1f} mm under the board) does not. A board that stops at the panel\'s edge (keys-only '
+            'footprint) would leave only the keyboard zone, so any of the three thicknesses would keep 10.10 mm; see '
+            '[README](README.md#board-footprint-keys-only-or-20-mm-under-the-panel).', '']
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default=os.path.join(HERE, '..', 'handheld_portrait'))
@@ -173,6 +216,7 @@ def main():
              f'Tallest parts under the board: ' + ', '.join(f'{p["ref"]} {p["h"]}' for p in tall) + ' mm (room 2.4 mm plus 0.2 mm air;'
              ' J2 counts the mated plug, estimated).', '',
              f'Collision check: {len(d) * (len(d) - 1) // 2} pairs of parts, ' + ('no overlaps.' if not bad else f'overlaps: {bad}.'), '']
+    rows += board_stackup_rows()
     open(os.path.join(ROOT, 'docs', 'handheld', 'stack.md'), 'w').write('\n'.join(rows))
     print('screen zone', ts, 'keyboard zone', round(tk, 3))
     assert not bad
