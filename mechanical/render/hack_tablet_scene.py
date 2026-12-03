@@ -6,7 +6,8 @@
 
 The shells: the STLs and stack.json of mechanical/src/hack_tablet.py (mechanical/kit_case_tablet/).  The modules are
 drawn from the same numbers: the Teensy and the panel as in kit_case_scene.py, plain placeholders (no maker's marks)
-for the charger, the jack, the Grove socket and the slide switch, the cell and the wires.  ht_compare puts the
+for the charger (#6092, parts as its PCB file places them), the Pololu option, the microSD extender, the jack, the Grove
+socket and the slide switch, the cell and the wires.  ht_compare puts the
 keyboard kit case (mechanical/kit_case/) and the 63 mm custom-board portrait design beside it.  Assets:
 hack_tablet_assets.sh.  Screen: a frame of the Flick-style shell, composited (nothing is built).
 """
@@ -27,7 +28,7 @@ import devkit_parts as D  # noqa: E402
 import kit_case_scene as K  # noqa: E402
 
 MODEL = os.path.join(HERE, '..', 'kit_case_tablet')
-LAYER = ('teensy', 'cell', 'charger', 'jack', 'grove', 'switch', 'wires')
+LAYER = ('teensy', 'cell', 'charger', 'jack', 'grove', 'switch', 'wires', 'sdx', 'pololu')
 EXPLODE = dict(back_shell=0, **{n: 30 for n in LAYER}, screen=62, front_shell=96)
 
 
@@ -47,16 +48,92 @@ def pin(g, x, y):
     return g['T41_CX'] - y, g['T41_CY'] - x
 
 
+# Adafruit #6092 (bq25185 + TPS62569), from its PCB file: 29.21 x 19.05, parts as placed there (board x -> body y,
+# board y -> body x, the pad row VIN VU D- D+ G BAT 3V EN on the cell side); USB-C, terminal blocks and JST taken off.
+CHG_PADS = (('VIN', 5.715), ('VU', 8.255), ('D-', 10.795), ('D+', 13.335), ('G', 15.748), ('BAT', 18.3515), ('3V', 20.955), ('EN', 23.495))
+CHG_PARTS = (('ic2', 14.80, 7.75, 2.0, 2.0, 0.8, 'chip'), ('ic1', 19.94, 9.78, 3.0, 1.7, 1.45, 'chip'),
+             ('l1', 19.94, 13.21, 2.5, 2.0, 1.2, 'steel'), ('c3', 20.07, 15.49, 2.0, 1.25, 1.25, 'kapton'),
+             ('c5', 20.07, 17.40, 2.0, 1.25, 1.25, 'kapton'), ('c4', 19.11, 6.10, 1.25, 2.0, 1.25, 'kapton'),
+             ('c8', 17.27, 6.10, 1.25, 2.0, 1.25, 'kapton'), ('c7', 13.91, 5.14, 2.0, 1.25, 1.25, 'kapton'),
+             ('c6', 10.40, 5.18, 2.0, 1.25, 1.25, 'kapton'))
+
+
+def chg_xy(g, bx, by):
+    x0, y0 = g['CHG'][0], g['CHG'][1]
+    return x0 + by, y0 + bx
+
+
 def charger(m, parent, g):
     root = S.empty('charger', parent)
     x0, y0, x1, y1 = g['CHG']
-    z = g['Z_CHG']
-    S.cube('chg_pcb', x0, y0, z, x1, y1, z + 1.0, m.pcb_black, root, 0.3)
-    S.cube('chg_ic', x0 + 5, y0 + 6, z + 1.0, x0 + 8, y0 + 9, z + 1.9, m.chip, root, 0.1)
-    for i, c in enumerate((m.wires['red'], m.wires['green'])):
-        S.cube('chg_led', x0 + 10 + i * 2, y0 + 3, z + 1.0, x0 + 11 + i * 2, y0 + 3.6, z + 1.5, c, root)
-    for i in range(3):
-        S.cube('chg_pad', x0 + 2 + i * 2.54, y1 - 2.4, z + 1.0, x0 + 3.4 + i * 2.54, y1 - 1.0, z + 1.06, m.gold, root)
+    z = g['Z_CHG'] + g['CHG_UNDER']
+    zt = z + g['CHG_PCB']
+    S.cube('chg_pcb', x0, y0, z, x1, y1, zt, m.pcb_black, root, 0.3)
+    for n, bx, by, l, w, h, mat in CHG_PARTS:
+        cx, cy = chg_xy(g, bx, by)
+        S.cube('chg_' + n, cx - w / 2, cy - l / 2, zt, cx + w / 2, cy + l / 2, zt + h, getattr(m, mat), root, 0.1)
+    for i, (bx, by) in enumerate(((6.98, 18.29), (6.86, 15.68), (22.99, 14.54))):          # CHG, FAULT, 3V LEDs
+        cx, cy = chg_xy(g, bx, by)
+        S.cube('chg_led', cx - 0.4, cy - 0.8, zt, cx + 0.4, cy + 0.8, zt + 0.6, m.wires[('orange', 'red', 'green')[i]], root)
+    for bx, by in ((26.67, 2.54), (26.67, 16.51), (2.54, 2.54), (2.54, 16.51)):
+        cx, cy = chg_xy(g, bx, by)
+        S.cube('chg_hole', cx - 1.4, cy - 1.4, zt, cx + 1.4, cy + 1.4, zt + 0.04, m.gold, root, 0.6)
+    for name, bx in CHG_PADS:
+        cx, cy = chg_xy(g, bx, 2.54)
+        S.cube('chg_pad_' + name, cx - 0.85, cy - 0.85, zt, cx + 0.85, cy + 0.85, zt + 0.05, m.gold, root, 0.3)
+    return root
+
+
+def chg_pad(g, name):
+    bx = dict(CHG_PADS)[name]
+    x, y = chg_xy(g, bx, 2.54)
+    return x, y, g['Z_CHG'] + g['CHG_UNDER'] + g['CHG_PCB'] + 0.05
+
+
+def pololu(m, parent, g):
+    root = S.empty('pololu', parent)
+    if not g.get('POL'):
+        return root
+    x0, y0, x1, y1 = g['POL']
+    z = g['Z_POL']
+    S.cube('pol_pcb', x0, y0, z, x1, y1, z + 1.0, m.blue, root, 0.2)
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    S.cube('pol_l', cx - 2.0, cy - 2.0, z + 1.0, cx + 2.0, cy + 2.0, z + g['POLOLU'][2], m.steel, root, 0.3)
+    S.cube('pol_ic', x0 + 1.5, cy - 1.0, z + 1.0, x0 + 3.5, cy + 1.0, z + 1.8, m.chip, root, 0.1)
+    return root
+
+
+def sdx(m, parent, g):
+    """the microSD extender: socket board (right wall), push-push socket, a latched card, the flex, the plug"""
+    root = S.empty('sdx', parent)
+    orange = S.mat('ht_fpc', (0.75, 0.33, 0.04), 0.35, coat=0.4)
+    x0, y0, x1, y1 = g['SDX']
+    z0 = g['Z_SDX']
+    S.cube('sdx_board', x0, y0, z0, x1, y1, z0 + g['SDX_BOARD_T'], orange, root, 0.4)
+    for hx, hy in ((x0 + 1.6, y0 + 1.6), (x1 - 1.6, y0 + 1.6), (x0 + 1.6, y1 - 1.6), (x1 - 1.6, y1 - 1.6)):
+        S.cube('sdx_hole', hx - 1.0, hy - 1.0, z0 + g['SDX_BOARD_T'], hx + 1.0, hy + 1.0, z0 + g['SDX_BOARD_T'] + 0.03, m.gold, root, 0.45)
+    a = g['SDX_SOCK']
+    zs0, zs1 = g['Z_SDX_SOCK']
+    S.cube('sdx_socket', a[0], a[1], zs0, a[2], a[3], zs1, m.steel, root, 0.15)
+    c = g['SDX_CARD']
+    S.cube('sdx_card', a[2] - 0.5, c[1], g['Z_SDX_CARD'][0], c[2], c[3], g['Z_SDX_CARD'][1], m.black, root, 0.3)
+    # flex: fold off the board's inner edge, run over the socket, up the device, the zigzag pack, into the plug
+    for k in ('FLEX_RUN_X', 'FLEX_RUN_Y'):
+        fx0, fy0, fx1, fy1, fz0, fz1 = g[k]
+        zm = fz0 + 0.1
+        S.cube('sdx_' + k.lower(), fx0, fy0, zm, fx1, fy1, zm + g['SDX_FLEX_T'], orange, root)
+    fx0, fy0, fx1, fy1, fz0, fz1 = g['FLEX_FOLD']
+    S.cube('sdx_fold', fx0 + 0.2, fy0, z0 + g['SDX_BOARD_T'] - 0.3, fx0 + 0.2 + g['SDX_FLEX_T'], fy1, fz1 - 0.15, orange, root)
+    px0, py0, px1, py1, pz0, pz1 = g['FLEX_PACK']
+    n = g['FLEX_PACK_LAYERS']
+    zz = [pz0 + 0.05 + i * (pz1 - pz0 - 0.4) / max(n - 1, 1) for i in range(n)]
+    for i, z in enumerate(zz):
+        S.cube('sdx_pack', px0 + 0.1, py0 + 0.4, z, px1 - 0.1, py1 - 0.4, z + g['SDX_FLEX_T'], orange, root)
+        yb = py1 - 0.4 if i % 2 == 0 else py0 + 0.4
+        if i < n - 1:
+            S.cube('sdx_bend', px0 + 0.1, yb - 0.2, z, px1 - 0.1, yb + 0.2, zz[i + 1] + g['SDX_FLEX_T'], orange, root, 0.15)
+    p = g['PLUG']
+    S.cube('sdx_plug', p[0], p[1], g['Z_PLUG'][0], p[2], p[3] - 0.05, g['Z_PLUG'][1], orange, root, 0.2)
     return root
 
 
@@ -84,7 +161,7 @@ def grove(m, parent, g):
     x0, y0, x1, y1 = g['GROVE']
     z = g['Z_GROVE']
     S.cube('grove_body', x0, y0, z, x1, y1, z + g['GROVE_H'], m.white, root, 0.3)
-    S.cube('grove_mouth', x1 - 0.2, y0 + 1.2, z + 1.0, x1 + 0.02, y1 - 1.2, z + g['GROVE_H'] - 1.0, m.black, root)
+    S.cube('grove_mouth', x0 + 1.2, y0 - 0.02, z + 1.0, x1 - 1.2, y0 + 0.2, z + g['GROVE_H'] - 1.0, m.black, root)
     return root
 
 
@@ -93,8 +170,8 @@ def switch(m, parent, g):
     x0, y0, x1, y1 = g['SWITCH']
     z0, z1 = g['Z_SWITCH']
     S.cube('sw_body', x0, y0, z0, x1, y1, z1, m.steel, root, 0.2)
-    cy, cz = (y0 + y1) / 2, (z0 + z1) / 2
-    S.cube('sw_lever', x1, cy - 1.0, cz - 0.6, g['BODY_W'] - 0.3, cy + 1.0, cz + 0.6, m.black, root, 0.2)
+    cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
+    S.cube('sw_lever', cx - 1.0, y1, cz - 0.6, cx + 1.0, g['BODY_H'] - 0.3, cz + 0.6, m.black, root, 0.2)
     return root
 
 
@@ -113,46 +190,75 @@ def wires(m, parent, g):
     zt = g['Z_T41_HI'] + 0.1
     cyc = ['blue', 'green', 'yellow', 'white', 'purple', 'grey', 'brown', 'orange']
     inner = sorted([p for p in pins if p[0] < g['T41_CX']], key=lambda p: -p[1])        # the row on the cell side
-    outer = sorted([p for p in pins if p[0] > g['T41_CX']], key=lambda p: -p[1])
+    outer = sorted([p for p in pins if p[0] > g['T41_CX']], key=lambda p: -p[1])        # VIN, GND, 3.3V, 23 ... 14 ...
     zb = g['Z_SCR_PCB_BACK'] - 0.05
-    for i, (px, py) in enumerate(g['SCR_PADS']):                                         # panel pads -> inner row
-        tx, ty = inner[1 + i // 2] if i % 2 == 0 else outer[1 + i // 2]
+    for i, (px, py) in enumerate(g['SCR_PADS']):                                         # panel pads -> Teensy
+        tx, ty = inner[1 + i // 2] if i % 2 == 0 else outer[3 + i // 2]
         col = ('red', 'black')[i] if i < 2 else cyc[i % len(cyc)]
         zm = (zb + zt) / 2 + 0.3 * (i % 3)
         pts = [(px, py, zb), (px + (tx - px) * 0.3, py - 1.0 - 0.3 * i, zm), (tx, ty + 1.5, zt + 0.8), (tx, ty, zt)]
         S.tube(f'w_panel{i}', pts, 0.22, m.wires[col], root)
-    # MQS (pins 10, 12 at the far end of the cell-side row) -> RC filter -> jack
+    zc = g['Z_CHG'] + g['CHG_T'] + 0.15                                                  # over the charger
+    gap_x = (g['CELL'][2] + g['CHG'][0]) / 2                                             # between the cell and the strip
+    # MQS (pins 10, 12) -> RC filter -> jack, down the cell/strip gap
     jx = (g['JACK'][0] + g['JACK'][2]) / 2
     jy = g['JACK'][3]
     zj = g['Z_JACK'] + g['JACK_H']
     for i, col in enumerate(('white', 'red', 'black')):
         tx, ty = inner[-3 + i]
-        pts = [(tx, ty, zt), (tx - 0.5, ty - 2, zt + 0.6), (g['CHG'][0] + 1.0 + i * 0.8, g['CHG'][3] + 1.5, g['FLOOR'] + 2.6),
-               (g['CHG'][0] - 0.2 + i * 0.6, g['CHG'][1] - 1.5, g['FLOOR'] + 2.6), (jx - 1.5 + i * 1.5, jy - 3, zj + 0.1)]
-        S.tube(f'w_audio{i}', pts, 0.22, m.wires[col], root)
-    S.cube('rc_r', g['CHG'][0] + 0.2, g['CHG'][3] + 0.8, g['FLOOR'] + 2.3, g['CHG'][0] + 3.4, g['CHG'][3] + 1.6, g['FLOOR'] + 3.1, m.kapton, root, 0.2)
-    # cell -> charger -> switch -> Teensy VIN; charger 5 V <- VUSB
+        pts = [(tx, ty, zt), (tx - 1.0, g['T41_Y0'] + 1, zt + 0.5), (gap_x, g['CHG'][3] - 2, zc), (gap_x, g['CHG'][1] + 2, zc),
+               (jx - 1.5 + i * 1.5, jy + 0.5, zj + 0.3), (jx - 1.5 + i * 1.5, jy - 3, zj + 0.1)]
+        S.tube(f'w_audio{i}', pts, 0.2, m.wires[col], root)
+    S.cube('rc_r', gap_x - 0.4, g['CHG'][1] + 4, zc - 0.3, gap_x + 0.4, g['CHG'][1] + 7, zc + 0.4, m.kapton, root, 0.2)
+    # cell -> BAT / G
     cx, cy = g['CELL'][2] - 4, g['CELL'][1] + 1.5
-    qx0, qy0, qx1, qy1 = g['CHG']
-    for i, col in enumerate(('red', 'black')):
-        pts = [(cx + i * 1.4, cy, g['FLOOR'] + 1.8), (g['CELL'][2] + 0.3, cy + 6 + i, g['FLOOR'] + g['CELL_T'] + 0.2),
-               (qx0 + 2.7 + i * 2.54, qy0 - 1.5, g['FLOOR'] + 2.2), (qx0 + 2.7 + i * 2.54, qy1 - 1.7, g['Z_CHG'] + 1.1)]
-        S.tube(f'w_cell{i}', pts, 0.3, m.wires[col], root)
-    sx = g['SWITCH'][0]
-    sy = (g['SWITCH'][1] + g['SWITCH'][3]) / 2
-    pts = [(qx0 + 7.8, qy1 - 1.7, g['Z_CHG'] + 1.1), (sx - 1, sy + 3, g['FLOOR'] + 2.5), (sx, sy, g['FLOOR'] + 1.8)]
-    S.tube('w_sw_in', pts, 0.3, m.wires['red'], root)
-    vin = outer[0]
-    pts = [(sx, sy + 1.2, g['FLOOR'] + 2.4), (sx - 1.5, g['CHG'][3] + 2, g['FLOOR'] + 3.6), (vin[0] + 0.2, g['T41_Y0'] + 4, zt + 0.6),
-           (vin[0], vin[1] - 6, zt + 0.6), (vin[0], vin[1], zt)]
-    S.tube('w_vin', pts, 0.3, m.wires['orange'], root)
+    for i, (col, pad) in enumerate((('red', 'BAT'), ('black', 'G'))):
+        px, py, pz = chg_pad(g, pad)
+        pts = [(cx - i * 1.4, cy, g['FLOOR'] + 1.8), (g['CELL'][2] + 0.1, cy + 2 + i, g['FLOOR'] + g['CELL_T'] + 0.3),
+               (px - 1.5, py, pz + 0.6), (px, py, pz)]
+        S.tube(f'w_cell{i}', pts, 0.28, m.wires[col], root)
+    # VUSB pad (VIN-VUSB cut, near the USB end) -> VU; 3V -> Teensy 3.3V; VIN left open
+    vx, vy = pin(g, -24.0, 0.0)
+    px, py, pz = chg_pad(g, 'VU')
+    pts = [(vx, vy, zt), (vx - 4, vy - 10, zt + 0.7), (gap_x + 0.6, g['T41_Y0'] + 4, zt + 0.7), (gap_x + 0.6, py, zc), (px, py, pz)]
+    S.tube('w_vusb', pts, 0.28, m.wires['orange'], root)
+    t3 = outer[2]
+    px, py, pz = chg_pad(g, '3V')
+    pts = [(px, py, pz), (px + 0.5, py + 3, zc), (g['CHG'][2] - 1.5, g['CHG'][3] - 1, zc), (t3[0], g['T41_Y0'] + 3, zt + 0.7), (t3[0], t3[1], zt)]
+    S.tube('w_3v3', pts, 0.28, m.wires['red'], root)
+    # EN -> slide switch (top wall) -> GND
+    px, py, pz = chg_pad(g, 'EN')
+    sx = (g['SWITCH'][0] + g['SWITCH'][2]) / 2
+    sy = g['SWITCH'][1]
+    zs = g['Z_SWITCH'][1]
+    pts = [(px, py, pz), (gap_x - 0.3, py + 3, zc), (gap_x - 0.3, g['CELL'][3] - 4, g['Z_T41_TOP'] + 0.1), (sx - 1.2, sy - 1.5, zs + 0.4), (sx - 1.2, sy + 0.5, zs)]
+    S.tube('w_en', pts, 0.22, m.wires['yellow'], root)
+    tg = outer[1]
+    pts = [(sx + 1.2, sy + 0.5, zs), (sx + 1.2, sy - 1.5, zs + 0.5), (tg[0] - 3, tg[1] - 2, zt + 0.9), (tg[0], tg[1], zt)]
+    S.tube('w_sw_gnd', pts, 0.22, m.wires['black'], root)
+    # 1M/1M divider BAT -> A0 (pin 14)
+    px, py, pz = chg_pad(g, 'BAT')
+    a0 = outer[12]
+    S.cube('div_r1', px - 3.4, py - 0.4, pz + 0.4, px - 0.8, py + 0.4, pz + 1.1, m.kapton, root, 0.2)
+    S.cube('div_r2', px - 3.4, py + 1.4, pz + 0.4, px - 0.8, py + 2.2, pz + 1.1, m.kapton, root, 0.2)
+    pts = [(px - 2.1, py + 0.9, pz + 1.0), (gap_x + 1.0, py + 5, zc + 0.3), (gap_x + 1.0, g['T41_Y0'] + 6, zt + 0.9), (a0[0], a0[1], zt)]
+    S.tube('w_a0', pts, 0.2, m.wires['green'], root)
+    if g.get('POL'):                                                                      # 'pololu' option: load out -> Pololu -> VIN
+        q = g['POL']
+        qx, qy = (q[0] + q[2]) / 2, q[3]
+        px, py, pz = chg_pad(g, 'VIN')
+        vin = outer[0]
+        S.tube('w_pol_in', [(px, py, pz), (gap_x, py - 3, zc), (gap_x, g['CELL'][1] + 1, g['FLOOR'] + g['CELL_T'] + 0.6), (qx - 2, qy - 1, g['Z_POL'] + 4.2)], 0.25, m.wires['orange'], root)
+        S.tube('w_pol_out', [(qx + 2, qy - 1, g['Z_POL'] + 4.2), (gap_x + 0.5, g['CELL'][1] + 1, g['FLOOR'] + g['CELL_T'] + 0.6),
+                             (gap_x + 0.5, g['T41_Y0'] + 5, zt + 0.8), (vin[0], vin[1], zt)], 0.25, m.wires['purple'], root)
     if g['GROVE']:                                                                        # Grove -> I2C pins
         gx0, gy0, gx1, gy1 = g['GROVE']
         zg = g['Z_GROVE'] + g['GROVE_H']
         for i, col in enumerate(('black', 'red', 'yellow', 'white')):
             tx, ty = outer[-1 - i]
-            pts = [(gx0 + 2 + i * 1.8, gy1 - 1, zg), (gx0 + 2 + i * 1.8, gy1 + 2.5, zg + 0.3), (tx, g['T41_Y0'] - 1, zt + 1.0), (tx, ty, zt)]
-            S.tube(f'w_grove{i}', pts, 0.22, m.wires[col], root)
+            pts = [(gx0 + 2 + i * 1.8, gy1 - 1, zg), (gx0 + 2 + i * 1.8, gy1 + 1.0, zg + 0.2), (gap_x - 0.6 + 0.3 * i, gy1 + 3, zc),
+                   (gap_x - 0.6 + 0.3 * i, g['T41_Y0'] - 1, zc), (tx, g['T41_Y0'] + 1, zt + 1.0), (tx, ty, zt)]
+            S.tube(f'w_grove{i}', pts, 0.2, m.wires[col], root)
     return root
 
 
@@ -169,7 +275,7 @@ class Tablet:
                       front_shell=K.stl(os.path.join(sc, 'front_shell.stl'), 'front_shell', m.pla, self.root),
                       screen=K.screen(m, self.root, g), teensy=teensy(m, self.root, g), charger=charger(m, self.root, g),
                       jack=jack(m, self.root, g), grove=grove(m, self.root, g), switch=switch(m, self.root, g),
-                      cell=cell(m, self.root, g), wires=wires(m, self.root, g))
+                      cell=cell(m, self.root, g), sdx=sdx(m, self.root, g), pololu=pololu(m, self.root, g), wires=wires(m, self.root, g))
         self.base = {n: o.location.copy() for n, o in self.o.items()}
 
     def set(self, explode=0.0):
@@ -218,7 +324,7 @@ def main():
         fm.inputs['Base Color'].default_value = (0.008, 0.009, 0.012, 1)
 
         def facing(t):
-            t.rotation_euler = (math.radians(90), 0, math.radians(90))      # seen from its right side (switch, Grove)
+            t.rotation_euler = (math.radians(90), 0, math.radians(90))      # seen from its right side (the microSD slot)
             return t
         x, y = W + 2.0, H + 6.0
         S.cube('dim_bar', x - 0.12, y - 0.12, 0, x + 0.12, y + 0.12, T, m.accent)
@@ -229,6 +335,10 @@ def main():
         facing(S.text('side_note', f'floor + layer ({g["LAYER_SET_BY"]}) + air + screen back parts + PCB + glass + lip = {st}',
                       x, H / 2, T + 9, 2.6, m.label))
         facing(S.text('side_cap', cap, x, H / 2, T + 16, 3.6, m.accent))
+        c = g['SDX_CARD']
+        sy = (c[1] + c[3]) / 2
+        S.cube('sd_tick', x - 0.12, sy - 0.12, T + 0.5, x + 0.12, sy + 0.12, T + 3.5, m.accent)
+        facing(S.text('sd_txt', 'microSD slot (push-push, card out without opening)', x, sy + 2, T + 5, 2.6, m.accent))
         S.aim(cam, (W, H / 2 + 8, T / 2 + 6), 90, 3, 300, 70)
     elif shot == 'ht_explode':
         ht.set(1.0)
@@ -237,7 +347,7 @@ def main():
         cl = f"cell {g['CELL_T']:g} x {g['CELL_WD']} x {g['CELL_L']}  ~{g['CELL_MAH']:,} mAh"
         for n, z, label in (('back_shell', 3, 'back shell'),
                             ('teensy', EXPLODE['teensy'] + 4, 'layer: Teensy 4.1 (turned over) + ' + cl),
-                            ('jack', EXPLODE['jack'] - 2, '  + charger, headphone jack, Grove socket, switch'),
+                            ('jack', EXPLODE['jack'] - 2, '  + #6092 charger over the microSD extender, jack, Grove, switch'),
                             ('screen', EXPLODE['screen'] + 8, '3.5" panel'), ('front_shell', EXPLODE['front_shell'] + T, 'front shell')):
             t = S.text('ex_' + n, label, W + 22, H / 2, z, 4.4, m.label, align='LEFT')
             t.rotation_euler = (math.radians(90), 0, math.radians(32))
@@ -257,11 +367,23 @@ def main():
         bx, by = pin(g, D.TEENSY['button']['x'], D.TEENSY['button']['y'])
         K.leader(bx, by, R, 'program button: pin hole in the back', m.accent, 'LEFT', z, 3.2)
         q = g['CHG']
-        K.leader((q[0] + q[2]) / 2, (q[1] + q[3]) / 2, R, 'charger (LiPo backpack 15 x 17)', m.accent, 'LEFT', z, 3.4)
-        K.leader(W - 0.5, (g['SWITCH'][1] + g['SWITCH'][3]) / 2 + 2, R, 'slide switch (cell lead)', m.accent, 'LEFT', z, 3.2)
+        pw = 'Adafruit #6092 charger, buck off (EN low)' if g.get('POL') else 'Adafruit #6092: bq25185 charger + 3.3 V buck'
+        K.leader((q[0] + q[2]) / 2 + 3, 34.5 + g['CHIN'] - 6.7, R, pw, m.accent, 'LEFT', z, 3.2)
+        S.text('chg_sub', '(over the microSD socket board)', R + 1.5, 30.5 + g['CHIN'] - 6.7, z + 0.1, 2.8, m.label, align='LEFT')
+        c = g['SDX_CARD']
+        K.leader(W - 0.3, (c[1] + c[3]) / 2, R, 'microSD slot: push-push socket on the extender', m.accent, 'LEFT', z, 3.2)
+        fp = g['FLEX_PACK']
+        K.leader((fp[0] + fp[2]) / 2, (fp[1] + fp[3]) / 2 + 2, R, "extender flex (folded), plug in the Teensy's socket", m.accent, 'LEFT', z, 3.0)
+        K.leader((g['SWITCH'][0] + g['SWITCH'][2]) / 2, H - 1.0, L, 'power switch: #6092 EN to GND', m.label, 'RIGHT', z, 3.2)
         if g['GROVE']:
-            K.leader(W - 0.5, (g['GROVE'][1] + g['GROVE'][3]) / 2 - 2, R, 'Grove socket (CardKB, optional)', m.accent, 'LEFT', z, 3.2)
+            K.leader((g['GROVE'][0] + g['GROVE'][2]) / 2, 4.0, L, 'Grove socket (CardKB, optional)', m.label, 'RIGHT', z - 0.5, 3.2)
         K.leader((g['JACK'][0] + g['JACK'][2]) / 2, 1.0, R, '3.5 mm jack (Teensy MQS + RC filter)', m.accent, 'LEFT', z - 0.5, 3.2)
+        if g.get('POL'):
+            K.leader((g['POL'][0] + g['POL'][2]) / 2, 8.0, L, 'Pololu #5719, 3.7 V -> Teensy VIN', m.label, 'RIGHT', z, 3.2)
+        for k, line in enumerate(('wiring: Teensy VUSB pad -> #6092 VU;  #6092 3V -> Teensy 3.3V (VIN-VUSB pads cut, VIN open)'
+                                  if not g.get('POL') else 'wiring: Teensy VUSB -> #6092 VU;  #6092 load out -> Pololu -> Teensy VIN (VIN-VUSB cut)',
+                                  'EN -> slide switch -> GND (power switch);  cell -> BAT;  1M/1M divider BAT -> A0')):
+            S.text(f'wnote{k}', line, W / 2, -17 - 5 * k, 0.1, 2.8, m.label)
         c = g['CELL']
         K.leader(c[0] + 8, (c[1] + c[3]) / 2, L, f"cell {g['CELL_T']:g} x {g['CELL_WD']} x {g['CELL_L']}", m.label, 'RIGHT', z, 3.4)
         K.leader(c[0] + 8, (c[1] + c[3]) / 2 - 8, L, f"~{g['CELL_MAH']:,} mAh (est.)", m.label, 'RIGHT', z, 3.4)
@@ -270,7 +392,7 @@ def main():
         hx, hy = g['SCR_HOLE_XY'][0]
         K.leader(hx, hy, L, 'M2 screws on the panel\'s holes', m.label, 'RIGHT', z, 3.2)
         K.leader(c[0] + 4, c[3] - 4, L, '3.5" panel above (see-through)', m.label, 'RIGHT', z, 3.2)
-        S.aim(cam, (W / 2 + 3, H / 2 - 3, 0), 0, 90, 500, 70)
+        S.aim(cam, (W / 2 + 3, H / 2 - 8, 0), 0, 90, 540, 70)
         cam.rotation_euler = (0, 0, 0)
     elif shot == 'ht_compare':
         gap = 26.0

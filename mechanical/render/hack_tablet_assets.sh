@@ -1,5 +1,5 @@
 #!/bin/sh
-# hack_tablet_assets.sh [ASSETS_DIR]   what hack_tablet_scene.py loads (branch kit-case, a concept):
+# hack_tablet_assets.sh [ASSETS_DIR]   what hack_tablet_scene.py loads (main; version 1 of the handheld, decision 0011):
 #   the tablet's STLs and stack.json (mechanical/src/hack_tablet.py -> mechanical/kit_case_tablet/, print STLs -> OUT/stl),
 #   the keyboard kit case's (for ht_compare), the Teensy 4.1 and keyboard textures, and the screen picture (a Flick frame).
 # Needs Pillow, VENV (CadQuery).

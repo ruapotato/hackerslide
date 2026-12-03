@@ -1,5 +1,5 @@
 #!/bin/sh
-# hack_tablet_render.sh [OUT_DIR] [SAMPLES]   the hack-tablet stills (branch kit-case, a concept) as JPEGs in OUT_DIR
+# hack_tablet_render.sh [OUT_DIR] [SAMPLES]   the hack-tablet stills (main; version 1 of the handheld, decision 0011) as JPEGs in OUT_DIR
 # (default /var/tmp/hackerslide-agent/render/hack-tablet).  Run hack_tablet_assets.sh first.
 # Headless GPU Blender ($BLENDER, default ~/bin/blender-4.1.0-linux-x64/blender).
 set -e
