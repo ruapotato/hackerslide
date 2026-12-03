@@ -44,8 +44,13 @@ two, I really like the custom keyboard version."
   speaker's pads, which must face the front) on the front side, everything else on the back side; the board keeps
   its 20 mm under the panel's lower end (the trade-off against a keys-only footprint is in
   [docs/handheld/README.md](../handheld/README.md#board-footprint-keys-only-or-20-mm-under-the-panel)).
-- Still David's: the body thickness (a 6-layer board thicker than 0.8 mm changes it unless the parts under the
-  panel are lowered; options in [docs/handheld/stack.md](../handheld/stack.md)).
+- **Thickness (David, 2026-12-03):** "v2 as thin as we can, with still good battery life": the 6-layer board stays
+  0.8 mm, the body 10.1 mm, the 20 mm strip under the panel and the 1,200 mAh cell stay. Accepted with it: JLCPCB
+  publishes no impedance-controlled 6-layer stack-up at 0.8 mm, so the USB pair (0.13 / 0.15 mm, about 91 ohm with
+  3313 outer prepreg) is **not impedance-controlled**.
+- **Test pads (David, 2026-12-03):** "up to you"; they may go on the front under the panel (no parts there) if that
+  helps the routing, and redundant ones may be cut; keys stay on the front and every real part on the back. As
+  routed: all test pads stay on the back; one cut, TP8 (BOOT_MODE1, which R82's pad and the RECOVERY key also reach).
 
 ## Facts as drawn (updated 2026-12-02)
 
