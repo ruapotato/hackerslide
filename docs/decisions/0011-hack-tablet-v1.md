@@ -1,6 +1,6 @@
 # 0011 Version 1 is the hack tablet; version 2 is the custom-board keyboard handheld
 
-**Status:** decided (David, 2026-12-02). Thickness not yet chosen.
+**Status:** decided (David, 2026-12-02). Updated 2026-12-03: version 1 is a dev kit for bring-up on a breadboard; the printed case is parked.
 
 ## Context
 
@@ -77,7 +77,17 @@ two, I really like the custom keyboard version."
   cell, which is shortened from 85 to 78 mm. Keeping the 85 mm cell
   (~1,380 mAh) instead takes a 6.7 mm chin: 108.8 mm (`CHIN=None`).
 
-## Still open (David's)
+## Update 2026-12-03 (David)
+
+Version 1 "will mostly just be a dev kit": bring-up on a breadboard (Teensy
+4.1, screen, #6092 charger and cell wired loose). A full case may come
+later; the case model above stays in the repo as is, regenerable, but is
+parked. So thickness, length or capacity, and the case-specific charger
+fit below no longer block anything. The #6092 with its own buck stays the
+default for the breadboard. Version 2 (the custom board) is to be "as thin
+as we can, with still good battery life": the 0.8 mm board and 10.1 mm body.
+
+## Parked with the case (were David's open items)
 
 - **Thickness of version 1:** 16.2 mm as drawn (PSRAM fitted, the screen's
   microSD socket kept); 15.4 with the socket removed; 15.9 / 15.1 without
