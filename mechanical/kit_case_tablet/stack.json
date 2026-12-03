@@ -26,14 +26,13 @@
    14,
    16
   ],
-  "LOWHEAD_D": 3.8,
-  "LOWHEAD_H": 1.6,
   "HOOK": [
    0.4,
    0.5,
    40.0,
-   92.0
+   6.5
   ],
+  "FOAM": true,
   "SCR_W": 55.5,
   "SCR_H": 98.0,
   "SCR_PCB_T": 1.6,
@@ -82,6 +81,18 @@
    3.5,
    3.6
   ],
+  "TF_CARD": [
+   15.0,
+   11.0,
+   0.8
+  ],
+  "TF_OUT": 2.5,
+  "TF_Z": [
+   0.45,
+   1.25
+  ],
+  "TF_EJECT": 4.0,
+  "SDX_EXT": false,
   "SDX_LEN": 100.0,
   "SDX_BOARD": [
    18.1,
@@ -95,16 +106,6 @@
   ],
   "SDX_MOUTH_IN": 0.3,
   "SDX_CARD_OUT": 2.0,
-  "SDX_PLUG": [
-   15.0,
-   11.0,
-   0.8
-  ],
-  "SDX_PLUG_OUT": 2.5,
-  "SDX_CARD_Z": [
-   0.45,
-   1.25
-  ],
   "SDX_FLEX_W": 6.5,
   "SDX_FLEX_T": 0.15,
   "SDX_NOTCH": [
@@ -125,7 +126,7 @@
    9.0,
    5.0
   ],
-  "CHIN": null,
+  "CHIN": 0.0,
   "CELL_T": null,
   "CELL_SWELL": 0.4,
   "CELL_TOP_AIR": 0.2,
@@ -135,119 +136,118 @@
   "MAH_PER_CC": 105.0
  },
  "layout": {
-  "CHIN": 6.7,
   "CELL_T": 4.5,
   "BODY_W": 59.6,
-  "BODY_H": 108.8,
+  "BODY_H": 102.1,
   "SCR_X0": 2.05,
-  "SCR_Y0": 8.75,
-  "SCR_Y1": 106.75,
+  "SCR_Y0": 2.05,
+  "SCR_Y1": 100.05,
   "SCR_CX": 29.8,
-  "SCR_CY": 57.75,
+  "SCR_CY": 51.05,
   "GLASS": [
    2.05,
-   15.29,
+   8.59,
    57.55,
-   100.25
+   93.55
   ],
   "AA": [
    5.32,
-   18.4,
+   11.700000000000003,
    54.28,
-   91.84
+   85.14
   ],
   "WINDOW": [
    4.869999999999999,
-   17.949999999999996,
+   11.249999999999998,
    54.73,
-   92.29
+   85.59
   ],
   "SCR_HOLE_XY": [
    [
     5.050000000000001,
-    11.75
+    5.049999999999997
    ],
    [
     5.050000000000001,
-    103.75
+    97.05
    ],
    [
     54.55,
-    11.75
+    5.049999999999997
    ],
    [
     54.55,
-    103.75
+    97.05
    ]
   ],
   "HOLE_TR": 3,
   "SCR_PADS": [
    [
     13.29,
-    104.75
+    98.05
    ],
    [
     15.83,
-    104.75
+    98.05
    ],
    [
     18.37,
-    104.75
+    98.05
    ],
    [
     20.91,
-    104.75
+    98.05
    ],
    [
     23.450000000000003,
-    104.75
+    98.05
    ],
    [
     25.990000000000002,
-    104.75
+    98.05
    ],
    [
     28.53,
-    104.75
+    98.05
    ],
    [
     31.07,
-    104.75
+    98.05
    ],
    [
     33.61,
-    104.75
+    98.05
    ],
    [
     36.15,
-    104.75
+    98.05
    ],
    [
     38.69,
-    104.75
+    98.05
    ],
    [
     41.230000000000004,
-    104.75
+    98.05
    ],
    [
     43.77,
-    104.75
+    98.05
    ],
    [
     46.31,
-    104.75
+    98.05
    ]
   ],
   "HOOK_Y": [
-   46.7,
-   98.7
+   40.0,
+   95.6
   ],
   "STRIP_W": 19.35,
   "STRIP_X0": 38.45,
   "T41_CX": 48.660000000000004,
-  "T41_CY": 77.22,
-  "T41_Y0": 46.32,
+  "T41_CY": 70.52,
+  "T41_Y0": 39.62,
   "Z_T41_LO": 3.67,
   "Z_T41_HI": 5.24,
   "Z_T41_TOP": 6.99,
@@ -257,112 +257,58 @@
   ],
   "PLUG": [
    43.160000000000004,
-   43.82,
+   37.12,
    54.160000000000004,
-   46.32
+   39.62
   ],
   "Z_PLUG": [
    2.42,
    3.2199999999999998
   ],
-  "SDX": [
-   39.7,
-   14.8,
-   57.800000000000004,
-   36.3
+  "CARD_PATH": [
+   42.96,
+   21.619999999999997,
+   54.36000000000001,
+   39.599999999999994,
+   2.32,
+   3.32
   ],
-  "Z_SDX": 0.6000000000000001,
-  "SDX_SOCK": [
-   42.50000000000001,
-   18.3,
-   57.50000000000001,
-   32.8
-  ],
-  "Z_SDX_SOCK": [
-   1.2000000000000002,
-   3.0500000000000003
-  ],
-  "SDX_CARD": [
-   44.50000000000001,
-   20.05,
-   59.50000000000001,
-   31.05
-  ],
-  "Z_SDX_CARD": [
-   1.6500000000000001,
-   2.35
-  ],
-  "SDX_CARD_END_IN": 0.1,
-  "FLEX_FOLD": [
-   38.6,
-   22.3,
-   39.7,
-   28.8,
-   0.6000000000000001,
-   3.4499999999999997
-  ],
-  "FLEX_RUN_X": [
-   39.7,
-   22.3,
-   51.910000000000004,
-   28.8,
-   3.1,
-   3.4499999999999997
-  ],
-  "FLEX_RUN_Y": [
-   45.410000000000004,
-   22.3,
-   51.910000000000004,
-   36.5,
-   3.1,
-   3.4499999999999997
-  ],
-  "FLEX_PACK": [
-   45.31,
-   36.5,
-   52.010000000000005,
-   43.77,
-   0.6500000000000001,
-   3.4499999999999997
-  ],
-  "FLEX_FREE": 66.9,
-  "FLEX_ROUTE": 24.2,
-  "FLEX_PACK_LAYERS": 7,
-  "FLEX_PACK_H": 1.89,
+  "SDX": null,
   "CHG_T": 3.25,
   "CHG": [
    38.60000000000001,
-   14.8,
+   8.099999999999998,
    57.650000000000006,
-   44.010000000000005
+   37.31
   ],
-  "Z_CHG": 3.55,
+  "Z_CHG": 3.42,
   "ROW": {
    "jack": [
-    33.400000000000006,
+    32.30000000000001,
     2.7,
-    39.400000000000006,
+    38.30000000000001,
     14.7
    ],
    "grove": [
-    22.900000000000006,
+    21.80000000000001,
     1.8,
-    33.00000000000001,
+    31.900000000000013,
     13.600000000000001
    ],
-   "need": 0.0
+   "need": 6.7,
+   "cell_y1": 15.15
   },
   "JACK": [
-   33.400000000000006,
+   32.30000000000001,
    2.7,
-   39.400000000000006,
+   38.30000000000001,
    14.7
   ],
   "Z_JACK": 0.6000000000000001,
   "GROVE": [
-   22.900000000000006,
+   21.80000000000001,
    1.8,
-   33.00000000000001,
+   31.900000000000013,
    13.600000000000001
   ],
   "Z_GROVE": 0.6000000000000001,
@@ -370,9 +316,9 @@
   "Z_POL": 1.6,
   "SWITCH": [
    28.85,
-   103.5,
+   96.8,
    37.45,
-   107.0
+   100.3
   ],
   "Z_SWITCH": [
    1.6,
@@ -383,7 +329,7 @@
   "LAYER_PARTS": {
    "Teensy": 5.39,
    "jack": 4.0,
-   "charger stack": 5.2,
+   "charger stack": 5.07,
    "switch": 3.6,
    "cell": 5.1
   },
@@ -395,20 +341,16 @@
   "Z_SKIN": 14.989999999999998,
   "T": 16.19,
   "CELL_WD": 36,
-  "CELL_L": 85,
+  "CELL_L": 78,
   "CELL": [
    2.1,
-   15.25,
+   15.575000000000003,
    38.1,
-   100.25
+   93.575
   ],
-  "CELL_CC": 13.12,
-  "CELL_MAH": 1380,
+  "CELL_CC": 11.99,
+  "CELL_MAH": 1260,
   "Z_SPLIT": 2.13,
-  "TOP_HEAD": [
-   7.49,
-   9.09
-  ],
   "SCREW_L": 10,
   "HEAD_DEPTH": 3.09,
   "SCREW_TIP": 13.09
@@ -416,7 +358,7 @@
  "numbers": {
   "body": [
    59.6,
-   108.8,
+   102.1,
    16.19
   ],
   "t_set_by": "layer (Teensy)",
@@ -453,25 +395,25 @@
   "layer_parts": {
    "Teensy": 5.39,
    "jack": 4.0,
-   "charger stack": 5.2,
+   "charger stack": 5.07,
    "switch": 3.6,
    "cell": 5.1
   },
   "cell": {
    "t": 4.5,
    "w": 36,
-   "l": 85,
-   "cc": 13.12,
-   "mAh": 1380,
+   "l": 78,
+   "cc": 11.99,
+   "mAh": 1260,
    "mAh_range": [
-    980,
-    1510
+    900,
+    1380
    ],
    "at": [
     2.1,
-    15.25,
+    15.58,
     38.1,
-    100.25
+    93.58
    ]
   },
   "strip": {
@@ -480,27 +422,27 @@
   },
   "teensy": {
    "cx": 48.66,
-   "cy": 77.22,
-   "y0": 46.32,
+   "cy": 70.52,
+   "y0": 39.62,
    "z_lo": 3.67,
    "z_top": 6.99,
    "flipped": true,
    "usb": "top wall"
   },
   "chin": {
-   "mm": 6.7,
-   "set_by": "the bottom row (jack, grove) below the cell and the socket board"
+   "mm": 0.0,
+   "set_by": "the bottom row (jack, grove, cell_y1) below the cell and the socket board"
   },
   "charger": {
    "at": [
     38.6,
-    14.8,
+    8.1,
     57.65,
-    44.01
+    37.31
    ],
    "z": [
-    3.55,
-    6.8
+    3.42,
+    6.67
    ],
    "t": 3.25,
    "t_parts": {
@@ -524,116 +466,88 @@
    "6092/grove=socket": {
     "body": [
      59.6,
-     108.8,
+     102.1,
      16.19
     ],
-    "chin": 6.7,
-    "cell": "4.5 x 36 x 85",
-    "mAh": 1380,
+    "chin": 0.0,
+    "cell": "4.5 x 36 x 78",
+    "mAh": 1260,
     "pololu": null
    },
    "6092/grove=none": {
     "body": [
      59.6,
-     108.8,
+     102.1,
      16.19
     ],
-    "chin": 6.7,
-    "cell": "4.5 x 36 x 85",
-    "mAh": 1380,
+    "chin": 0.0,
+    "cell": "4.5 x 36 x 78",
+    "mAh": 1260,
     "pololu": null
    },
    "pololu/grove=socket": {
     "body": [
      59.6,
-     108.8,
+     102.1,
      16.19
     ],
-    "chin": 6.7,
-    "cell": "4.5 x 36 x 85",
-    "mAh": 1380,
+    "chin": 0.0,
+    "cell": "4.5 x 36 x 75",
+    "mAh": 1210,
     "pololu": [
-     16.5,
+     10.5,
      2.1,
-     33.0,
-     13.0
+     21.4,
+     18.6
     ]
    },
    "pololu/grove=none": {
     "body": [
      59.6,
-     108.8,
+     102.1,
      16.19
     ],
-    "chin": 6.7,
-    "cell": "4.5 x 36 x 85",
-    "mAh": 1380,
+    "chin": 0.0,
+    "cell": "4.5 x 36 x 78",
+    "mAh": 1260,
     "pololu": [
-     16.5,
+     15.4,
      2.1,
-     33.0,
+     31.9,
      13.0
     ]
    }
   },
-  "sd_extender": {
-   "board": [
-    39.7,
-    14.8,
-    57.8,
-    36.3
-   ],
-   "z_board": 0.6000000000000001,
-   "socket_top": 3.05,
-   "slot": "right wall, y 25.6",
-   "card_end_inside_face": 0.1,
-   "plug": [
-    43.16,
-    43.82,
-    54.16,
-    46.32
-   ],
-   "z_plug": [
-    2.42,
-    3.22
-   ],
-   "flex_free": 66.9,
-   "flex_route": 24.2,
-   "pack": {
-    "layers": 7,
-    "h": 1.89,
-    "at": [
-     45.31,
-     36.5,
-     52.01,
-     43.77,
-     0.65,
-     3.45
-    ]
-   }
+  "opening": {
+   "screws": "3 x M2 x 10 socket head from the back (counterbores 3.09 deep) into M2 x 3 brass heat-set inserts in the front shell's posts, through the screen's holes; none at the top right",
+   "top_right": "the right-wall hook ridge runs from y 40.0 into the top-right corner (y 95.6); hook the back in on the right, swing it shut, screw",
+   "steps": "screen down; 3 screws out; lift the back off from the left; nothing else is undone",
+   "stays": "Teensy and charger on foam pads to the screen's back, the cell on its leads, the rest on wires",
+   "card": "the card faces you in the Teensy's socket (Teensy turned over); push its end (y 37.1) to release, it slides out toward the bottom under the charger (raised to z 3.42), clear way x 43.0-54.4, y 21.6-39.6, z 2.32-3.32"
   },
+  "sd_extender": null,
   "switch": [
    28.85,
-   103.5,
+   96.8,
    37.45,
-   107.0
+   100.3
   ],
   "jack": [
-   33.4,
+   32.3,
    2.7,
-   39.4,
+   38.3,
    14.7
   ],
   "grove": [
-   22.9,
+   21.8,
    1.8,
-   33.0,
+   31.9,
    13.6
   ],
   "z_split": 2.13,
   "screws": {
    "back": "3 x M2 x 10 from the back (counterbore 3.09 deep) into heat-set inserts",
-   "inside": "1 x M2 x 4 low-head (DIN 7984) from inside, top-right hole",
+   "inside": "none",
    "tip_z": 13.09,
    "insert": [
     10.69,
@@ -646,88 +560,88 @@
     "screen_sd_removed": false,
     "grove": "socket",
     "T": 16.19,
-    "H": 108.8,
+    "H": 102.1,
     "layer": 5.39,
     "set_by": "layer (Teensy)",
-    "cell": "4.5 x 36 x 85",
-    "mAh": 1380
+    "cell": "4.5 x 36 x 78",
+    "mAh": 1260
    },
    {
     "psram": true,
     "screen_sd_removed": false,
     "grove": "none",
     "T": 16.19,
-    "H": 108.8,
+    "H": 102.1,
     "layer": 5.39,
     "set_by": "layer (Teensy)",
-    "cell": "4.5 x 36 x 85",
-    "mAh": 1380
+    "cell": "4.5 x 36 x 78",
+    "mAh": 1260
    },
    {
     "psram": true,
     "screen_sd_removed": true,
     "grove": "socket",
     "T": 15.39,
-    "H": 108.8,
+    "H": 102.1,
     "layer": 5.39,
     "set_by": "layer (Teensy)",
-    "cell": "4.5 x 36 x 85",
-    "mAh": 1380
+    "cell": "4.5 x 36 x 78",
+    "mAh": 1260
    },
    {
     "psram": true,
     "screen_sd_removed": true,
     "grove": "none",
     "T": 15.39,
-    "H": 108.8,
+    "H": 102.1,
     "layer": 5.39,
     "set_by": "layer (Teensy)",
-    "cell": "4.5 x 36 x 85",
-    "mAh": 1380
+    "cell": "4.5 x 36 x 78",
+    "mAh": 1260
    },
    {
     "psram": false,
     "screen_sd_removed": false,
     "grove": "socket",
-    "T": 16.0,
-    "H": 108.8,
-    "layer": 5.2,
+    "T": 15.87,
+    "H": 102.1,
+    "layer": 5.07,
     "set_by": "layer (charger stack)",
-    "cell": "4.5 x 36 x 85",
-    "mAh": 1380
+    "cell": "4 x 36 x 78",
+    "mAh": 1120
    },
    {
     "psram": false,
     "screen_sd_removed": false,
     "grove": "none",
-    "T": 16.0,
-    "H": 108.8,
-    "layer": 5.2,
+    "T": 15.87,
+    "H": 102.1,
+    "layer": 5.07,
     "set_by": "layer (charger stack)",
-    "cell": "4.5 x 36 x 85",
-    "mAh": 1380
+    "cell": "4 x 36 x 78",
+    "mAh": 1120
    },
    {
     "psram": false,
     "screen_sd_removed": true,
     "grove": "socket",
-    "T": 15.2,
-    "H": 108.8,
-    "layer": 5.2,
+    "T": 15.07,
+    "H": 102.1,
+    "layer": 5.07,
     "set_by": "layer (charger stack)",
-    "cell": "4.5 x 36 x 85",
-    "mAh": 1380
+    "cell": "4 x 36 x 78",
+    "mAh": 1120
    },
    {
     "psram": false,
     "screen_sd_removed": true,
     "grove": "none",
-    "T": 15.2,
-    "H": 108.8,
-    "layer": 5.2,
+    "T": 15.07,
+    "H": 102.1,
+    "layer": 5.07,
     "set_by": "layer (charger stack)",
-    "cell": "4.5 x 36 x 85",
-    "mAh": 1380
+    "cell": "4 x 36 x 78",
+    "mAh": 1120
    }
   ],
   "shave": {
@@ -752,17 +666,17 @@
    },
    "cell_3": {
     "T": 16.19,
-    "mAh": 920,
+    "mAh": 840,
     "note": "a thinner cell than the layer allows (layer then set by Teensy)"
    },
    "cell_3.5": {
     "T": 16.19,
-    "mAh": 1070,
+    "mAh": 980,
     "note": "a thinner cell than the layer allows (layer then set by Teensy)"
    },
    "cell_4": {
     "T": 16.19,
-    "mAh": 1220,
+    "mAh": 1120,
     "note": "a thinner cell than the layer allows (layer then set by Teensy)"
    },
    "audio_uda1334a_3678": {
@@ -773,20 +687,20 @@
   },
   "print_checks": {
    "front_shell": {
-    "triangles": 4998,
+    "triangles": 4606,
     "open_or_bad_edges": 0,
     "watertight": true,
     "solid_valid": true,
     "solids": 1,
-    "bytes": 249984
+    "bytes": 230384
    },
    "back_shell": {
-    "triangles": 5730,
+    "triangles": 5576,
     "open_or_bad_edges": 0,
     "watertight": true,
     "solid_valid": true,
     "solids": 1,
-    "bytes": 286584
+    "bytes": 278884
    }
   },
   "collisions": []
