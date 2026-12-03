@@ -938,13 +938,16 @@ def endgame(board, args, rounds=int(os.environ.get('HH_ENDGAME', '24'))):
         subprocess.run(['kicad-cli', 'pcb', 'drc', '--format', 'json', '-o', out, board], check=True, capture_output=True)
         d = json.load(open(out))
         return out, d, (sum(v['severity'] == 'error' for v in d['violations']), len(d['unconnected_items']))
-    score = lambda st: st[1] + 3 * st[0]
+    score = lambda st: st[1] + float(os.environ.get('HH_EG_ERRW', '3')) * st[0]
     drc, d, best = check()
     shutil.copy(board, board + '.best')
+    clean = best if best[0] == 0 else None              # the best board with no errors: what is written at the end
+    if clean:
+        shutil.copy(board, board + '.clean')
     print('endgame start: errors, open', best, flush=True)
-    stuck, cycle = 0, 0
+    stuck, cycle = 0, int(os.environ.get('HH_EG_CYCLE0', '0'))     # where the cycle over open nets starts
     for i in range(rounds):
-        if best == (0, 0):
+        if best == (0, 0) or (clean and clean[1] == 0):
             break
         shutil.copy(board + '.best', board)
         drc, d, st = check()
@@ -971,6 +974,22 @@ def endgame(board, args, rounds=int(os.environ.get('HH_ENDGAME', '24'))):
             subprocess.run(['python3', gr_io, 'unroute', board, net, *near])
             mode = f'net rip-up {net} + {len(near)} nets'
             extra = ['--first', net]
+        elif stuck and nets and stuck % 2 == 1:
+            # corridor: ask the router which nets lie in the cheapest path of one open net, take those nets up whole,
+            # route the open net alone, then lay the taken-up nets again (they may push each other, not it)
+            net = nets[cycle % len(nets)]
+            cycle += 1
+            r_ = subprocess.run([os.path.join(HERE, 'gridroute.sh'), bdir, name] + args +
+                                ['--clearance', '0.12', '--only', net, '--reroute', '--victims'],
+                                capture_output=True, text=True)
+            vic = [l_.split(' ', 1)[1].strip() for l_ in r_.stdout.splitlines() if l_.startswith('VICTIMS ')]
+            vic = [v_ for v_ in (vic[0].split(',') if vic and vic[0] else []) if v_ and v_ != net][:6]
+            mode = f'corridor {net} (taking up {",".join(vic) or "nothing"})'
+            if vic:
+                subprocess.run(['python3', gr_io, 'unroute', board, *vic])
+                subprocess.run([os.path.join(HERE, 'gridroute.sh'), bdir, name] + args +
+                               ['--clearance', '0.12', '--only', net, '--first', net] + os.environ.get('HH_EG_ARGS', '').split())
+            extra = ['--first', ','.join(vic)] if vic else ['--only', net]
         elif stuck and nets:
             # one open net at a time, allowed to take up any earlier route in its way (those are laid again in the
             # same run, with history costs on the cells fought over); kept only if the whole board got better
@@ -980,6 +999,7 @@ def endgame(board, args, rounds=int(os.environ.get('HH_ENDGAME', '24'))):
             extra = ['--only', net, '--first', net, '--reroute', '--history', '3', '--rip-limit', '12']
         clrs = os.environ.get('HH_EG_CLR', '0.12,0.13').split(',')
         clr = clrs[i % len(clrs)]
+        extra += os.environ.get('HH_EG_ARGS', '').split()      # e.g. '--grid 0.025 --local-restamp' for the last few
         if subprocess.run([os.path.join(HERE, 'gridroute.sh'), bdir, name] + args + ['--clearance', clr] + extra).returncode:
             print('endgame: gridroute pass failed, round skipped', flush=True)
             stuck += 1
@@ -990,7 +1010,11 @@ def endgame(board, args, rounds=int(os.environ.get('HH_ENDGAME', '24'))):
         os.remove(board + '.preclose')
         drc, d, st = check()
         print(f'endgame round {i} ({mode}): errors, open {st}; best {best}', flush=True)
-        if score(st) < score(best) or (score(st) == score(best) and st[0] < best[0]):
+        if st[0] == 0 and (clean is None or st[1] < clean[1]):
+            clean = st
+            shutil.copy(board, board + '.clean')
+        if score(st) < score(best) or (score(st) == score(best) and st[0] < best[0]) or \
+                (st[1] < best[1] and st[0] <= 2 and score(st) <= score(best)):
             best = st
             shutil.copy(board, board + '.best')
             stuck = 0
@@ -999,10 +1023,12 @@ def endgame(board, args, rounds=int(os.environ.get('HH_ENDGAME', '24'))):
             stuck += 1
         else:
             stuck += 1
-    shutil.copy(board + '.best', board)
+    shutil.copy(board + ('.clean' if clean else '.best'), board)
     os.remove(board + '.best')
-    print('endgame best: errors, open', best, flush=True)
-    return best
+    if clean:
+        os.remove(board + '.clean')
+    print('endgame best: errors, open', clean or best, flush=True)
+    return clean or best
 
 
 if __name__ == '__main__':

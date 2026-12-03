@@ -176,7 +176,9 @@ class Maps:
         via of its own net when that via clears every other net's copper on every layer, every hole and the board edge.
         Only the centre cell is opened, so the via lands inside the pad."""
         g = self.g
-        r = int(math.ceil((self.clr + self.via_r()) / g))
+        # exact reach here (the via sits where the pad already is, nothing is rasterised round it): copper clearance
+        # from the via's pad, or the hole rule from its drill, plus half a cell
+        r = int(round(max(self.clr + self.via_d / 2, 0.2 + self.via_drill / 2) / g))      # (DRC has the last word)
         yy, xx = np.ogrid[-r:r + 1, -r:r + 1]
         disk = xx * xx + yy * yy <= r * r
         holes = [(h['x'], h['y'], h['d'], self.nid(h.get('net')) if h.get('net') else -1) for h in self.d['holes']]
@@ -487,6 +489,7 @@ def main():
     ap.add_argument('--power-last', action='store_true', help='route the Power class after the signals (small boards)')
     ap.add_argument('--local-restamp', action='store_true', help='rip-up: rebuild the maps only round the routes taken up (faster, see restamp)')
     ap.add_argument('--deadline', type=float, default=0, help='seconds: then stop routing, check and write what is done')
+    ap.add_argument('--victims', action='store_true', help='with --reroute and --only: print the nets in the way')
     ap.add_argument('--history', type=float, default=0.0, help='history cost added per rip-up to the contested cells')
     ap.add_argument('--rip-limit', type=int, default=4)
     ap.add_argument('--via-in-pad', action='store_true', help='a via may land at the centre of an SMD pad of its net (filled vias)')
@@ -620,6 +623,25 @@ def main():
                 pre_rids[rid] = {'net': it['net'], 'layer': it['layer'], 'seg': it['rip']['seg']}
                 M.add_track(t['net'], t['layer'], t['pts'], t['w'], rid)
             M.refresh()
+        if a.victims and w == a.width:
+            # --victims (with --reroute): the nets whose router-made copper the cheapest path of each listed open
+            # connection would cross, if it were allowed to; printed, nothing is routed
+            res = set()
+            for c in by_w[w]:
+                rp = route_one(M, c, relaxed=True)
+                if not rp:
+                    continue
+                n = M.nid(c['net'])
+                for z, y, x in rp:
+                    if z % 2 == 0:
+                        l = M.layers[z // 2]
+                        if M.occ[l][y, x] not in (0, n) and M.core[l][y, x] != n:
+                            rid = int(M.owner[l][y, x])
+                            if rid in routes:
+                                res.add(routes[rid][0]['net'])
+            print('VICTIMS ' + ','.join(sorted(res - {'GND'})), flush=True)
+            json.dump({'tracks': [], 'vias': [], 'failed': [], 'removed': []}, open(a.out, 'w'))
+            return
         # Phases: first at the normal width and clearance; then the connections that failed are tried again with
         # the fine profile (--fine WIDTH:CLEARANCE), still able to rip up and re-route anything made in this run.
         phases = [(w, a.clearance)]
