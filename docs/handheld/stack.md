@@ -59,7 +59,7 @@ Layer use (every signal layer lies next to a ground plane):
 
 USB pair 0.13 / 0.15 mm on F.Cu over In1: 90.9 ohm with 3313 prepreg (0.0994 mm, er 4.1) between L1 and L2, the outer prepreg of JLCPCB's JLC06161H-3313 (and of its 0.8 mm 4-layer stack-up). Through vias 0.30 / 0.15 mm (JLCPCB's multilayer minimum hole); vias in SMD pads are used and must be ordered filled and capped (free on 6 layers, their default there).
 
-**Thickness options** (JLCPCB, public pages read 2026-12-02; the body thickness is David's decision, nothing here changes it). The model is drawn with a 0.8 mm board.
+**Thickness options** (JLCPCB, public pages read 2026-12-02). **Chosen: 0.8 mm** (David, 2026-12-03: "v2 as thin as we can, with still good battery life"), so the USB pair is not impedance-controlled (accepted). The model is drawn with a 0.8 mm board.
 
 | Board | Impedance-controlled stack-up published | Body if nothing else changes | To stay at 10.10 mm |
 |---|---|---|---|

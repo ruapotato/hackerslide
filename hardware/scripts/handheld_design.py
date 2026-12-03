@@ -19,6 +19,10 @@ import handheld_portrait_layout as HL_PORTRAIT
 from kigen import Design
 from parts import C, CAP, R, RES, TP, TVS, fields
 
+# test pads left out of the 6-layer board (2026-12-03) because their net already has another probe point; the board
+# could not route them (each listed with that probe point in docs/handheld/README.md)
+DROPPED_TPS = {'TP8'}        # BOOT_MODE1: R82's pad and the RECOVERY key SW62
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 # which layout the build makes: 'portrait' (David's choice, 2026-11-29) or 'landscape' (the first layout, kept for reference)
 VARIANT = os.environ.get('HH_VARIANT', 'portrait')
@@ -185,6 +189,8 @@ def build():
           fields=fields('C12624', 'KT-0603G', 'Hubei KENTO', Description='status, top side'))
     for i, net in enumerate(('UART1_TX', 'UART1_RX', 'POR_B', 'PMIC_ON_REQ', 'PMIC_STBY_REQ', 'WAKEUP', 'ONOFF', 'BOOT_MODE1',
                              'VDD_SOC', 'VDD_SNVS_IN', 'DCDC_PSWITCH', 'SWDIO', 'SWCLK')):
+        if f'TP{i + 1}' in DROPPED_TPS:
+            continue
         TP(k, f'TP{i + 1}', net)
 
     # ================================================================================ memory

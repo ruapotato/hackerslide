@@ -157,8 +157,9 @@ def board_stackup_rows():
             'the outer prepreg of JLCPCB\'s JLC06161H-3313 (and of its 0.8 mm 4-layer stack-up). Through vias 0.30 / 0.15 mm '
             '(JLCPCB\'s multilayer minimum hole); vias in SMD pads are used and must be ordered filled and capped (free on '
             '6 layers, their default there).', '',
-            '**Thickness options** (JLCPCB, public pages read 2026-12-02; the body thickness is David\'s decision, nothing '
-            f'here changes it). The model is drawn with a {L.PCB_T:.1f} mm board.', '',
+            '**Thickness options** (JLCPCB, public pages read 2026-12-02). **Chosen: 0.8 mm** (David, 2026-12-03: "v2 as thin '
+            'as we can, with still good battery life"), so the USB pair is not impedance-controlled (accepted). '
+            f'The model is drawn with a {L.PCB_T:.1f} mm board.', '',
             '| Board | Impedance-controlled stack-up published | Body if nothing else changes | To stay at 10.10 mm |', '|---|---|---|---|']
     for t, imp in ((0.8, 'no (6 layers listed at 0.8 mm, impedance stack-ups start at 1.2 mm)'),
                    (1.2, 'yes (thinnest; layer table only in their calculator)'),

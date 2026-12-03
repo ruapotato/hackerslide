@@ -366,6 +366,47 @@
     "legacy_lib_dir": "",
     "legacy_lib_list": []
   },
-  "sheets": [],
+  "sheets": [
+    [
+      "691092ef-953b-520a-99f2-1e70182e0737",
+      "Root"
+    ],
+    [
+      "332cc362-0ed4-5416-9b7c-aaa359d6493d",
+      "mcu_power"
+    ],
+    [
+      "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
+      "mcu_core"
+    ],
+    [
+      "316e5291-a6c7-51b4-8cb5-eaddfb7e8825",
+      "memory"
+    ],
+    [
+      "70b200f3-0f18-558e-9783-b10ab0529142",
+      "power"
+    ],
+    [
+      "4f45f36f-e0e4-51b7-935a-d8143b4ddf7b",
+      "display"
+    ],
+    [
+      "42b13671-4feb-54fa-a823-5c169e822a55",
+      "audio"
+    ],
+    [
+      "2657abf8-1dc0-5870-9825-d3401be32464",
+      "radio"
+    ],
+    [
+      "6e06bc79-c81f-5dd2-aa53-a5b331a1ead2",
+      "card"
+    ],
+    [
+      "32d3c95e-8aa5-51ad-92d6-a07b782435e6",
+      "keyboard"
+    ]
+  ],
   "text_variables": {}
 }

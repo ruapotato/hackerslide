@@ -1392,22 +1392,6 @@
    "nc": {}
   },
   {
-   "ref": "TP8",
-   "value": "BOOT_MODE1",
-   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
-   "dnp": false,
-   "sheet": "mcu_core",
-   "sheet_uuid": "d70a5ac8-9975-5399-8828-c15bbc0e15d0",
-   "sheetfile": "mcu_core.kicad_sch",
-   "sym_uuid": "7a1e9656-038b-5d10-8d08-9fd7f914880f",
-   "fields": {},
-   "pads": {
-    "1": "BOOT_MODE1"
-   },
-   "in_bom": false,
-   "nc": {}
-  },
-  {
    "ref": "TP9",
    "value": "VDD_SOC",
    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
