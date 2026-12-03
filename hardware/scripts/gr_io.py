@@ -32,13 +32,13 @@ def export(board_path, drc_path, out_path):
     names = {l: b.GetLayerName(l) for l in cu}
     items, holes, keepouts = [], [], []
 
-    def add(item, net, layers, kind, smd=False, fine=False):
+    def add(item, net, layers, kind, smd=False, fine=False, bga=False):
         for l in layers:
             sps = pcbnew.SHAPE_POLY_SET()
             item.TransformShapeToPolygon(sps, l, 0, ERR, pcbnew.ERROR_OUTSIDE)
             for p in polys(sps):
                 if len(p) >= 3:
-                    items.append({'net': net, 'layer': names[l], 'poly': p, 'kind': kind, 'smd': smd, 'fine': fine})
+                    items.append({'net': net, 'layer': names[l], 'poly': p, 'kind': kind, 'smd': smd, 'fine': fine, 'bga': bga})
 
     for fp in b.GetFootprints():
         fine = fp.GetPadCount() >= 6          # ICs and FPC connectors: their pads get a no-via fan-out zone
@@ -48,7 +48,7 @@ def export(board_path, drc_path, out_path):
             ls = [l for l in cu if pad.IsOnLayer(l)]
             if ls:
                 smd = pad.GetAttribute() == pcbnew.PAD_ATTRIB_SMD
-                add(pad, pad.GetNetname(), ls, 'pad', smd=smd, fine=fine and smd)
+                add(pad, pad.GetNetname(), ls, 'pad', smd=smd, fine=fine and smd, bga='BGA' in fp.GetFPIDAsString())
             if pad.GetDrillSize().x > 0:
                 holes.append({'x': MM(pad.GetPosition().x), 'y': MM(pad.GetPosition().y),
                               'd': MM(max(pad.GetDrillSize().x, pad.GetDrillSize().y)),
@@ -72,7 +72,8 @@ def export(board_path, drc_path, out_path):
             if sc.routed(t) and power.get(t.GetNetname()) not in ('Power', 'HV'):
                 for it in items[n_before:]:
                     it['rip'] = {'seg': [MM(t.GetStart().x), MM(t.GetStart().y), MM(t.GetEnd().x), MM(t.GetEnd().y)], 'w': MM(t.GetWidth())}
-    for z in b.Zones():
+    fpzones = [z for fp in b.GetFootprints() for z in fp.Zones()]     # a footprint's own keep-outs (Tag-Connect legs)
+    for z in list(b.Zones()) + fpzones:
         if z.GetIsRuleArea() and (z.GetDoNotAllowTracks() or z.GetDoNotAllowVias()):
             for p in polys(z.Outline()):
                 keepouts.append({'layers': [names[l] for l in cu if z.IsOnLayer(l)], 'poly': p,

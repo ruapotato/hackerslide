@@ -39,12 +39,14 @@ def graph(b, net):
             continue
         if t.Type() == pcbnew.PCB_VIA_T:
             p = t.GetPosition()
-            for l in ('F', 'B'):
-                g[(key(MM(p.x), MM(p.y)), l)]       # make sure it exists
-            a, c = (key(MM(p.x), MM(p.y)), 'F'), (key(MM(p.x), MM(p.y)), 'B')
-            g[a].append((c, 0.8)); g[c].append((a, 0.8))
+            # a through via joins its point on every copper layer (6-layer board: F, In1-In4, B)
+            ns = [(key(MM(p.x), MM(p.y)), l) for l in b.GetEnabledLayers().CuStack()]
+            for a in ns:
+                for c in ns:
+                    if a != c:
+                        g[a].append((c, 0.8))
         else:
-            l = 'F' if t.GetLayer() == pcbnew.F_Cu else 'B'
+            l = t.GetLayer()
             s, e = t.GetStart(), t.GetEnd()
             a, c = (key(MM(s.x), MM(s.y)), l), (key(MM(e.x), MM(e.y)), l)
             L = MM(t.GetLength())
@@ -60,7 +62,7 @@ def pad_nodes(b, g, ref, net):
     for p in fp.Pads():
         if p.GetNetname() != net:
             continue
-        l = 'B' if fp.IsFlipped() else 'F'
+        l = pcbnew.B_Cu if fp.IsFlipped() else pcbnew.F_Cu
         bb = p.GetBoundingBox()
         x0, y0, x1, y1 = MM(bb.GetLeft()) - 0.02, MM(bb.GetTop()) - 0.02, MM(bb.GetRight()) + 0.02, MM(bb.GetBottom()) + 0.02
         for n in g:

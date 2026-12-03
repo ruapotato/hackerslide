@@ -13,7 +13,8 @@ import tempfile
 import pcbnew
 
 MM, IU = pcbnew.ToMM, pcbnew.FromMM
-LAYERS = {'F.Cu': pcbnew.F_Cu, 'B.Cu': pcbnew.B_Cu, 'In2.Cu': pcbnew.In2_Cu}
+VIA = tuple(float(v) for v in os.environ.get('HH_CLOSE_VIA', '0.30,0.15').split(','))    # the board's via (portrait)
+LAYERS = {'F.Cu': pcbnew.F_Cu, 'B.Cu': pcbnew.B_Cu, 'In2.Cu': pcbnew.In2_Cu, 'In3.Cu': pcbnew.In3_Cu}
 
 
 def refill(path):
@@ -48,12 +49,23 @@ def main(path, maxd=1.6):
             continue
         la = la or lc
         lc = lc or la
-        if la != lc or la is None:
+        if la is None:
             continue
         pa, pc = (a['pos']['x'], a['pos']['y']), (c['pos']['x'], c['pos']['y'])
         if math.hypot(pa[0] - pc[0], pa[1] - pc[1]) > maxd:
             continue
         net = a['description'].split('[')[1].split(']')[0]
+        if la != lc:
+            # two tracks of the net on different layers, ends close together (a via the repair took up): a through
+            # via at one end, and the gap closed on the other end's layer
+            if math.hypot(pa[0] - pc[0], pa[1] - pc[1]) > 0.8 or 'Pad' in a['description'] or 'Pad' in c['description']:
+                continue
+            v = pcbnew.PCB_VIA(b)
+            v.SetPosition(pcbnew.VECTOR2I(IU(pa[0]), IU(pa[1]))); v.SetWidth(pcbnew.F_Cu, IU(VIA[0])); v.SetDrill(IU(VIA[1]))
+            v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu); v.SetNet(nets[net])
+            b.Add(v)
+            added.append(v)
+            la = lc
         t = pcbnew.PCB_TRACK(b)
         t.SetStart(pcbnew.VECTOR2I(IU(pa[0]), IU(pa[1]))); t.SetEnd(pcbnew.VECTOR2I(IU(pc[0]), IU(pc[1])))
         t.SetWidth(IU(0.12)); t.SetLayer(LAYERS[la]); t.SetNet(nets[net])

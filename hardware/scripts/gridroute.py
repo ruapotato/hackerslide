@@ -14,6 +14,8 @@ It does not know about differential pairs or impedance.  Clearance is checked af
 import argparse
 import json
 import math
+import os
+import random
 import re
 
 import numpy as np
@@ -22,7 +24,7 @@ from skimage.graph import MCP_Geometric
 
 WIDTH = {'Default': None, 'Power': 0.4}     # None = the --width argument
 VIA_COST = 40.0
-FANOUT = 1.3
+FANOUT = float(os.environ.get('GR_FANOUT', '1.3'))     # no-via radius round fine-pitch pads (mm)
 
 
 class Maps:
@@ -47,6 +49,18 @@ class Maps:
                     y, x = self.cell(h['x'], h['y'])
                     self._ph[y, x] = True
         return self._ph
+
+    def hist(self, l):
+        """history cost per cell (negotiated congestion, --history): kept across map rebuilds"""
+        hs = self.__dict__.setdefault('_hist', {})
+        if l not in hs:
+            hs[l] = np.zeros((self.H, self.W), np.float32)
+        return hs[l]
+
+    def via_r(self):
+        """a via's reach for clearance: its pad, or its hole plus the 0.2 mm hole-to-copper rule (and a grid step's
+        rounding) when that is further, as for 0.30 / 0.15 mm vias"""
+        return max(self.via_d / 2, self.via_drill / 2 + 0.25 - self.clr)       # 0.2 rule + 0.05 for the raster
 
     def nid(self, net):
         return self.netid.setdefault(net, len(self.netid) + 1) if net else -1
@@ -94,7 +108,7 @@ class Maps:
         self.padown = {l: np.zeros((self.H, self.W), np.int32) for l in self.layers}  # pads and vias only
         self.vocc = np.zeros((self.H, self.W), np.int32)
         self.vz = np.zeros((self.H, self.W), np.int32)             # inner-layer power areas: closed to vias, except ground vias
-        gt, gv = self.clr + width / 2, self.clr + self.via_d / 2
+        gt, gv = self.clr + width / 2, self.clr + self.via_r()
         for it in self.d['items']:
             n = self.nid(it['net'])
             if it['layer'] in self.occ:
@@ -124,7 +138,7 @@ class Maps:
             circ = [(h['x'] + h['d'] / 2 * math.cos(a), h['y'] + h['d'] / 2 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 48, endpoint=False)]
             hn = self.nid(h.get('net')) if h.get('net') else -1      # a plated hole of net X only blocks other nets
             for l in self.layers:
-                self.stamp(self.occ[l], self.mask_poly(circ, 0.26 + width / 2), hn)     # hole-to-copper rule 0.2 + rounding
+                self.stamp(self.occ[l], self.mask_poly(circ, 0.225 + width / 2), hn)    # hole-to-copper rule 0.2 + half a grid step (0.26 shut the channels between 0.30/0.15 BGA vias)
             self.stamp(self.vocc, self.mask_poly(circ, 0.3 + self.via_d / 2), -1)
         self.keep = {l: np.zeros((self.H, self.W), bool) for l in self.layers}      # no-track rule areas: closed even to own copper
         for k in self.d['keepouts']:
@@ -149,11 +163,60 @@ class Maps:
         for l in self.layers:
             self.occ[l][~ins] = -1
         self.vocc[~ins] = -1
+        if VIA_IN_PAD:
+            self.via_in_pad(ins)
         self.owner = {l: np.zeros((self.H, self.W), np.int32) for l in self.layers}   # which route blocked a cell
         self.vowner = np.zeros((self.H, self.W), np.int32)
         self.base = ({l: a.copy() for l, a in self.occ.items()}, {l: a.copy() for l, a in self.own.items()},
                      self.vocc.copy())
         self.erode_own()
+
+    def via_in_pad(self, ins):
+        """--via-in-pad (filled and capped vias, JLCPCB's default on 6+ layers): the centre of every SMD pad may take a
+        via of its own net when that via clears every other net's copper on every layer, every hole and the board edge.
+        Only the centre cell is opened, so the via lands inside the pad."""
+        g = self.g
+        r = int(math.ceil((self.clr + self.via_r()) / g))
+        yy, xx = np.ogrid[-r:r + 1, -r:r + 1]
+        disk = xx * xx + yy * yy <= r * r
+        holes = [(h['x'], h['y'], h['d'], self.nid(h.get('net')) if h.get('net') else -1) for h in self.d['holes']]
+        kept = np.zeros((self.H, self.W), bool)
+        for k in self.d['keepouts']:
+            if k.get('novia', True):
+                m = self.mask_poly(k['poly'], self.via_d / 2)
+                if m is not None:
+                    kept[m[0]:m[1], m[2]:m[3]] |= m[4]
+        n_ok = 0
+        for it in self.d['items']:
+            if it['kind'] != 'pad' or not it['smd'] or not it['net'] or it['net'].startswith('unconnected') or it.get('bga'):
+                # (not in a BGA's balls: a via there would close the channels between the dog-bone vias)
+                continue
+            n = self.nid(it['net'])
+            xs = [p[0] for p in it['poly']]; ys = [p[1] for p in it['poly']]
+            cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+            if min(max(xs) - min(xs), max(ys) - min(ys)) < 0.24:
+                continue                                    # too narrow a pad to land a via in
+            y, x = self.cell(cx, cy)
+            if y - r < 0 or x - r < 0 or y + r + 1 > self.H or x + r + 1 > self.W or not ins[y, x] or kept[y, x]:
+                continue
+            ok = True
+            for l in self.layers:
+                w = self.own[l][y - r:y + r + 1, x - r:x + r + 1][disk]
+                if ((w != 0) & (w != n)).any():
+                    ok = False
+                    break
+            if ok:
+                for (hx, hy, hd, hn) in holes:
+                    if hn != n and math.hypot(hx - cx, hy - cy) < hd / 2 + 0.3 + self.via_d / 2:
+                        ok = False
+                        break
+            if ok and self.vz[y, x] not in (0, n) and it['net'] != self.pour_net:
+                ok = False
+            if ok:
+                self.vocc[y, x] = n
+                n_ok += 1
+        self.vip_count = n_ok
+        print(f'via in pad: {n_ok} pads can take a via', flush=True)
 
     def reset(self):
         """back to the board as exported: forget every route added in this run"""
@@ -224,7 +287,7 @@ class Maps:
             mo = self.mask_poly(quad, width / 2)
             self.stamp(self.own[layer], mo, n)
             self._touch(mo)
-            self.stamp_owned(self.vocc, self.vowner, self.mask_poly(quad, self.clr + width / 2 + self.via_d / 2), n, rid)
+            self.stamp_owned(self.vocc, self.vowner, self.mask_poly(quad, self.clr + width / 2 + self.via_r()), n, rid)
 
     def refresh(self):
         d = getattr(self, '_dirty', None)
@@ -238,8 +301,9 @@ class Maps:
     def add_via(self, net, x, y, rid=0):
         n = self.nid(net)
         circ = [(x + self.via_d / 2 * math.cos(a), y + self.via_d / 2 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 16, endpoint=False)]
+        g_ = self.via_r() - self.via_d / 2               # small vias: the hole-to-copper rule reaches further than the pad
         for l in self.layers:
-            self.stamp_owned(self.occ[l], self.owner[l], self.mask_poly(circ, self.clr + self.width / 2), n, rid)
+            self.stamp_owned(self.occ[l], self.owner[l], self.mask_poly(circ, self.clr + self.width / 2 + g_), n, rid)
             mo = self.mask_poly(circ, 0)
             self.stamp(self.own[l], mo, n)
             self._touch(mo)
@@ -253,6 +317,10 @@ class Maps:
 
 
 RIP_COST = 60.0
+SEED = os.environ.get('GR_SEED', '')     # order perturbation (several runs, keep the best)
+HISTORY = 0.0        # --history H: each rip-up adds H to the cost of the cells fought over (PathFinder-like)
+RIP_LIMIT = 4        # --rip-limit: how often one connection may rip up others
+VIA_IN_PAD = os.environ.get('GR_VIA_IN_PAD') == '1'    # (also --via-in-pad) vias may land in SMD pads of their net
 INNER_COST = 1.0     # per cell on inner layers (--inner-cost): above 1 keeps tracks off the In2 plane where it can
 
 
@@ -319,6 +387,9 @@ def _route_win(M, c, relaxed, margin):
             cost[2 * i][(o0 == 0) | (o0 == n) | core[i]] = RIP_COST
         cost[2 * i][ok] = INNER_COST if l not in ('F.Cu', 'B.Cu') else 1.0
         cost[2 * i][ok & core[i]] = 1.0
+        if HISTORY:                                              # cells fought over in earlier rip-ups cost more
+            h = M.hist(l)[sl]
+            cost[2 * i][cost[2 * i] > 0] += h[cost[2 * i] > 0]
         cost[2 * i][M.keep[l][sl]] = -1.0
         if i:
             if relaxed:
@@ -415,10 +486,15 @@ def main():
     ap.add_argument('--power-last', action='store_true', help='route the Power class after the signals (small boards)')
     ap.add_argument('--local-restamp', action='store_true', help='rip-up: rebuild the maps only round the routes taken up (faster, see restamp)')
     ap.add_argument('--deadline', type=float, default=0, help='seconds: then stop routing, check and write what is done')
+    ap.add_argument('--history', type=float, default=0.0, help='history cost added per rip-up to the contested cells')
+    ap.add_argument('--rip-limit', type=int, default=4)
+    ap.add_argument('--via-in-pad', action='store_true', help='a via may land at the centre of an SMD pad of its net (filled vias)')
     ap.add_argument('--inner-cost', type=float, default=1.0, help='cost per cell on inner layers (a plane layer: > 1)')
     a = ap.parse_args()
-    global INNER_COST
+    global INNER_COST, VIA_IN_PAD, HISTORY, RIP_LIMIT
+    HISTORY, RIP_LIMIT = a.history, a.rip_limit
     INNER_COST = a.inner_cost
+    VIA_IN_PAD = VIA_IN_PAD or a.via_in_pad
     import time
     global T_START
     T_START = time.time()
@@ -477,9 +553,12 @@ def main():
             # fine-pitch IC and connector pins first (their escape lanes are one cell wide), then short before long
             fine = any(re.search(r'of (U|J)\d', c[e]['what']) for e in 'ab')
             fast = d['classes'].get(c['net'], 'Default') in ('DSI', 'USB')     # high-speed nets get the direct paths
+            L_ = abs(c['a']['x'] - c['b']['x']) + abs(c['a']['y'] - c['b']['y'])
+            if SEED:                                     # GR_SEED: another order within the same priority classes
+                L_ *= 1.0 + 0.6 * random.Random(f"{SEED}:{c['net']}:{c['a']['x']:.2f}:{c['a']['y']:.2f}").random()
             if c['net'] in first:
-                return (-1, 0)
-            return (0 if fast else 1 if fine else 2, abs(c['a']['x'] - c['b']['x']) + abs(c['a']['y'] - c['b']['y']))
+                return (-1, L_ if SEED else 0)
+            return (0 if fast else 1 if fine else 2, L_)
         cs = sorted(by_w[w], key=prio)
         import collections
         queue = collections.deque(cs)
@@ -594,7 +673,7 @@ def main():
                         continue
                     # Rip-up and retry: find the cheapest path that may cross this run's routes, remove the routes
                     # it crosses, route this connection, and queue the removed ones again (at most 3 times each).
-                    if ripped[id(c)] < 4 and routes:
+                    if ripped[id(c)] < RIP_LIMIT and routes:
                         rp = route_one(M, c, relaxed=True)
                         if rp:
                             n = M.nid(c['net'])
@@ -607,6 +686,8 @@ def main():
                                     l = M.layers[z // 2]
                                     if M.occ[l][y, x] not in (0, n) and M.core[l][y, x] != n:
                                         victims.add(int(M.owner[l][y, x]))
+                                        if HISTORY:
+                                            M.hist(l)[max(0, y - 2):y + 3, max(0, x - 2):x + 3] += HISTORY
                             victims.discard(0)
                             victims = {v for v in victims if v in routes}
                             if victims:
