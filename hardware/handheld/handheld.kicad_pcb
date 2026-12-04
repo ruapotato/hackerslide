@@ -373,7 +373,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW15"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "b075ac14-d54d-4836-9793-3e6eb2cc01c4")
 			(effects
 				(font
@@ -583,7 +583,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW19"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "677a27ce-8fb2-43ff-92ec-d41c2f3688ba")
 			(effects
 				(font
@@ -793,7 +793,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW36"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "0876ddfa-8c3f-4359-8a7a-660c7330311f")
 			(effects
 				(font
@@ -1003,7 +1003,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW2"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "69830a39-2e53-4bba-865b-a84c84cacba1")
 			(effects
 				(font
@@ -1213,7 +1213,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW6"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "e67630c7-5a9d-495f-aa8a-6fe226f96206")
 			(effects
 				(font
@@ -1423,7 +1423,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW13"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "c1387e3d-229f-421a-849e-f77c0b9f6fc5")
 			(effects
 				(font
@@ -1633,7 +1633,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW26"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "f0cbd2b4-f145-42cc-862b-33350867c930")
 			(effects
 				(font
@@ -1843,7 +1843,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW20"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "e93e3028-9597-4078-8edd-b16bfa93e880")
 			(effects
 				(font
@@ -2053,7 +2053,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW1"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "a7dced70-8511-4553-9941-6b9a68a2afe6")
 			(effects
 				(font
@@ -2263,7 +2263,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW32"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "03e23c32-4e19-46ad-92b5-03b451db9614")
 			(effects
 				(font
@@ -2473,7 +2473,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW18"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "5ce95daa-135f-4412-bcf9-6047f82b5b1c")
 			(effects
 				(font
@@ -2683,7 +2683,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW37"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "8f964282-1f0f-4704-8c29-6916056f32e4")
 			(effects
 				(font
@@ -2893,7 +2893,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW33"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "d729554a-470d-4e9d-9c21-124830361e4b")
 			(effects
 				(font
@@ -3103,7 +3103,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW17"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "42762616-f38a-442d-adae-f036af132d50")
 			(effects
 				(font
@@ -3313,7 +3313,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW34"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "7119dd98-6f3d-4311-acb3-ded137c692fb")
 			(effects
 				(font
@@ -3523,7 +3523,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW22"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "9df69777-de18-43a9-ad04-9c55d18d0218")
 			(effects
 				(font
@@ -3733,7 +3733,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW23"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "96b52bac-1981-4245-a450-7afee930d5f3")
 			(effects
 				(font
@@ -3943,7 +3943,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW35"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "163c299e-760a-48f6-af30-476cccbb7365")
 			(effects
 				(font
@@ -4153,7 +4153,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW29"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "3dc8e404-c155-4c92-9b61-fc3b27a1b268")
 			(effects
 				(font
@@ -4363,7 +4363,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW12"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "25df6013-b4c7-4f5c-bea4-2babaaedb559")
 			(effects
 				(font
@@ -4573,7 +4573,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW14"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "428709d3-cc4b-44bf-a02a-33a94646503a")
 			(effects
 				(font
@@ -4783,7 +4783,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW8"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "b963e191-795e-4494-9216-e836ad755c79")
 			(effects
 				(font
@@ -4993,7 +4993,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW7"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "ae375850-86ba-4971-92de-6cd69fd83f85")
 			(effects
 				(font
@@ -5203,7 +5203,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW30"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "6d5fc457-cd61-44ef-9a55-13d63e96905f")
 			(effects
 				(font
@@ -5413,7 +5413,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW10"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "15b500bc-7539-41e4-b6b0-1c47d4eb804b")
 			(effects
 				(font
@@ -5623,7 +5623,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW28"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "38d9fe75-d5f9-4c93-a6d1-856341e5669e")
 			(effects
 				(font
@@ -5833,7 +5833,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW25"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "1cab06c8-06db-4f58-ad97-e5f9b5842091")
 			(effects
 				(font
@@ -6419,7 +6419,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW9"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "f2080f79-e6a1-40d3-995b-ca8710b5b8b5")
 			(effects
 				(font
@@ -6881,7 +6881,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW5"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "933bd8ea-f568-415c-8d31-b59526fb37d6")
 			(effects
 				(font
@@ -7091,7 +7091,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW4"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "28de9a47-d089-4a48-b1c3-c85ece3004a8")
 			(effects
 				(font
@@ -7301,7 +7301,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW38"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "c54c6f8b-c67f-4ffc-bd39-ab0d2d8e078e")
 			(effects
 				(font
@@ -7511,7 +7511,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW11"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "b5a9e52c-89ac-4e30-8b4d-fed93f76b55e")
 			(effects
 				(font
@@ -7721,7 +7721,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW3"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "5c6ddf87-72f1-49f8-9e73-0112393228b1")
 			(effects
 				(font
@@ -7931,7 +7931,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW16"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "d628db61-566a-44c0-b4cf-e674e6904fca")
 			(effects
 				(font
@@ -8141,7 +8141,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW24"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "b10c44fa-ca07-49df-bc2e-eff26fac7c80")
 			(effects
 				(font
@@ -8351,7 +8351,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW21"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "f3545bb6-c19c-4b52-b203-076a48d5b33f")
 			(effects
 				(font
@@ -8561,7 +8561,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW31"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "dc946cf7-ba53-409d-8e83-5f027ce6004b")
 			(effects
 				(font
@@ -8771,7 +8771,7 @@
 		(descr "G-Switch GT-TC066A-H0035 tact switch, 3.7 x 3.7 x 0.35 mm, 160 gf. Lands from the maker drawing (JLCPCB C778137); nets on two diagonal lands only (terminal pairing not shown in the drawing).")
 		(property "Reference" "SW27"
 			(at 0 -2.6 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "d8e5a2f6-1fb6-4629-b42c-9e376fe84d52")
 			(effects
 				(font
@@ -75897,6 +75897,413 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "f8728d25-e00d-46ec-b136-c872aab90f75")
+	)
+	(gr_text "N/,"
+		(at 90.35 124.94 0)
+		(layer "F.SilkS")
+		(uuid "00bccb3d-b533-4767-83eb-124f24adf90b")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "E/3"
+		(at 66.75 113.74 0)
+		(layer "F.SilkS")
+		(uuid "0f290d91-901e-40d9-ac45-008707cccb75")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "L/\""
+		(at 102.15 119.339999 0)
+		(layer "F.SilkS")
+		(uuid "10ca98c9-86ab-4371-a42a-b161a33305a5")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "I/8"
+		(at 96.25 113.74 0)
+		(layer "F.SilkS")
+		(uuid "1353b885-893f-4ad3-90ba-c3852e5b7b01")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "Shift"
+		(at 66.75 130.539999 0)
+		(layer "F.SilkS")
+		(uuid "13d0d738-e971-460d-9bef-025df8e88dc4")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "H/:"
+		(at 84.45 119.339999 0)
+		(layer "F.SilkS")
+		(uuid "19a30875-a306-40bc-ba2b-c634bc59181d")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "A/|"
+		(at 54.95 119.339999 0)
+		(layer "F.SilkS")
+		(uuid "1c655722-a303-4886-a9e0-74958c76fdac")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "V/*"
+		(at 78.55 124.94 0)
+		(layer "F.SilkS")
+		(uuid "1c7d12d9-b64d-4909-a337-a809ef5d5672")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "Ctrl"
+		(at 54.95 130.539999 0)
+		(layer "F.SilkS")
+		(uuid "24ff11fb-aa7b-48e6-a7f1-bf805b043b32")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "G/_"
+		(at 78.55 119.339999 0)
+		(layer "F.SilkS")
+		(uuid "2663b277-b49a-42e1-a834-2895bd62a7b7")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "Space"
+		(at 81.5 130.539999 0)
+		(layer "F.SilkS")
+		(uuid "2e48f7c4-169b-4e7e-938d-9bfd3ba8e27a")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "Sym"
+		(at 102.15 124.94 0)
+		(layer "F.SilkS")
+		(uuid "2f4412d2-f978-492a-b1d0-861784f50920")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "K/'"
+		(at 96.25 119.339999 0)
+		(layer "F.SilkS")
+		(uuid "4181ffc1-3d8b-4709-95f8-64c4c13c9990")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "Tab/ \\"
+		(at 54.95 124.94 0)
+		(layer "F.SilkS")
+		(uuid "51d7ee6f-254c-4af1-8c90-7a844c1e051b")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "O/9"
+		(at 102.15 113.74 0)
+		(layer "F.SilkS")
+		(uuid "628d4920-b3c5-420c-b690-d4b7b903ac48")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "F/~"
+		(at 72.65 119.339999 0)
+		(layer "F.SilkS")
+		(uuid "6bc3bff6-f98d-49bc-854b-044010c6152e")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "T/5"
+		(at 78.55 113.74 0)
+		(layer "F.SilkS")
+		(uuid "754911fd-df79-4268-ae60-17ec3f340c31")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "M/!"
+		(at 96.25 124.94 0)
+		(layer "F.SilkS")
+		(uuid "7a8c3598-51c0-475f-9eed-e599e3852e0a")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "X/>"
+		(at 66.75 124.94 0)
+		(layer "F.SilkS")
+		(uuid "7ba94c75-5613-4f62-9056-61499b61adbd")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "Q/1"
+		(at 54.95 114.039999 0)
+		(layer "F.SilkS")
+		(uuid "8b6cfd2e-a9f0-443e-8638-e97835d61c44")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "R/4"
+		(at 72.65 113.74 0)
+		(layer "F.SilkS")
+		(uuid "8dc92055-ed1c-4c97-9d5f-44ddbc78abdf")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "S/-"
+		(at 60.85 119.339999 0)
+		(layer "F.SilkS")
+		(uuid "8e769eb4-2f98-488d-9d3b-8d1ef4010da5")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "Bksp/Del"
+		(at 108.05 119.339999 0)
+		(layer "F.SilkS")
+		(uuid "991c1da8-fe4e-47cc-baad-06270fc14961")
+		(effects
+			(font
+				(size 1 0.649999)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "D//"
+		(at 66.75 119.339999 0)
+		(layer "F.SilkS")
+		(uuid "99792035-abca-4ab1-840f-14ba1e4c2550")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "J/;"
+		(at 90.35 119.339999 0)
+		(layer "F.SilkS")
+		(uuid "a7d689cf-b18f-494e-bd41-215f003a3ff6")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "B/&"
+		(at 84.45 124.94 0)
+		(layer "F.SilkS")
+		(uuid "ab99d8f3-fd34-4bdd-a169-24d98245b876")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "Alt"
+		(at 60.85 130.539999 0)
+		(layer "F.SilkS")
+		(uuid "abb63ca6-3784-4f95-a14a-a9f58b9e53de")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "U/7"
+		(at 90.35 113.74 0)
+		(layer "F.SilkS")
+		(uuid "af00895c-d89e-459d-92b4-f1b111609054")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "Fn"
+		(at 96.25 130.539999 0)
+		(layer "F.SilkS")
+		(uuid "c31ba15e-b685-45c2-aff3-2e9f4dca2ddb")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "W/2"
+		(at 60.85 113.74 0)
+		(layer "F.SilkS")
+		(uuid "c6520457-7632-4e65-84d7-6418de74730c")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "Z/<"
+		(at 60.85 124.94 0)
+		(layer "F.SilkS")
+		(uuid "cabedc2f-c881-4f11-88ff-0ce23a3da248")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "Enter"
+		(at 108.05 124.94 0)
+		(layer "F.SilkS")
+		(uuid "cc938a0b-af5f-438a-b675-07e0be96b316")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "C/$"
+		(at 72.65 124.94 0)
+		(layer "F.SilkS")
+		(uuid "d47def9d-80df-4ea5-a738-ddfc45ed99c6")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "Y/6"
+		(at 84.45 113.74 0)
+		(layer "F.SilkS")
+		(uuid "d8f5162a-adb8-4dcf-a41f-ae535307cf9d")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "./?"
+		(at 108.05 130.539999 0)
+		(layer "F.SilkS")
+		(uuid "eb03bf22-0c20-41e1-befe-0a342ed0e8b6")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "P/0"
+		(at 108.05 113.74 0)
+		(layer "F.SilkS")
+		(uuid "f8662b89-ab07-45a5-b686-8b8a4cb449d1")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "Esc/`"
+		(at 102.15 130.539999 0)
+		(layer "F.SilkS")
+		(uuid "fa7e5ff8-d455-45cf-ad57-8a50bc89b6b6")
+		(effects
+			(font
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
 	)
 	(segment
 		(start 76.199999 98.5)
@@ -199964,6 +200371,29 @@
 				(xy 87.26894 85.391444) (xy 87.191444 85.46894) (xy 87.191443 85.468942) (xy 87.1495 85.5702) (xy 51.9505 85.5702)
 				(xy 51.9505 84.8095) (xy 51.967781 84.767781) (xy 52.0095 84.7505) (xy 110.9905 84.7505)
 			)
+		)
+	)
+	(group "key_legends"
+		(uuid "dd1e7d16-f0fd-4ba7-8283-c29911ab5ace")
+		(members "00bccb3d-b533-4767-83eb-124f24adf90b" "0f290d91-901e-40d9-ac45-008707cccb75"
+			"10ca98c9-86ab-4371-a42a-b161a33305a5" "1353b885-893f-4ad3-90ba-c3852e5b7b01"
+			"13d0d738-e971-460d-9bef-025df8e88dc4" "19a30875-a306-40bc-ba2b-c634bc59181d"
+			"1c655722-a303-4886-a9e0-74958c76fdac" "1c7d12d9-b64d-4909-a337-a809ef5d5672"
+			"24ff11fb-aa7b-48e6-a7f1-bf805b043b32" "2663b277-b49a-42e1-a834-2895bd62a7b7"
+			"2e48f7c4-169b-4e7e-938d-9bfd3ba8e27a" "2f4412d2-f978-492a-b1d0-861784f50920"
+			"4181ffc1-3d8b-4709-95f8-64c4c13c9990" "51d7ee6f-254c-4af1-8c90-7a844c1e051b"
+			"628d4920-b3c5-420c-b690-d4b7b903ac48" "6bc3bff6-f98d-49bc-854b-044010c6152e"
+			"754911fd-df79-4268-ae60-17ec3f340c31" "7a8c3598-51c0-475f-9eed-e599e3852e0a"
+			"7ba94c75-5613-4f62-9056-61499b61adbd" "8b6cfd2e-a9f0-443e-8638-e97835d61c44"
+			"8dc92055-ed1c-4c97-9d5f-44ddbc78abdf" "8e769eb4-2f98-488d-9d3b-8d1ef4010da5"
+			"991c1da8-fe4e-47cc-baad-06270fc14961" "99792035-abca-4ab1-840f-14ba1e4c2550"
+			"a7d689cf-b18f-494e-bd41-215f003a3ff6" "ab99d8f3-fd34-4bdd-a169-24d98245b876"
+			"abb63ca6-3784-4f95-a14a-a9f58b9e53de" "af00895c-d89e-459d-92b4-f1b111609054"
+			"c31ba15e-b685-45c2-aff3-2e9f4dca2ddb" "c6520457-7632-4e65-84d7-6418de74730c"
+			"cabedc2f-c881-4f11-88ff-0ce23a3da248" "cc938a0b-af5f-438a-b675-07e0be96b316"
+			"d47def9d-80df-4ea5-a738-ddfc45ed99c6" "d8f5162a-adb8-4dcf-a41f-ae535307cf9d"
+			"eb03bf22-0c20-41e1-befe-0a342ed0e8b6" "f8662b89-ab07-45a5-b686-8b8a4cb449d1"
+			"fa7e5ff8-d455-45cf-ad57-8a50bc89b6b6"
 		)
 	)
 	(embedded_fonts no)

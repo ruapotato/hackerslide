@@ -18,6 +18,10 @@ See [Status](#status).
 | ![Exploded view](../img/handheld/v2_explode.jpg) | ![Side view](../img/handheld/v2_side.jpg) |
 | Exploded: back shell, cell, board, key sheet and caps, panel, front plate (render) | Side view (render) |
 | ![Board, key side](../img/handheld/v2_board_top.jpg) | ![Board, parts side](../img/handheld/v2_board_bottom.jpg) |
+
+Key legends on the top silkscreen, each key and its Alt character (`handheld_silk.py`; KiCad render):
+
+![Key legends](../img/handheld/v2_key_legends.jpg)
 | Board, front (key) side: the 38 switches, two LEDs, speaker pads (render of the KiCad board) | Board, back (parts) side (render of the KiCad board) |
 
 ## Layout: keys on the front, the computer on the back
@@ -152,6 +156,7 @@ python3 handheld_fix.py ../handheld/handheld.kicad_pcb move_r56 move_r82 k0_4_vi
 #  different path, not necessarily the same copper.)
 python3 handheld_tune.py ../handheld/handheld.kicad_pcb    # FlexSPI length matching (trombones, each checked by DRC)
 python3 handheld_lengths.py                        # USB, crystal, FlexSPI lengths
+python3 handheld_silk.py                           # key legends on F.SilkS ("Q/1": key / Alt), idempotent, copper untouched
 ./check.sh ../handheld handheld /tmp               # ERC, DRC, schematic parity
 cd ../../mechanical/src && $VENV/bin/python handheld_portrait.py     # body, collision check, docs/handheld/stack.md
 cd ../render && ./handheld_portrait_assets.sh && \
