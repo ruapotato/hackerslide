@@ -24,6 +24,12 @@ Key legends on the top silkscreen, each key and its Alt character (`handheld_sil
 
 ![Key legends](../img/handheld/v2_key_legends.jpg)
 
+Printable key sheet (`mechanical/src/handheld_keycaps.py`, files written to `mechanical/handheld_portrait/print/`, not committed): the 0.3 mm
+sheet, 37 caps and their 2 mm plungers in one piece, each cap's legend sunk 0.25 mm. Made for a resin (MSLA) printer
+with a tough or flexible resin; wipe paint across the tops afterwards and scrape it flush so it stays in the letters.
+
+![Key sheet legends](../img/handheld/v2_keysheet.png)
+
 ## Layout: keys on the front, the computer on the back
 
 One board, under the keys and under the panel's lower 20 mm; the cell lies behind the panel.
@@ -159,6 +165,7 @@ python3 handheld_lengths.py                        # USB, crystal, FlexSPI lengt
 python3 handheld_silk.py                           # key legends on F.SilkS ("Q/1": key / Alt), idempotent, copper untouched
 ./check.sh ../handheld handheld /tmp               # ERC, DRC, schematic parity
 cd ../../mechanical/src && $VENV/bin/python handheld_portrait.py     # body, collision check, docs/handheld/stack.md
+$VENV/bin/python handheld_keycaps.py --preview ../../docs/img/handheld/v2_keysheet.png   # printable key sheet (STL, STEP; not committed, ~30 MB)
 cd ../render && ./handheld_portrait_assets.sh && \
   for s in portrait_hero portrait_explode portrait_side portrait_board_top portrait_board_bottom; do
     ~/bin/blender-4.1.0-linux-x64/blender -b --factory-startup -P handheld_portrait_scene.py -- $s ~/Videos/hackerslide/handheld; done
