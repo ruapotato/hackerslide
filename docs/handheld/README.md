@@ -18,11 +18,11 @@ See [Status](#status).
 | ![Exploded view](../img/handheld/v2_explode.jpg) | ![Side view](../img/handheld/v2_side.jpg) |
 | Exploded: back shell, cell, board, key sheet and caps, panel, front plate (render) | Side view (render) |
 | ![Board, key side](../img/handheld/v2_board_top.jpg) | ![Board, parts side](../img/handheld/v2_board_bottom.jpg) |
+| Board, front (key) side: the 38 switches, two LEDs, speaker pads (render of the KiCad board) | Board, back (parts) side (render of the KiCad board) |
 
 Key legends on the top silkscreen, each key and its Alt character (`handheld_silk.py`; KiCad render):
 
 ![Key legends](../img/handheld/v2_key_legends.jpg)
-| Board, front (key) side: the 38 switches, two LEDs, speaker pads (render of the KiCad board) | Board, back (parts) side (render of the KiCad board) |
 
 ## Layout: keys on the front, the computer on the back
 
